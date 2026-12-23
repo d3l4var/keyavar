@@ -248,12 +248,23 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 
 ### Next exact action
 
-1. مرور و تأیید/اصلاح [Discovery Brief v0.2](ECOSYSTEM_DISCOVERY_BRIEF_v0.2.md)؛ مأموریت، هر دو گروه مشتری و تمرکز سه‌محصولی اکنون ثبت شده‌اند، اما هنوز اولویت مسیر تجاری، مسئله نخست، محدوده اولین نسخه و معیار موفقیت باز است.
-2. انتخاب اولین جریان برای اعتبارسنجی محصولی، با مقایسه ارزش مشتری، هزینه اثبات، ریسک عملیاتی و امکان دسترسی به API/sandbox.
-3. تکمیل اسناد اولیه (Product Brief/Charter، actors، journeys، business rules، scope/non-goals، glossary و success metrics) برای Keyavar و نقش سه محصول.
-4. پس از تأیید اسناد اولیه، تدوین اسناد توسعه، سپس اسناد اجرایی و Runbook مطابق چرخه عمر.
+1. مالک [Discovery Brief v0.2](ECOSYSTEM_DISCOVERY_BRIEF_v0.2.md) و [First Commercial Proof Journey Decision Brief v0.1](FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md) را مرور کند و یکی از گزینه‌های A/B/C را انتخاب کند؛ یا گزینه D (تعویق انتخاب و جمع‌آوری شواهد مشتری/ارائه‌دهنده) را برگزیند.
+2. پس از انتخاب، فقط همان journey را با یک مشتری/اپراتور واقعی، شواهد workflow فعلی، دادهٔ نمونهٔ پاک‌سازی‌شده و دسترسی واقعی به محیط/API اعتبارسنجی کنیم.
+3. مسئله، actors، trigger، مسیر عادی/خطا/لغو، مرز proof، non-goals، داده‌های مالکیتی، مجوز/رضایت، معیارهای موفقیت و مسئولیت پشتیبانی را در اسناد اولیه تکمیل کنیم.
+4. اسناد اولیه را برای تأیید صریح مالک ارائه کنیم؛ تنها پس از تأیید، اسناد توسعه، اجرا و Runbook به‌ترتیب تدوین شوند.
 5. فقط پس از Definition of Ready و تأیید صریح مالک، برای هر مخزن فرزند PR اجرایی مستقل تعریف شود.
 
-**کارهای متوقف‌شده تا عبور از Discovery:** ادامه Catalog/Price Snapshot v0.2، تکمیل OpenAPI/JSON Schema، I-1.2 mapping/staging، اجرای validator به‌عنوان گیت طراحی، ساخت API/plugin/adapter، migration، deployment یا هر تغییر runtime.
+**کارهای متوقف‌شده تا عبور از Discovery:** ادامه Catalog/Price Snapshot v0.2 به‌عنوان طراحی فنی، تکمیل OpenAPI/JSON Schema، I-1.2 mapping/staging، ساخت API/plugin/adapter، migration، credential، deployment یا هر تغییر runtime. CI فعلی قرارداد فنی نیز شکست خورده و باید فقط پس از بازگشایی مجاز گیت طراحی، اصلاح و دوباره ارزیابی شود.
 
 گزارش ممیزی فقط‌خواندنی: [REPOSITORY_BASELINE_AUDIT_2026-12-23.md](../audits/REPOSITORY_BASELINE_AUDIT_2026-12-23.md).
+مقایسه جریان‌های اولویت‌دار: [FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md](FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md).
+
+
+### 2026-12-23 — First commercial proof journey comparison
+
+- سند [FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md](FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md) در شاخه PR1 اضافه شد.
+- سه گزینه Baaravar → Khabavar catalog/price، Khabavar → marketplace ایرانی، و Khabavar → Yadavar campaign با ارزش فرضی، دشواری اثبات، وابستگی‌ها، ریسک‌ها و non-goals مقایسه شدند؛ هیچ امتیاز عددی یا انتخابی به‌جای مالک ثبت نشد.
+- گزینه D برای تعویق انتخاب و جمع‌آوری شواهد بیشتر نیز باز گذاشته شد.
+- PR #1 در بازبینی زنده Open/Draft و unmerged بود؛ head پیش از این ثبت a663f216bcae5da06766864f1fdd53ef2a759d2e بود. commit مقایسه: a830712e9e13d59dd9d15968e3b1b8b378a6d266.
+- CI روی head قبلی اجرا شد و شکست خورد: workflow Contract Validation، run 51397066616؛ خطا در resolve ارجاع نسبی ./schemas/catalog-price-snapshot-page.v1.schema.json هنگام validate_spec. این خطا به‌عنوان نقص validator/مسیر مرجع ثبت می‌شود، نه اثبات ایراد رفتاری یک اتصال. اصلاح CI و ادامه قرارداد فنی تا عبور از Discovery gate متوقف است.
+- هیچ تغییری در main یا مخازن فرزند انجام نشد؛ هیچ پیاده‌سازی یا merge انجام نشد.
