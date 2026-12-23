@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 from openapi_spec_validator import validate_spec
+from openapi_spec_validator.readers import read_from_filename
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "docs/integration/schemas/catalog-price-snapshot-page.v1.schema.json"
@@ -19,7 +20,7 @@ INT64_MAX = 9_223_372_036_854_775_807
 def main() -> None:
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     fixture = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
-    openapi = yaml.safe_load(OPENAPI_PATH.read_text(encoding="utf-8"))
+    openapi, openapi_base_uri = read_from_filename(str(OPENAPI_PATH))
 
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -64,7 +65,7 @@ def main() -> None:
     assert_rejected(validator, invalid_tombstone, "inactive item without deactivation timestamp")
 
     assert openapi.get("openapi") == "3.1.0", "OpenAPI document must use 3.1.0"
-    validate_spec(openapi, base_uri=OPENAPI_PATH.as_uri())
+    validate_spec(openapi, base_uri=openapi_base_uri)
 
     referenced_schema = OPENAPI_PATH.parent / "../schemas/catalog-price-snapshot-page.v1.schema.json"
     assert referenced_schema.resolve() == SCHEMA_PATH.resolve()
