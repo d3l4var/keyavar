@@ -293,3 +293,24 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 2. Continue the read-only authority/status pass over remaining PR documents; preserve distinction between accepted design, proposed journey, and implemented capability.
 3. Keep PR #1 Open/Draft/unmerged. Do not write to `main` or the Baaravar/Yadavar/Khabavar repositories.
 4. Continue customer/operator and provider discovery using the neutral interview guide and evidence register. Do not select A/B/C/D until evidence is recorded and the owner chooses.
+
+
+## 16. Discovery document quality review — 2026-12-23
+
+- Read-only review completed for:
+  - `ECOSYSTEM_DISCOVERY_BRIEF_v0.2.md` (Draft; owner validation required);
+  - `FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md` (Draft; owner decision required);
+  - `DISCOVERY_EVIDENCE_REGISTER_v0.1.md` (evidence collection plan; no candidate selected);
+  - `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md` (research protocol; no interviews or recruitment claimed).
+- Review found the four documents consistently distinguish owner-provided direction, repository evidence, customer evidence, operational evidence, provider evidence and approval evidence. Candidate A/B/C are not selected; D (bounded discovery/defer) remains valid.
+- Interview guide starts from recent real workflows, asks about frequency/consequence/workarounds/decision roles/access constraints, delays candidate-specific probes until after open discovery, records disconfirming evidence, and explicitly avoids treating stated interest as validated demand. No document edits were needed in this pass.
+- No customer/operator interviews, workflow observations, provider access confirmations or end-to-end proofs were available in this repository review. These evidence classes remain open; repository evidence alone cannot select the first commercial journey.
+- The previous exact-head PR run `51407078508` was observed queued for `c700ca66ad888a468316b701f2b57b40ad7a677a` at the time of this review. Refresh it before reporting a final result. PR #1 remains Open/Draft/unmerged; do not merge.
+- No product repository or product runtime was changed.
+
+### Next exact action
+
+1. Refresh workflow run `51407078508` for its exact head and confirm completion.
+2. Start evidence collection with real target operators in both intended segments, using the interview guide; capture anonymized records in the evidence register. If provider-specific evidence becomes relevant, verify official access and sandbox conditions independently.
+3. Keep all A/B/C/D choices open until the evidence register contains comparable customer, operational and provider facts. The owner then selects or explicitly defers the first journey.
+4. Keep PR #1 Draft/unmerged and do not modify product repositories before the corresponding approval gates.
