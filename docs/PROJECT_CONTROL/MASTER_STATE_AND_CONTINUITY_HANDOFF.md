@@ -155,12 +155,12 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 
 ## 9. Change Log
 
-### 2026-12-23 — I-1.1 contract design and validation baseline
+### 2026-12-23 — I-1.1 contract design and validation baseline (provisional; gate not passed)
 - برای جلوگیری از خطای گردکردن در کلاینت‌های JavaScript، مبلغ ریالی و ضرایب تبدیل واحد در payload به‌صورت رشته‌های عدد صحیح ده‌دهی canonical تعریف شدند؛ validator دامنهٔ int64، کاهش‌یافتگی کسر و یکتایی کلید محصول/واحد را نیز بررسی می‌کند.
 - نامزد تفصیلی I-1.1 در `docs/integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.2.md` ثبت شد؛ نسخه اولیه v0.1 حفظ شده و حذف/بازنویسی نشده است.
 - OpenAPI 3.1، JSON Schema 2020-12، نمونه معتبر payload، اسکریپت اعتبارسنجی و GitHub Actions workflow اضافه شدند.
 - برای تضمین سازگاری چندصفحه‌ای، snapshot باید از یک read-consistent source view به‌صورت immutable materialize شود؛ cursor فقط روی همان snapshot کار می‌کند. Pagination زنده با offset یا watermark به‌تنهایی کافی نیست.
-- قرارداد همچنان Proposed / design-only است. CI workflow تازه اضافه شده و نتیجه اجرای آن هنوز باید از GitHub Actions بررسی شود؛ تا مشاهده run موفق، اعتبارسنجی خودکار سبز محسوب نمی‌شود.
+- قرارداد همچنان Proposed / design-only است. این کار پیش از تکمیل Discovery و تأیید نیازمندی‌های I-1 انجام شده و طبق قاعده جدید صرفاً technical exploration محسوب می‌شود؛ اجرای CI یا تکمیل schema مجوز پیاده‌سازی ایجاد نمی‌کند. workflow نتیجه تأییدشده ندارد.
 - جست‌وجوی GitHub Code Search برای installation_id، install_id، device_id، machine_id، fingerprint و hostid در Baaravar نتیجه‌ای نداد، اما پاسخ API دارای `incomplete_results=true` بود؛ بنابراین T-0 full-repo audit **انجام‌شده محسوب نمی‌شود** و نبود شناسه در کل مخزن اثبات نشده است.
 - هیچ مخزن فرزند تغییر نکرده، هیچ endpoint یا runtime integration ساخته نشده، PR ادغام نشده و main دست‌نخورده مانده است.
 
