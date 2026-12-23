@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | KEY-DISC-001 |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft — owner validation required |
 | Date | 2026-12-23 |
 | Scope | Keyavar ecosystem as a whole; not an implementation specification |
@@ -26,6 +26,21 @@ Keyavar is intended to coordinate a family of independently useful products unde
 The working hypothesis is that users should gain meaningful cross-product workflows without forcing every product to depend on a central service or surrender ownership of its core data.
 
 **This is a summary of the current repository direction, not yet a validated final product charter.**
+
+## 2.1 Owner-provided direction captured on 2026-12-23 (still subject to full Discovery approval)
+
+The owner clarified the intended commercial direction:
+
+- Keyavar should serve **both** (a) traditional/physical retailers that want to expand into online sales and (b) businesses that want to establish a digital presence from the outset. Both are target segments; their launch sequencing and first acquisition path remain open.
+- The initial product focus is the three existing repositories: **Baaravar**, **Yadavar** and **Khabavar**. The intention is to improve and use these products according to their existing product architectures rather than starting with a new unified application.
+- **Baaravar** serves Iranian shops through accounting and shop operations, with a future/optional path to online storefronts and Iranian marketplaces to expand sales channels.
+- **Yadavar** is the smart calendar. A business or online shop may publish relevant events/campaigns for users to discover in Yadavar, subject to publisher trust, consent, relevance and user controls.
+- **Khabavar** is the first online shop developed by the owner and is intended to be the initial commerce reference environment. It may publish campaigns (for example seasonal sales or Black Friday) and connect to Iranian marketplaces. These flows must be proven with real end-to-end tests before being treated as working capabilities.
+- Reusable plugins may later connect existing online-shop platforms to Baaravar and allow verified businesses to publish events to Yadavar. This is a product opportunity, not an approved plugin architecture or implementation scope.
+- After Khabavar's commerce and integration journeys have been validated, reusable patterns may be extracted into a **website-builder** product that can deliver customized sites for different businesses. This is a later-stage direction; Khabavar's current specialist domain must not be assumed to be a generic website-builder architecture.
+- Keyavar may create additional revenue through product improvements, optional integrations/plugins and the later website-builder offering. Pricing, packaging, support and revenue allocation are still open.
+
+This owner input narrows the Discovery direction but does not yet approve the complete mission, first journey, MVP boundary, business model or technical architecture.
 
 ## 3. Problem statements to validate
 
@@ -108,10 +123,10 @@ These are proposed constraints for owner confirmation, not permission to impleme
 - The same identity, organization and authorization abstractions can serve all products without harming local-first behavior.
 
 ### Unknowns
-- Which user segment and business problem should be served first?
-- What is the first release boundary and what must explicitly wait?
+- Both traditional retailers moving online and businesses starting with a digital presence are target segments. Which segment or journey should be the first commercial entry point, and why?
+- What is the first ecosystem release boundary, what must explicitly wait, and which of the three existing products anchors that first release?
 - Which end-to-end journey has the highest value and lowest validation cost?
-- What is the business model and which capabilities are paid, free, optional or self-hosted?
+- What is the business model, how are products/plugins/site-builder packaged, and which capabilities are paid, free, optional or self-hosted?
 - What level of offline operation and conflict handling is required for each product?
 - Which data is personal, commercial-confidential, financial, public or derived?
 - Who verifies publishers and handles disputes, abuse and takedown?
@@ -152,7 +167,7 @@ No decisions are pre-filled here. The owner review should explicitly confirm, re
 - first priority problem and journey;
 - role of Khabavar as reference commerce;
 - product boundaries and autonomy principles;
-- first-release scope and exclusions;
+- first-release scope and exclusions, including the boundary between Khabavar's current specialist shop and a future generic website builder;
 - business and operational constraints.
 
 Until this review is complete, this brief remains Draft and downstream work must not be treated as implementation-ready.
