@@ -27,6 +27,8 @@
 - [OpenAPI 3.1 برای Catalog/Price Snapshot](docs/integration/openapi/catalog-price-snapshot.v1.yaml)
 - [JSON Schema صفحه Snapshot](docs/integration/schemas/catalog-price-snapshot-page.v1.schema.json)
 - [نمونه معتبر Snapshot](docs/integration/examples/catalog-snapshot-page.valid.json)
+- [اسکریپت اعتبارسنجی قراردادها](.github/scripts/validate_contracts.py)
+- [Workflow اعتبارسنجی قراردادها](.github/workflows/contract-validation.yml)
 - [گزارش ممیزی پول، واحد و شناسه نصب بارآور](docs/audits/BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md)
 - [پیشنهاد چرخه عمر شناسه نصب بارآور](docs/architecture/BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md)
 - [گیت بازبینی و تصمیم ADR شناسه نصب](docs/architecture/BAARAVAR_INSTALLATION_ID_ADR_REVIEW_GATE_v0.1.md)
