@@ -66,7 +66,7 @@ def main() -> None:
     assert openapi.get("openapi") == "3.1.0", "OpenAPI document must use 3.1.0"
     validate_spec(openapi, base_uri=OPENAPI_PATH.as_uri())
 
-    referenced_schema = OPENAPI_PATH.parent / "schemas/catalog-price-snapshot-page.v1.schema.json"
+    referenced_schema = OPENAPI_PATH.parent / "../schemas/catalog-price-snapshot-page.v1.schema.json"
     assert referenced_schema.resolve() == SCHEMA_PATH.resolve()
     assert referenced_schema.is_file(), "OpenAPI external JSON Schema reference is missing"
 
