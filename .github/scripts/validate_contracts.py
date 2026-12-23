@@ -22,11 +22,16 @@ def main() -> None:
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     validator.validate(fixture)
-    assert len(fixture["items"]) <= fixture["page_size"], "page contains more items than page_size"
+    assert_page_bound(fixture)
 
     invalid_page_size = copy.deepcopy(fixture)
     invalid_page_size["page_size"] = 1
-    assert len(invalid_page_size["items"]) > invalid_page_size["page_size"], "fixture must exercise the page-size bound"
+    try:
+        assert_page_bound(invalid_page_size)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Page-size semantic check accepted an oversized page")
 
     invalid_currency = copy.deepcopy(fixture)
     invalid_currency["items"][0]["price"]["currency"] = "USD"
@@ -52,13 +57,18 @@ def main() -> None:
     assert referenced_schema.is_file(), "OpenAPI external JSON Schema reference is missing"
 
     print("PASS: JSON Schema meta-validation")
-    print("PASS: valid snapshot fixture and page-size bound")
+    print("PASS: valid snapshot fixture and page-size semantic check")
     print("PASS: invalid currency rejected")
     print("PASS: cursor/has_more mismatch rejected")
     print("PASS: malformed installation ID rejected")
     print("PASS: malformed tombstone rejected")
     print("PASS: OpenAPI 3.1 validation")
     print("PASS: OpenAPI external schema reference")
+
+
+def assert_page_bound(instance: dict) -> None:
+    if len(instance["items"]) > instance["page_size"]:
+        raise ValueError("items exceeds page_size")
 
 
 def assert_rejected(validator: Draft202012Validator, instance: dict, label: str) -> None:
