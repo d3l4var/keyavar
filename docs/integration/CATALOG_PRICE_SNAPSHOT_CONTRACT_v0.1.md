@@ -7,9 +7,9 @@
 | Scope | Baaravar → Khabavar catalog and price proposal projection |
 | Audit evidence | [Baaravar I-1.0 currency/unit/identity audit](../audits/BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md) |
 
-## 1. Decision
+## 1. Candidate scope — conditional on Discovery decision A
 
-The first executable integration milestone is a **read-only, opt-in catalog and price snapshot**. It does not create orders, reserve stock, deduct inventory, or write financial documents.
+A **read-only, opt-in catalog and price snapshot** is the proposed minimum proof boundary only if the owner selects candidate A (Baaravar → Khabavar) after customer and operational discovery. No first commercial journey has been selected yet. This document does not prioritize A over B, C or D, and it does not authorize implementation. If A is selected, this candidate proof does not create orders, reserve stock, deduct inventory, or write financial documents.
 
 The integration uses versioned HTTP contracts and dedicated partner credentials. Neither product may read the other product's database. Existing local APIs are not automatically partner APIs.
 
