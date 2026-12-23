@@ -18,6 +18,10 @@
 7. مدل افزونه‌ها Hybrid است؛ افزونه ثالث فقط با مجوزدهی، کنترل امنیت و ایزوله‌سازی.
 8. هیچ محصولی مستقیماً پایگاه داده محصول دیگر را نمی‌خواند یا تغییر نمی‌دهد.
 
+## حاکمیت چرخه توسعه
+- [چرخه عمر توسعه و گیت‌های مستندسازی](docs/PROJECT_CONTROL/DEVELOPMENT_LIFECYCLE_AND_DOCUMENT_GATES_v1.0.md)
+- [پیش‌نویس کشف و تعریف مسئله اکوسیستم](docs/PROJECT_CONTROL/ECOSYSTEM_DISCOVERY_BRIEF_v0.1.md)
+
 ## اسناد مرجع
 - [معماری کلان اکوسیستم](docs/architecture/ECOSYSTEM_ARCHITECTURE_v1.0.md)
 - [مرزبندی محصولات و Entitlements](docs/architecture/PRODUCT_BOUNDARIES_AND_ENTITLEMENTS_v1.0.md)
