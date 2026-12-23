@@ -210,3 +210,25 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 - این نتیجه نشان می‌دهد اسکریپت اعتبارسنجی در همین commit، شامل JSON Schema meta-validation، fixture و negative checks، تبدیل سه external ref به component و rewrite ارجاع‌های داخلی `$defs`، و OpenAPI validation را با موفقیت اجرا کرده است.
 - این pass فقط مربوط به push workflow همان commit است؛ PR workflow برای همان SHA در زمان آخرین مشاهده queued بود. همچنین این نتیجه، تأیید نیازمندی/قرارداد از سوی مالک یا مجوز implementation نیست.
 - پس از این یادداشت، head شاخه به‌روزرسانی می‌شود؛ CI نهایی PR را برای head جدید دوباره بررسی کنید و نتیجه را جداگانه ثبت کنید.
+
+
+## 12. Discovery sequencing and proposal consistency review — 2026-12-23
+
+- Latest live refresh: branch `docs/ecosystem-foundation` and PR #1 head `6949f0b620ff1fca39373167346a23aa1dd2efdf`; PR is Open, Draft, unmerged, `mergeable=true`, `mergeable_state=clean`, 74 commits and 23 changed files. These are point-in-time GitHub values and must be refreshed before the next write.
+- For latest head `6949f0b...`, PR workflow run `51402635537` is pending/queued; its jobs endpoint returned no jobs yet. Do not infer success from the earlier push run.
+- Push run `51402513587` for code commit `8108d666...` completed successfully. PR run `51402532001` for the same SHA was still in progress at the last query. These are separate workflow events and must be reported separately.
+- A document consistency review found that the earlier wording in `CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.1.md` called A's catalog snapshot the "first executable integration milestone", while the current Discovery Decision Brief and Evidence Register explicitly say no journey has been selected. `REFERENCE_COMMERCE_VALIDATION_v1.0.md` also presented a fixed I-0→I-5 sequence that could be mistaken for an approved delivery order.
+- These three documents were corrected on the documentation branch only:
+  - `CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.1.md` — commit `051a3abeafcb4b49d94113e884b7eb325d1902d8`: A is explicitly conditional on owner selecting candidate A after Discovery.
+  - `CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.2.md` — commit `e40d448bfc7fe0df93c6079e44ed2cd77d4812b9`: conditional design candidate, not an approved first journey or implementation contract.
+  - `REFERENCE_COMMERCE_VALIDATION_v1.0.md` — commit `37a767933b3f6895cae50210499b78016709dc13`: I-0→I-5 is now described as an illustrative dependency hypothesis, not an approved sequence or implementation authorization.
+- No contract fields, OpenAPI, JSON Schema, API, database, product code or child repository were changed in this consistency pass. The edits only remove premature prioritization language.
+- The customer interview guide and evidence register remain protocols/templates. No real participant, interview, workflow observation, provider access or external integration test is claimed.
+- The Installation ID ADR remains accepted with clarifications for documentation/design only, as recorded in its review gate; Baaravar implementation remains separately gated by I-1.5.
+
+### Next exact action
+
+1. Refresh PR #1 workflow run `51402635537` and current branch head; inspect logs only if the latest run fails.
+2. Run a focused cross-document review for any remaining language that presents a candidate journey, roadmap phase, API or platform component as approved when its relevant owner gate is still open.
+3. Keep the work at Discovery/document consistency level. Collect customer/operator evidence and provider access evidence before recommending A/B/C/D. Do not create a product implementation plan for a journey that has not been selected.
+4. Keep PR #1 Draft and do not merge. No child repository or main-branch changes are authorized by this handoff.
