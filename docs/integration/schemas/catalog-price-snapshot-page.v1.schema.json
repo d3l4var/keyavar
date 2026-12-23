@@ -204,10 +204,16 @@
             "properties": {
               "deactivated_at": {
                 "type": "null"
+              },
+              "price": {
+                "oneOf": [
+                  { "$ref": "#/$defs/priced" },
+                  { "$ref": "#/$defs/unpriced" }
+                ]
               }
             }
           }
-        },
+        }
       ]
     },
     "priced": {
