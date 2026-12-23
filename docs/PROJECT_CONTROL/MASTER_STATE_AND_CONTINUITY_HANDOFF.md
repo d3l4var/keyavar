@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-23 (ADR review gate and PR/CI refresh)
+- **آخرین ثبت:** 2026-12-23 (گیت ADR بسته شد: پذیرش با توضیحات؛ Implementation Spec v0.1 ثبت شد)
 - **وضعیت:** Living document — در هر تغییر معماری، قرارداد، وضعیت PR یا گیت پذیرش به‌روزرسانی شود.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `docs/ecosystem-foundation`
@@ -95,7 +95,7 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 
 ### موانع حل‌نشده
 1. واحد پول و مقیاس مبلغ با شواهد کد حل شد: Baaravar مبلغ را به‌صورت INTEGER ریال ذخیره می‌کند؛ تبدیل تومان فقط برای ورودی/نمایش است. جزئیات در گزارش I-1.0 ثبت شده است.
-2. شناسهٔ پایدار installation/store در Baaravar باید تعیین شود؛ نباید از نام فروشگاه یا شناسهٔ قابل تغییر استفاده کرد.
+2. شناسهٔ پایدار installation/store در Baaravar تعیین شد: مدل و lifecycle با تصمیم مالک پذیرفته شده و در [Implementation Spec v0.1](../architecture/BAARAVAR_INSTALLATION_ID_IMPLEMENTATION_SPEC_v0.1.md) به تفصیل آمده است؛ پیاده‌سازی در کد همچنان به گیت I-1.5 وابسته است.
 3. نگاشت باید بر پایهٔ `source_system + source_instance_id + source_product_id + source_product_unit_id` باشد؛ SKU به‌تنهایی هویت پایدار نیست.
 4. مالکیت محتوای ویترین در Khabavar حفظ شود؛ Snapshot نباید عنوان/توضیحات ویترین را بی‌اجازه overwrite کند.
 5. قیمت واردشده از Baaravar ابتدا باید در حالت proposal/staging باشد؛ انتشار عمومی فقط از workflow تأیید قیمت Khabavar.
@@ -153,6 +153,12 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 
 ## 9. Change Log
 
+### 2026-12-23 — ADR gate closed; Installation ID implementation spec v0.1
+- مالک در پاسخ به گزارش گیت تصمیم («ادامه بده»)، گزینهٔ **Approve with clarifications** را انتخاب کرد؛ وضعیت ADR شناسهٔ نصب از Proposed به Accepted با الزام بندهای 3.1–3.6 تغییر یافت و تصمیم در سند Review Gate (§4.1) ثبت شد.
+- سند [Implementation Spec v0.1](../architecture/BAARAVAR_INSTALLATION_ID_IMPLEMENTATION_SPEC_v0.1.md) اضافه شد: UUIDv4 خام به‌عنوان نمای canonical، مهاجرت `0045` (جدول کنترل re-key تک‌ردیفه، audit محلی append-only، تریگرهای DB-level با پنجرهٔ تراکنشی)، bootstrap هم‌گرا با `INSERT OR IGNORE` روی `UNIQUE(category,key)`، نگهبانی مسیرهای نوشتن settings، re-key اتمیک CLI، قرارداد آیندهٔ credential، taxonomi خطا، ۹ آزمون پذیرش و traceability با ADR.
+- بازبینی read-only اسکیمای `settings` (UNIQUE(category,key) موجود است، STRICT table)، ابزار `ids.New` (UUIDv4 بدون پیشوند) و شماره‌گذاری migrationها (۴۴ فایل، بعدی 0045) روی `main@1166fce1` انجام شد؛ بدون drift نسبت به ممیزی I-1.0. SHAهای blob در سند Spec ثبت شدند.
+- قرارداد Catalog/Price Snapshot: تصمیم مالک ثبت شد؛ فیلد `source_instance_id` تا پیاده‌سازی و تأیید واقعی blocked می‌ماند و کارهای I-1.1 آزاد شدند. هیچ فایل در مخازن فرزند تغییر نکرد؛ PR #1 همچنان Open/Draft است.
+
 ### 2026-12-23 — Installation ID ADR review gate
 - سند بازبینی مستقل برای پیشنهاد Installation ID اضافه شد؛ توصیه: تأیید مدل اصلی با الزام رفع ابهام‌های canonical UUID، حفاظت واقعی settings، bootstrap هم‌زمان، restore-vs-clone، ابطال اعتبارنامه در حالت آفلاین و atomic recovery.
 - پیشنهاد ADR همچنان Proposed است و هیچ مجوز پیاده‌سازی ایجاد نشده است.
@@ -180,4 +186,4 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 - تعیین پروتکل handoff برای ادامهٔ مستقل از نشست و محدودیت توکن.
 
 ### Next exact action
-**گیت تصمیم I-1.0:** بازبینی و تعیین تکلیف [پیشنهاد Installation ID Lifecycle ADR](../architecture/BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md) با استفاده از [سند Review Gate](../architecture/BAARAVAR_INSTALLATION_ID_ADR_REVIEW_GATE_v0.1.md). توصیه ثبت‌شده: گزینهٔ «Approve with clarifications». تا دریافت تأیید صریح، ADR پذیرفته‌شده محسوب نمی‌شود و هیچ فایل Baaravar تغییر نکند. پس از تأیید، spec کامل migration/bootstrap/settings guard/restore-clone-rekey/credential lifecycle و آزمون‌ها ابتدا در Keyavar نوشته شود.
+**I-1.1 — تکمیل قرارداد Catalog/Price Snapshot در Keyavar:** نوشتن JSON Schema/OpenAPI نسخه‌دار و تعریف کامل خطاها، cursor پایدار، snapshot_id و قواعد tombstone/audit مطابق [قرارداد v0.1](../integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.1.md). به‌موازات، **T-0**: جست‌وجوی قطعی full-repo در `baaravar` برای هرگونه هویت نصب/دستگاه موجود (کلیدواژه‌ها: installation، install_id، device_id، machine_id، fingerprint، hostid) و ثبت یافته + SHA در گزارش ممیزی I-1.0 — این کار read-only است. گیت ADR بسته است: پذیرش با توضیحات (تصمیم مالک 2026-12-23) و مرجع پیاده‌سازی [Implementation Spec v0.1](../architecture/BAARAVAR_INSTALLATION_ID_IMPLEMENTATION_SPEC_v0.1.md) است. هیچ فایل Baaravar بدون PR تأییدشدهٔ مالک (I-1.5) تغییر نمی‌کند.
