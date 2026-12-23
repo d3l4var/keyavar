@@ -8,19 +8,20 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 from openapi_spec_validator import validate_spec
-from openapi_spec_validator.readers import read_from_filename
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "docs/integration/schemas/catalog-price-snapshot-page.v1.schema.json"
 FIXTURE_PATH = ROOT / "docs/integration/examples/catalog-snapshot-page.valid.json"
 OPENAPI_PATH = ROOT / "docs/integration/openapi/catalog-price-snapshot.v1.yaml"
+EXTERNAL_SCHEMA_REF = "../schemas/catalog-price-snapshot-page.v1.schema.json"
+INTERNAL_SCHEMA_REF = "#/components/schemas/CatalogPriceSnapshotPage"
 INT64_MAX = 9_223_372_036_854_775_807
 
 
 def main() -> None:
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     fixture = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
-    openapi, openapi_base_uri = read_from_filename(str(OPENAPI_PATH))
+    openapi = yaml.safe_load(OPENAPI_PATH.read_text(encoding="utf-8"))
 
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -65,9 +66,17 @@ def main() -> None:
     assert_rejected(validator, invalid_tombstone, "inactive item without deactivation timestamp")
 
     assert openapi.get("openapi") == "3.1.0", "OpenAPI document must use 3.1.0"
-    validate_spec(openapi, base_uri=openapi_base_uri)
+    openapi_for_validation = copy.deepcopy(openapi)
+    schema_ref_count = replace_external_schema_refs(openapi_for_validation)
+    assert schema_ref_count == 2, (
+        f"Expected exactly two external catalog schema references, found {schema_ref_count}"
+    )
+    openapi_for_validation.setdefault("components", {}).setdefault("schemas", {})[
+        "CatalogPriceSnapshotPage"
+    ] = schema
+    validate_spec(openapi_for_validation)
 
-    referenced_schema = OPENAPI_PATH.parent / "../schemas/catalog-price-snapshot-page.v1.schema.json"
+    referenced_schema = OPENAPI_PATH.parent / EXTERNAL_SCHEMA_REF
     assert referenced_schema.resolve() == SCHEMA_PATH.resolve()
     assert referenced_schema.is_file(), "OpenAPI external JSON Schema reference is missing"
 
@@ -75,8 +84,23 @@ def main() -> None:
     print("PASS: valid snapshot fixture")
     print("PASS: page-size, unique-identity, reduced-ratio, and int64 semantic checks")
     print("PASS: JSON Schema negative cases")
-    print("PASS: OpenAPI 3.1 validation")
-    print("PASS: OpenAPI external schema reference")
+    print("PASS: OpenAPI 3.1 validation with locally bundled external schema")
+    print("PASS: OpenAPI external schema reference path and count")
+
+
+def replace_external_schema_refs(value: object) -> int:
+    if isinstance(value, dict):
+        count = 0
+        for key, child in list(value.items()):
+            if key == "$ref" and child == EXTERNAL_SCHEMA_REF:
+                value[key] = INTERNAL_SCHEMA_REF
+                count += 1
+            else:
+                count += replace_external_schema_refs(child)
+        return count
+    if isinstance(value, list):
+        return sum(replace_external_schema_refs(item) for item in value)
+    return 0
 
 
 def assert_snapshot_semantics(instance: dict) -> None:
