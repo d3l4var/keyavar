@@ -34,6 +34,7 @@
     "source_instance_id": {
       "type": "string",
       "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
       "description": "Canonical Baaravar installation UUIDv4. Required by the target contract but blocked from runtime use until the accepted installation-identity ADR is implemented and verified."
     },
     "generated_at": {
@@ -207,21 +208,6 @@
             }
           }
         },
-        {
-          "if": {
-            "properties": {
-              "factor_numerator": {
-                "const": 1
-              },
-              "factor_denominator": {
-                "const": 1
-              }
-            },
-            "required": ["factor_numerator", "factor_denominator"]
-          },
-          "then": {},
-          "else": {}
-        }
       ]
     },
     "priced": {
