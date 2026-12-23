@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+from math import gcd
 from pathlib import Path
 
 import yaml
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "docs/integration/schemas/catalog-price-snapshot-page.v1.schema.json"
 FIXTURE_PATH = ROOT / "docs/integration/examples/catalog-snapshot-page.valid.json"
 OPENAPI_PATH = ROOT / "docs/integration/openapi/catalog-price-snapshot.v1.yaml"
+INT64_MAX = 9_223_372_036_854_775_807
 
 
 def main() -> None:
@@ -22,16 +24,28 @@ def main() -> None:
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     validator.validate(fixture)
-    assert_page_bound(fixture)
+    assert_snapshot_semantics(fixture)
 
     invalid_page_size = copy.deepcopy(fixture)
     invalid_page_size["page_size"] = 1
-    try:
-        assert_page_bound(invalid_page_size)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("Page-size semantic check accepted an oversized page")
+    assert_semantic_rejection(invalid_page_size, "oversized page")
+
+    invalid_duplicate = copy.deepcopy(fixture)
+    invalid_duplicate["items"].append(copy.deepcopy(invalid_duplicate["items"][0]))
+    assert_semantic_rejection(invalid_duplicate, "duplicate source identity")
+
+    invalid_ratio = copy.deepcopy(fixture)
+    invalid_ratio["items"][0]["factor_numerator"] = "12"
+    invalid_ratio["items"][0]["factor_denominator"] = "2"
+    assert_semantic_rejection(invalid_ratio, "unreduced unit ratio")
+
+    invalid_amount_type = copy.deepcopy(fixture)
+    invalid_amount_type["items"][0]["price"]["amount_rial"] = 1250000
+    assert_rejected(validator, invalid_amount_type, "numeric rather than string rial amount")
+
+    invalid_amount_range = copy.deepcopy(fixture)
+    invalid_amount_range["items"][0]["price"]["amount_rial"] = "9223372036854775808"
+    assert_semantic_rejection(invalid_amount_range, "rial amount outside int64 range")
 
     invalid_currency = copy.deepcopy(fixture)
     invalid_currency["items"][0]["price"]["currency"] = "USD"
@@ -57,18 +71,44 @@ def main() -> None:
     assert referenced_schema.is_file(), "OpenAPI external JSON Schema reference is missing"
 
     print("PASS: JSON Schema meta-validation")
-    print("PASS: valid snapshot fixture and page-size semantic check")
-    print("PASS: invalid currency rejected")
-    print("PASS: cursor/has_more mismatch rejected")
-    print("PASS: malformed installation ID rejected")
-    print("PASS: malformed tombstone rejected")
+    print("PASS: valid snapshot fixture")
+    print("PASS: page-size, unique-identity, reduced-ratio, and int64 semantic checks")
+    print("PASS: JSON Schema negative cases")
     print("PASS: OpenAPI 3.1 validation")
     print("PASS: OpenAPI external schema reference")
 
 
-def assert_page_bound(instance: dict) -> None:
+def assert_snapshot_semantics(instance: dict) -> None:
     if len(instance["items"]) > instance["page_size"]:
         raise ValueError("items exceeds page_size")
+
+    seen: set[tuple[str, str]] = set()
+    for item in instance["items"]:
+        identity = (item["source_product_id"], item["source_product_unit_id"])
+        if identity in seen:
+            raise ValueError("duplicate source product/unit identity")
+        seen.add(identity)
+
+        numerator = int(item["factor_numerator"])
+        denominator = int(item["factor_denominator"])
+        if numerator > INT64_MAX or denominator > INT64_MAX:
+            raise ValueError("unit ratio exceeds signed 64-bit range")
+        if gcd(numerator, denominator) != 1:
+            raise ValueError("unit ratio is not in lowest terms")
+
+        price = item["price"]
+        if price is not None and price["status"] == "priced":
+            amount = int(price["amount_rial"])
+            if amount > INT64_MAX:
+                raise ValueError("rial amount exceeds signed 64-bit range")
+
+
+def assert_semantic_rejection(instance: dict, label: str) -> None:
+    try:
+        assert_snapshot_semantics(instance)
+    except ValueError:
+        return
+    raise AssertionError(f"Semantic validation unexpectedly accepted {label}")
 
 
 def assert_rejected(validator: Draft202012Validator, instance: dict, label: str) -> None:
