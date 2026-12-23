@@ -63,7 +63,7 @@ Record re-key locally with timestamp, old/new IDs, operator/reason and outcome; 
 
 ## 4. Owner decision
 
-The proposal remains **Proposed / Not Accepted** until the owner explicitly chooses one:
+**Initial decision gate (historical):** At the time this memo was first drafted, the proposal remained Proposed / Not Accepted pending one of the following owner choices:
 
 1. **Approve with clarifications:** accept the core lifecycle model and require sections 3.1–3.6 in the implementation specification.
 2. **Approve as written:** accept the proposal without these additional requirements (not recommended).
