@@ -24,6 +24,7 @@
 - [قراردادهای یکپارچگی](docs/integration/PRODUCT_INTEGRATION_CONTRACTS_v1.0.md)
 - [قرارداد Catalog/Price Snapshot v0.1](docs/integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.1.md)
 - [گزارش ممیزی پول، واحد و شناسه نصب بارآور](docs/audits/BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md)
+- [پیشنهاد چرخه عمر شناسه نصب بارآور](docs/architecture/BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md)
 - [وضعیت کلان و راهنمای ادامهٔ مستقل از نشست](docs/PROJECT_CONTROL/MASTER_STATE_AND_CONTINUITY_HANDOFF.md)
 
 ## روش ادامهٔ توسعه
