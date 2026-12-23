@@ -76,7 +76,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: './schemas/catalog-price-snapshot-page.v1.schema.json'
+                $ref: '../schemas/catalog-price-snapshot-page.v1.schema.json'
         '200':
           description: Idempotent replay; original snapshot and first page returned.
           headers:
@@ -87,7 +87,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: './schemas/catalog-price-snapshot-page.v1.schema.json'
+                $ref: '../schemas/catalog-price-snapshot-page.v1.schema.json'
         '400':
           $ref: '#/components/responses/InvalidRequest'
         '401':
@@ -150,7 +150,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: './schemas/catalog-price-snapshot-page.v1.schema.json'
+                $ref: '../schemas/catalog-price-snapshot-page.v1.schema.json'
         '400':
           $ref: '#/components/responses/InvalidRequest'
         '401':
