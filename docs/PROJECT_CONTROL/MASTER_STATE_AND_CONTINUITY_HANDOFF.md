@@ -153,6 +153,14 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 
 ## 9. Change Log
 
+### 2026-12-23 — I-1.1 contract design and validation baseline
+- نامزد تفصیلی I-1.1 در `docs/integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.2.md` ثبت شد؛ نسخه اولیه v0.1 حفظ شده و حذف/بازنویسی نشده است.
+- OpenAPI 3.1، JSON Schema 2020-12، نمونه معتبر payload، اسکریپت اعتبارسنجی و GitHub Actions workflow اضافه شدند.
+- برای تضمین سازگاری چندصفحه‌ای، snapshot باید از یک read-consistent source view به‌صورت immutable materialize شود؛ cursor فقط روی همان snapshot کار می‌کند. Pagination زنده با offset یا watermark به‌تنهایی کافی نیست.
+- قرارداد همچنان Proposed / design-only است. CI workflow تازه اضافه شده و نتیجه اجرای آن هنوز باید از GitHub Actions بررسی شود؛ تا مشاهده run موفق، اعتبارسنجی خودکار سبز محسوب نمی‌شود.
+- جست‌وجوی GitHub Code Search برای installation_id، install_id، device_id، machine_id، fingerprint و hostid در Baaravar نتیجه‌ای نداد، اما پاسخ API دارای `incomplete_results=true` بود؛ بنابراین T-0 full-repo audit **انجام‌شده محسوب نمی‌شود** و نبود شناسه در کل مخزن اثبات نشده است.
+- هیچ مخزن فرزند تغییر نکرده، هیچ endpoint یا runtime integration ساخته نشده، PR ادغام نشده و main دست‌نخورده مانده است.
+
 ### 2026-12-23 — ADR gate closed; Installation ID implementation spec v0.1
 - مالک در پاسخ به گزارش گیت تصمیم («ادامه بده»)، گزینهٔ **Approve with clarifications** را انتخاب کرد؛ وضعیت ADR شناسهٔ نصب از Proposed به Accepted با الزام بندهای 3.1–3.6 تغییر یافت و تصمیم در سند Review Gate (§4.1) ثبت شد.
 - سند [Implementation Spec v0.1](../architecture/BAARAVAR_INSTALLATION_ID_IMPLEMENTATION_SPEC_v0.1.md) اضافه شد: UUIDv4 خام به‌عنوان نمای canonical، مهاجرت `0045` (جدول کنترل re-key تک‌ردیفه، audit محلی append-only، تریگرهای DB-level با پنجرهٔ تراکنشی)، bootstrap هم‌گرا با `INSERT OR IGNORE` روی `UNIQUE(category,key)`، نگهبانی مسیرهای نوشتن settings، re-key اتمیک CLI، قرارداد آیندهٔ credential، taxonomi خطا، ۹ آزمون پذیرش و traceability با ADR.
@@ -186,4 +194,8 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 - تعیین پروتکل handoff برای ادامهٔ مستقل از نشست و محدودیت توکن.
 
 ### Next exact action
-**I-1.1 — تکمیل قرارداد Catalog/Price Snapshot در Keyavar:** نوشتن JSON Schema/OpenAPI نسخه‌دار و تعریف کامل خطاها، cursor پایدار، snapshot_id و قواعد tombstone/audit مطابق [قرارداد v0.1](../integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.1.md). به‌موازات، **T-0**: جست‌وجوی قطعی full-repo در `baaravar` برای هرگونه هویت نصب/دستگاه موجود (کلیدواژه‌ها: installation، install_id، device_id، machine_id، fingerprint، hostid) و ثبت یافته + SHA در گزارش ممیزی I-1.0 — این کار read-only است. گیت ADR بسته است: پذیرش با توضیحات (تصمیم مالک 2026-12-23) و مرجع پیاده‌سازی [Implementation Spec v0.1](../architecture/BAARAVAR_INSTALLATION_ID_IMPLEMENTATION_SPEC_v0.1.md) است. هیچ فایل Baaravar بدون PR تأییدشدهٔ مالک (I-1.5) تغییر نمی‌کند.
+1. **اعتبارسنجی I-1.1:** نتیجهٔ workflow جدید را روی PR #1 بررسی کن؛ خطاهای واقعی OpenAPI/JSON Schema را اصلاح کن و تا run موفق، I-1.1 را تکمیل‌شده اعلام نکن. سپس قرارداد v0.2 را به‌عنوان نامزد برای بازبینی مالک ارائه کن.
+2. **T-0 (read-only):** full-repo audit شناسه نصب در Baaravar را با checkout/فایل‌های کامل انجام بده؛ GitHub Code Search فعلی به‌دلیل `incomplete_results=true` برای اثبات نبودن شناسه کافی نیست. نتیجه و SHA فایل‌های بررسی‌شده را در گزارش I-1.0 ثبت کن.
+3. پس از تثبیت I-1.1 و T-0، **I-1.2** را در Keyavar آغاز کن: مدل mapping، staging قیمت، مالکیت فیلدها، migration proposal و reconciliation در Khabavar.
+
+گیت Installation ID بسته است: پذیرش با توضیحات (تصمیم مالک 2026-12-23) و مرجع پیاده‌سازی [Implementation Spec v0.1](../architecture/BAARAVAR_INSTALLATION_ID_IMPLEMENTATION_SPEC_v0.1.md). هیچ فایل Baaravar یا Khabavar بدون PR مستقل و تأیید صریح مالک (I-1.5) تغییر نمی‌کند.
