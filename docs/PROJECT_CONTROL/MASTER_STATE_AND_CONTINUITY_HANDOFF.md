@@ -94,9 +94,9 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 این موارد مشاهدات source-code هستند؛ آزمون runtime یا اتصال واقعی محسوب نمی‌شوند.
 
 ### موانع حل‌نشده
-1. واحد پول و مقیاس ذخیره‌سازی مبلغ در Baaravar باید از schema، migration، UI و آزمون‌های واقعی استخراج و مستند شود. تا آن زمان تبدیل به IRR ممنوع است.
+1. واحد پول و مقیاس مبلغ با شواهد کد حل شد: Baaravar مبلغ را به‌صورت INTEGER ریال ذخیره می‌کند؛ تبدیل تومان فقط برای ورودی/نمایش است. جزئیات در گزارش I-1.0 ثبت شده است.
 2. شناسهٔ پایدار installation/store در Baaravar باید تعیین شود؛ نباید از نام فروشگاه یا شناسهٔ قابل تغییر استفاده کرد.
-3. نگاشت باید بر پایهٔ `source_system + source_instance_id + source_product_id + source_unit_id` باشد؛ SKU به‌تنهایی هویت پایدار نیست.
+3. نگاشت باید بر پایهٔ `source_system + source_instance_id + source_product_id + source_product_unit_id` باشد؛ SKU به‌تنهایی هویت پایدار نیست.
 4. مالکیت محتوای ویترین در Khabavar حفظ شود؛ Snapshot نباید عنوان/توضیحات ویترین را بی‌اجازه overwrite کند.
 5. قیمت واردشده از Baaravar ابتدا باید در حالت proposal/staging باشد؛ انتشار عمومی فقط از workflow تأیید قیمت Khabavar.
 6. موجودی و available-to-sell در I-1 خارج از دامنه‌اند.
@@ -153,6 +153,13 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 
 ## 9. Change Log
 
+### 2026-12-23 — I-1.0 currency/unit audit
+- از کد و تست‌های Baaravar تأیید شد مبلغ INTEGER بر حسب ریال است؛ تبدیل تومان فقط ×/÷۱۰ برای ورودی/نمایش است.
+- ضریب واحد کالا کسر مثبت دقیق numerator/denominator نسبت به واحد پایه است.
+- شناسهٔ installation در فایل‌های بررسی‌شده پیدا نشد؛ نام/تلفن/آدرس فروشگاه هویت نصب محسوب نمی‌شوند.
+- قرارداد Catalog/Price Snapshot با فیلد amount_rial و source_product_unit_id به‌روزرسانی شد.
+- گزارش شواهد و SHAها: [BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md](../audits/BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md).
+
 ### 2026-12-23 — Initial continuity baseline
 - تثبیت Keyavar به‌عنوان تنها مرجع canonical برای برنامهٔ یکپارچه‌سازی جاری.
 - ثبت اصول Unified / Both / Automatic / Hybrid و مرزهای local-first.
@@ -161,4 +168,4 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 - تعیین پروتکل handoff برای ادامهٔ مستقل از نشست و محدودیت توکن.
 
 ### Next exact action
-**I-1.0:** در مخزن Baaravar فقط schema، migrations، product/price/unit model و تست‌ها را بررسی کن تا currency، monetary scale، unit conversion و installation identity با شواهد کد مشخص شوند. هیچ فایل Baaravar را تغییر نده؛ نتیجه را با path/line/SHA و سطح اطمینان در Keyavar ثبت کن.
+**I-1.0 ادامه:** در مخزن Baaravar فقط startup، database initialization، backup/restore و clone semantics را بررسی کن تا چرخهٔ عمر installation ID مشخص شود. هیچ فایل Baaravar را تغییر نده؛ نتیجه و ADR پیشنهادی را در Keyavar ثبت کن.
