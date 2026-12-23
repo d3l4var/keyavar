@@ -141,13 +141,15 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 5. قیمت واردشده از Baaravar ابتدا باید در حالت proposal/staging باشد؛ انتشار عمومی فقط از workflow تأیید قیمت Khabavar.
 6. موجودی و available-to-sell در I-1 خارج از دامنه‌اند.
 
-### گام‌های اجرایی
-- **I-1.0:** بررسی دقیق پول/واحد/شناسه نصب در schema و تست‌های Baaravar؛ ثبت یافته‌ها در Keyavar.
-- **I-1.1:** تکمیل JSON Schema/OpenAPI و قرارداد خطا، cursor، snapshot، tombstone و audit.
-- **I-1.2:** تعریف مدل mapping و staging در Khabavar در سطح spec و migration proposal.
-- **I-1.3:** طراحی partner credential، scope، rotation، revoke و audit.
-- **I-1.4:** طراحی contract tests و failure/replay matrix.
-- **I-1.5:** پس از تأیید مالک، اجرای تغییرات در مخازن محصول در PRهای مستقل.
+### وضعیت مراحل I-1
+مراحل زیر در نسخه قبلی این handoff به‌عنوان توالی فنی پیشنهاد شده بودند؛ با تصویب قاعده Discovery-first، این توالی فعلاً **اجرا نمی‌شود**. اسناد و خروجی‌های موجود فقط برای شناخت وضعیت فعلی نگهداری می‌شوند.
+
+- I-1.0: گزارش ممیزی پول/واحد/شناسه نصب موجود است و باید در Discovery به‌عنوان شواهد فنی مرجع بررسی شود؛ انجام این ممیزی به معنی تأیید نیازمندی اتصال نیست.
+- I-1.1: قرارداد v0.2 و OpenAPI/JSON Schema موجود، provisional technical exploration است؛ CI آن نیز هنوز سبز اثبات نشده است.
+- I-1.2 تا I-1.4: mapping، staging، partner credentials و test matrix تا تکمیل اسناد اولیه و توسعه متوقف هستند.
+- I-1.5: هرگونه پیاده‌سازی در مخازن محصول علاوه بر Definition of Ready به تأیید صریح و PR مستقل نیاز دارد.
+
+**هیچ‌یک از مراحل فوق Next Action فعلی نیست. Next Action فقط Discovery و تکمیل اسناد محصولی است.**
 
 ### معیار پذیرش I-1
 - تکرار Snapshot باعث رکورد تکراری نشود.
