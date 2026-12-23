@@ -1,0 +1,292 @@
+openapi: 3.1.0
+info:
+  title: Baaravar Partner Catalog and Price Snapshot API
+  version: 1.0.0
+  description: |
+    Design-only contract for the read-only Baaravar to Khabavar catalog/price
+    snapshot. No endpoint is asserted to exist. Runtime use is blocked until
+    I-1.5 approval and verified Baaravar Installation ID implementation.
+  contact:
+    name: Keyavar architecture
+servers:
+  - url: https://{baaravar-host}
+    description: Deployment placeholder; no production host is selected.
+    variables:
+      baaravar-host:
+        default: baaravar.example.invalid
+tags:
+  - name: Catalog snapshots
+    description: Immutable read-only catalog and base-price exports.
+paths:
+  /partner/v1/catalog/snapshots:
+    post:
+      tags: [Catalog snapshots]
+      operationId: createCatalogPriceSnapshot
+      summary: Create an immutable catalog/price snapshot and return its first page
+      description: |
+        Creates export metadata and a materialized immutable projection only.
+        It MUST NOT mutate products, prices, stock, orders, accounting, or
+        storefront publication. The request is idempotent.
+      x-required-scopes:
+        - catalog:read
+        - price:read
+      security:
+        - partnerBearer: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: 1–128 printable ASCII characters; same key and same canonical body replay the original snapshot.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 128
+            pattern: '^[\x21-\x7E]+$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [include_inactive]
+              properties:
+                include_inactive:
+                  type: boolean
+                  const: true
+                  description: Required for safe full reconciliation; inactive items are represented as tombstones.
+                page_size:
+                  type: integer
+                  minimum: 1
+                  maximum: 500
+                  default: 200
+      responses:
+        '201':
+          description: Snapshot created; first page returned.
+          headers:
+            Location:
+              description: Canonical snapshot resource URL.
+              schema:
+                type: string
+                format: uri-reference
+            Idempotency-Replayed:
+              description: False for the initial creation.
+              schema:
+                type: boolean
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/catalog-price-snapshot-page.v1.schema.json'
+        '200':
+          description: Idempotent replay; original snapshot and first page returned.
+          headers:
+            Idempotency-Replayed:
+              schema:
+                type: boolean
+                const: true
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/catalog-price-snapshot-page.v1.schema.json'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/InsufficientScope'
+        '409':
+          description: Idempotency key was already used with a different canonical request body.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '413':
+          $ref: '#/components/responses/RequestTooLarge'
+        '422':
+          description: Snapshot exceeds the documented materialization limit.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /partner/v1/catalog/snapshots/{snapshot_id}/pages:
+    get:
+      tags: [Catalog snapshots]
+      operationId: getCatalogPriceSnapshotPage
+      summary: Retrieve the next page of an existing immutable snapshot
+      description: |
+        Cursor is opaque and bound to the snapshot, source installation,
+        consumer integration, scopes, contract version, page size, ordering
+        position, and expiry. Clients MUST replay it unchanged.
+      x-required-scopes:
+        - catalog:read
+        - price:read
+      security:
+        - partnerBearer: []
+      parameters:
+        - name: snapshot_id
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 16
+            maxLength: 128
+        - name: cursor
+          in: query
+          required: true
+          description: Opaque continuation token returned by the previous page.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 4096
+      responses:
+        '200':
+          description: Requested immutable page.
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/catalog-price-snapshot-page.v1.schema.json'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/InsufficientScope'
+        '404':
+          description: Snapshot is absent or not visible to this installation/integration.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '410':
+          description: Snapshot or cursor expired; create a new snapshot.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+components:
+  securitySchemes:
+    partnerBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque
+      description: Dedicated revocable partner credential; never a local user token. Each credential is bound to one verified installation and one consumer integration.
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details with stable Keyavar extensions.
+      required: [type, title, status, code, trace_id, retryable]
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+          description: Safe operator-facing detail; no SQL, filesystem paths, secrets, or cross-tenant existence details.
+        instance:
+          type: string
+          format: uri-reference
+        code:
+          type: string
+          enum:
+            - invalid_request
+            - unauthenticated
+            - insufficient_scope
+            - resource_not_found
+            - idempotency_conflict
+            - snapshot_expired
+            - request_too_large
+            - snapshot_limit_exceeded
+            - rate_limited
+            - internal_error
+            - temporarily_unavailable
+        trace_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        retryable:
+          type: boolean
+        invalid_params:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [name, reason]
+            properties:
+              name:
+                type: string
+              reason:
+                type: string
+      additionalProperties: true
+  responses:
+    InvalidRequest:
+      description: Request is malformed or violates the contract.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unauthenticated:
+      description: Missing, invalid, expired, or revoked partner credential.
+      headers:
+        WWW-Authenticate:
+          schema:
+            type: string
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    InsufficientScope:
+      description: Credential is valid but lacks a required scope.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    RequestTooLarge:
+      description: Request exceeds configured size limits.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    RateLimited:
+      description: Rate limit exceeded; honor Retry-After and apply jitter.
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    InternalError:
+      description: Unexpected server error; retry only when retryable is true.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unavailable:
+      description: Temporary service unavailability; honor Retry-After.
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
