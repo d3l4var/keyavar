@@ -188,7 +188,7 @@ Audit records include actor/integration ID, source installation ID, snapshot ID,
 10. Invalid unit/dimension, duplicate identity, unknown enum, and malformed prices are quarantined.
 11. Khabavar editorial content is never overwritten by the import.
 12. Unpriced items never create publishable price proposals.
-13. Rial amounts round-trip exactly; floating-point and Toman conversion are absent.
+13. Rial amounts round-trip exactly as canonical decimal integer strings; floating-point and Toman conversion are absent. Values outside signed 64-bit range are rejected.
 14. Cost, margin, supplier, customer, accounting, and financial-document fields are absent.
 15. Snapshot operations have no stock, order, reservation, accounting, or publication side effects.
 16. Audit records are complete and contain no secrets/cursor tokens.
