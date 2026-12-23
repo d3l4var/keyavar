@@ -22,6 +22,13 @@
 - [معماری کلان اکوسیستم](docs/architecture/ECOSYSTEM_ARCHITECTURE_v1.0.md)
 - [مرزبندی محصولات و Entitlements](docs/architecture/PRODUCT_BOUNDARIES_AND_ENTITLEMENTS_v1.0.md)
 - [قراردادهای یکپارچگی](docs/integration/PRODUCT_INTEGRATION_CONTRACTS_v1.0.md)
+- [قرارداد Catalog/Price Snapshot v0.1](docs/integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.1.md)
+- [وضعیت کلان و راهنمای ادامهٔ مستقل از نشست](docs/PROJECT_CONTROL/MASTER_STATE_AND_CONTINUITY_HANDOFF.md)
+
+## روش ادامهٔ توسعه
+**مخزن Keyavar مرجع canonical برنامهٔ اکوسیستم است.** تصمیم‌ها، قراردادها، ممیزی‌ها، برنامهٔ آزمون، وضعیت PRها و handoffها ابتدا اینجا ثبت می‌شوند. در جریان جاری، مخازن Yadavar، Baaravar و Khabavar فقط برای ممیزی خوانده می‌شوند؛ هیچ تغییر اجرایی در آن‌ها بدون ثبت مشخصات، گیت پذیرش و تأیید مالک انجام نمی‌شود.
+
+در شروع هر نشست، ابتدا [Master State & Continuity Handoff](docs/PROJECT_CONTROL/MASTER_STATE_AND_CONTINUITY_HANDOFF.md) را بخوانید و از بخش **Next exact action** ادامه دهید. پس از هر گام، سند وضعیت و Change Log را به‌روزرسانی کنید تا کار پس از محدودیت نشست یا توکن قابل بازیابی باشد.
 
 ## وضعیت
 این مخزن مرجع تصمیم‌ها و قراردادهای بین‌محصولی است؛ پیاده‌سازی هر محصول در مخزن خودش باقی می‌ماند. اسناد میان تصمیم‌های محصولی ثبت‌شده، پیشنهادهای فنی و قابلیت‌های واقعاً پیاده‌سازی‌شده تمایز می‌گذارند.
