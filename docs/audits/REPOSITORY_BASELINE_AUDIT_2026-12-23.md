@@ -36,7 +36,7 @@ SHAs and PR states are snapshots from the audit date and must be refreshed befor
 - PR head: `docs/ecosystem-foundation` at `df11bfad50`; base: `main` at `6efc1a84b9`.
 - The PR contains 19 files and includes architecture, product boundaries, integration exploration, lifecycle gates, Discovery brief and continuity handoff.
 - The PR also contains provisional Catalog/Price Snapshot v0.2, OpenAPI/JSON Schema and validator artefacts. These must remain technical exploration until Discovery and the document gates are completed.
-- Contract Validation on the latest head was queued at the time of this refresh; two earlier PR-head runs failed in `Validate contracts and fixtures`. The current head must not be described as green until its queued run completes successfully.
+- On head `f33f68c526`, Contract Validation completed with failure in `Validate contracts and fixtures`. The subsequent current head `fd34840736` had no workflow run returned by the final refresh. Earlier PR-head runs also failed in the same validation step. The current head must not be described as green.
 
 ### Risk
 The intended canonical documentation is not yet present on the default branch. The current continuity plan depends on a Draft PR branch. Do not merge it automatically: first review the scope and mark premature technical artefacts as provisional or deferred. After owner approval, make the canonical documents available through an approved merge or another explicit archival decision.
