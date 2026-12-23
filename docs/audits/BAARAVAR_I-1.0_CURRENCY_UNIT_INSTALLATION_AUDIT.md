@@ -69,7 +69,7 @@
 
 - Generic unit table has `unit_type` and `scale`; seeded examples include piece scale 1, kilogram scale 1000, gram scale 1 and liter scale 1000.
 
-**Conclusion:** The integration identity must include the Baaravar `product_units.id` row, not just `unit_id`, SKU or unit label. The fraction expresses the relationship to the product base unit. Khabavar import must preserve this as source metadata and require an explicit conversion/mapping rule; never assume that equal unit names imply equal dimensions or quantities.
+**Conclusion (source-level design finding):** The integration identity must include the Baaravar `product_units.id` row, not just `unit_id`, SKU or unit label. The fraction expresses the relationship to the product base unit. Any future Khabavar import must preserve this as source metadata and require an explicit conversion/mapping rule; equal unit names must not be assumed to imply equal dimensions or quantities. This is not an approved journey or implementation authorization.
 
 ### 3. Installation identity
 
@@ -87,7 +87,7 @@ Blob SHAs:
 
 No stable application-installation identity was identified in these inspected sources. The UUID utility creates IDs for entities but does not itself persist a singleton installation identity. Shop name/phone/address are mutable profile data and must not be used as identity.
 
-**Conclusion:** Installation identity remains an implementation gap, not a resolved fact. Before coding, inspect application bootstrap, database initialization, settings seed, desktop data-directory lifecycle, backup/restore and clone semantics. Then define:
+**Historical conclusion at initial audit:** installation identity was an implementation gap. The subsequent read-only lifecycle review and owner decision superseded the proposal stage; the current accepted design and implementation requirements are recorded in the ADR and Implementation Spec linked below. The following bullets record the original design requirements, not proof of implementation:
 - a random immutable `installation_id` created once per new database;
 - a separate `store_id` only if a future installation may manage multiple stores;
 - explicit backup/restore/clone semantics (restoring the same logical installation should preserve identity; creating a copied independent store must have an explicit re-key workflow);
@@ -95,7 +95,7 @@ No stable application-installation identity was identified in these inspected so
 
 ## Contract impact
 
-The Catalog/Price Snapshot contract should now state:
+The initial audit recommended that a future Catalog/Price Snapshot candidate state:
 - `currency = IRR` and `amount_minor = integer rial` (the field name should avoid implying a decimal minor unit; use `amount_rial`).
 - No Toman conversion in the integration payload.
 - Unit mapping key includes source product ID and source product-unit row ID.
@@ -108,7 +108,7 @@ The Catalog/Price Snapshot contract should now state:
 2. Do not publish an item if currency/unit metadata is missing or inconsistent.
 3. No stock quantity or availability guarantee is part of I-1.
 4. This audit does not prove the actual live database has the expected seed/settings; it proves the current main source and migration definitions.
-5. Next read-only inspection: app bootstrap and data lifecycle, backup/restore tests, settings seeding and desktop installation path. Then propose the installation ID ADR here in Keyavar before any Baaravar implementation.
+5. **Historical next action — superseded:** inspect app bootstrap and data lifecycle, backup/restore tests, settings seeding and desktop installation path, then propose an installation-ID ADR before implementation. This source-level inspection and ADR proposal/review have since been documented. Remaining pre-implementation work is the definitive full-repository identifier search T-0 and the independent I-1.5 implementation gate; no runtime lifecycle test is claimed.
 
 ## Updated status and next action (2026-12-23)
 
