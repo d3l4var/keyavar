@@ -9,11 +9,11 @@
 
 ## 1. Purpose
 
-This memo makes the owner decision explicit and identifies design details that should be resolved before the proposed installation identity is treated as an accepted ADR. It does not amend the proposal into an accepted decision.
+This memo records the review history, the clarifications required by the owner, and the operative decision in §4.1. The initial review text below is historical; the ADR is now **Accepted with clarifications** for documentation/design purposes only. This memo does not authorize implementation.
 
 ## 2. Recommendation
 
-**Approve the core lifecycle model conditionally, subject to the clarifications in section 3.**
+**Historical recommendation:** approve the core lifecycle model subject to the clarifications in section 3. The owner subsequently selected this option in §4.1.
 
 The core model is appropriate for Baaravar's Local-First architecture:
 - one stable identity per logical independent installation;
@@ -32,19 +32,19 @@ Use a plain UUIDv4 string as the canonical identifier. Avoid an application-spec
 
 ### 3.2 Persistence and immutability
 
-The proposed `settings(general, installation_id)` row is acceptable only if all ordinary settings mutation paths reject update/delete of this system key. `is_system=1` is metadata, not by itself an enforcement mechanism.
+The accepted design uses the `settings(general, installation_id)` row only if all ordinary settings mutation paths reject update/delete of this system key. `is_system=1` is metadata, not by itself an enforcement mechanism.
 
-The implementation spec must identify every write path (settings service, HTTP handlers, desktop UI, import/restore utilities and direct administrative commands) and define one guarded internal bootstrap/re-key API. The identity must not appear in generic public settings responses.
+The implementation spec identifies every known write path (settings service, HTTP handlers, desktop UI, import/restore utilities and direct administrative commands) and requires one guarded internal bootstrap/re-key API. The identity must not appear in generic public settings responses.
 
 ### 3.3 Bootstrap concurrency and failure behavior
 
-Generate the ID once, after schema migration and before partner API exposure. Use a transaction and a database-level uniqueness/conditional-insert strategy suitable for SQLite. Concurrent starts must converge on the same persisted value.
+The accepted specification requires generating the ID once, after schema migration and before partner API exposure. Use a transaction and a database-level uniqueness/conditional-insert strategy suitable for SQLite. Concurrent starts must converge on the same persisted value.
 
 If the row exists but is malformed, duplicated or inaccessible, fail closed for partner export and surface a repairable local diagnostic. Never silently mint a replacement during an ordinary request or startup recovery.
 
 ### 3.4 Restore versus clone is an explicit operator intent
 
-A restore cannot reliably infer whether the operator is recovering the same logical store or creating a second independent store. Therefore:
+The accepted lifecycle rule recognizes that a restore cannot reliably infer whether the operator is recovering the same logical store or creating a second independent store. Therefore:
 - same-store disaster recovery / hardware migration: preserve ID;
 - restore-as-new-store / independent clone: require an explicit operator choice and re-key before enabling partner integrations;
 - ordinary restore must never silently re-key.
@@ -53,13 +53,13 @@ The UI/CLI wording must explain that re-key separates the new store from the ori
 
 ### 3.5 Credential revocation and offline operation
 
-A copied database may contain future partner credentials. Re-key must locally disable/delete copied credentials and mark the connection as requiring re-consent. If the machine is offline, local isolation must complete without network access; central revocation can be queued for the next authenticated connection.
+A copied database may contain future partner credentials. The accepted design requires re-key to locally disable copied credentials and mark the connection as requiring re-consent. If the machine is offline, local isolation must complete without network access; central revocation can be queued for the next authenticated connection.
 
 The future partner registry must bind each credential to one installation and support server-side revoke/rebind. Do not claim immediate central revocation while offline. No credentials or secrets are part of the installation ID itself.
 
 ### 3.6 Audit and recovery
 
-Record re-key locally with timestamp, old/new IDs, operator/reason and outcome; never record secrets. The procedure must be atomic or recoverable: a crash must not leave the database with an ambiguous ID/credential state. Define whether audit history survives re-key (recommended: yes).
+The accepted design requires recording re-key locally with timestamp, old/new IDs, operator/reason and outcome; secrets must never be recorded. The procedure must be atomic or recoverable: a crash must not leave the database with an ambiguous ID/credential state. Define whether audit history survives re-key (recommended: yes).
 
 ## 4. Owner decision
 
