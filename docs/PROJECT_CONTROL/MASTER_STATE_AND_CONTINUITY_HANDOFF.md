@@ -314,3 +314,18 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 2. Start evidence collection with real target operators in both intended segments, using the interview guide; capture anonymized records in the evidence register. If provider-specific evidence becomes relevant, verify official access and sandbox conditions independently.
 3. Keep all A/B/C/D choices open until the evidence register contains comparable customer, operational and provider facts. The owner then selects or explicitly defers the first journey.
 4. Keep PR #1 Draft/unmerged and do not modify product repositories before the corresponding approval gates.
+
+
+## 17. Discovery review CI refresh — 2026-12-23
+
+- Branch/PR head before this handoff note: `1be2216a6603b536e5a36e6b78ca94d445610331`.
+- PR workflow run `51407078508` for the preceding head `c700ca66ad888a468316b701f2b57b40ad7a677a` was cancelled when a newer commit superseded it. Its individual validation steps had completed successfully, but the run conclusion is **cancelled** and must not be reported as a successful workflow.
+- New PR workflow run `51407196684` was created for exact head `1be2216a6603b536e5a36e6b78ca94d445610331` and was **queued** at the latest refresh. No success is claimed yet.
+- PR #1 remained Open/Draft/unmerged and `mergeable=true` at the latest PR refresh. No merge was performed.
+- The four Discovery documents passed the read-only quality review described in §16; no edits were required. Customer/operator/provider evidence remains uncollected, and first journey A/B/C/D remains unselected.
+
+### Next exact action
+
+1. Refresh the current branch head, PR #1 and workflow run `51407196684`. Confirm the run's `head_sha` equals the latest branch head; inspect logs only on failure.
+2. Keep the four Discovery documents as drafts until actual evidence is collected. Do not select a journey or authorize implementation based only on repository evidence.
+3. Keep PR #1 Draft/unmerged and all child repositories untouched.
