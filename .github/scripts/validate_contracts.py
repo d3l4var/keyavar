@@ -15,6 +15,7 @@ FIXTURE_PATH = ROOT / "docs/integration/examples/catalog-snapshot-page.valid.jso
 OPENAPI_PATH = ROOT / "docs/integration/openapi/catalog-price-snapshot.v1.yaml"
 EXTERNAL_SCHEMA_REF = "../schemas/catalog-price-snapshot-page.v1.schema.json"
 INTERNAL_SCHEMA_REF = "#/components/schemas/CatalogPriceSnapshotPage"
+EXPECTED_SCHEMA_REF_COUNT = 3
 INT64_MAX = 9_223_372_036_854_775_807
 
 
@@ -68,8 +69,9 @@ def main() -> None:
     assert openapi.get("openapi") == "3.1.0", "OpenAPI document must use 3.1.0"
     openapi_for_validation = copy.deepcopy(openapi)
     schema_ref_count = replace_external_schema_refs(openapi_for_validation)
-    assert schema_ref_count == 2, (
-        f"Expected exactly two external catalog schema references, found {schema_ref_count}"
+    assert schema_ref_count == EXPECTED_SCHEMA_REF_COUNT, (
+        f"Expected {EXPECTED_SCHEMA_REF_COUNT} external catalog schema references, "
+        f"found {schema_ref_count}"
     )
     openapi_for_validation.setdefault("components", {}).setdefault("schemas", {})[
         "CatalogPriceSnapshotPage"
