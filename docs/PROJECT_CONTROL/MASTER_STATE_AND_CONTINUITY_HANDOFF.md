@@ -170,3 +170,18 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 گزارش ممیزی فقط‌خواندنی: [REPOSITORY_BASELINE_AUDIT_2026-12-23.md](../audits/REPOSITORY_BASELINE_AUDIT_2026-12-23.md).
 مقایسه جریان‌های اولویت‌دار: [FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md](FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md).
 ثبت شواهد: [DISCOVERY_EVIDENCE_REGISTER_v0.1.md](DISCOVERY_EVIDENCE_REGISTER_v0.1.md).
+
+
+## 9. اصلاح دوم CI — 2026-12-23
+
+- اجرای run `51401763045` روی commit `e58995b71ebbefb600b35c01fa8babe1ca34c0b0` نیز شکست خورد؛ log نشان داد `read_from_filename` هم مشکل resolve ارجاع نسبی را در ترکیب فعلی `openapi-spec-validator==0.7.2` حل نکرد.
+- اصلاح دوم در commit `5959e857cdb50ff570c27a2b22acbefc8eb88437` انجام شد: برای validation، دو ارجاع خارجی دقیقاً شمرده و در نسخهٔ in-memory سند OpenAPI به یک component داخلی تبدیل می‌شوند؛ JSON Schema واقعی از فایل محلی در همان component قرار می‌گیرد. سپس validator روی spec self-contained اجرا می‌شود. فایل OpenAPI اصلی همچنان ارجاع نسبی بیرونی را حفظ می‌کند و script مسیر و تعداد ارجاع‌ها را مستقل بررسی می‌کند.
+- برای commit `5959e857...` هنوز workflow run قابل مشاهده نیست؛ این راهکار نیز **تأییدنشده** است تا CI واقعی اجرا و log موفق ثبت شود. از این commit یا اصلاح CI ادعای pass نکنید.
+- head پس از commitهای مستنداتی/CI به‌روزرسانی شد؛ آخرین SHA قطعی که در refresh دیده شد `486d1a03237dcac4e74fcd440fa17a04d1e76ff5` است و commit `5959e857...` پس از آن روی همان شاخه ثبت شده؛ قبل از اقدام بعدی branch را refresh کنید.
+- سند `DISCOVERY_EVIDENCE_REGISTER_v0.1.md` در commit `140160510d0b3c0678fb6f15b3a3323810526f6b` اضافه شد. این سند وضعیت evidenceهای A/B/C و خروجی موردنیاز D را تفکیک می‌کند. هیچ گزینه‌ای انتخاب نشده است.
+
+### Next exact action
+
+1. ابتدا CI مربوط به آخرین head را از GitHub Actions refresh کنید. اگر run ایجاد نشده، trigger آن باید از مسیر معتبر GitHub انجام شود؛ اگر شکست خورد، فقط بر اساس log همان head اصلاح کنید.
+2. شواهد بیرونی A/B/C را طبق evidence register جمع‌آوری کنید؛ source-code evidence به‌تنهایی کافی نیست.
+3. هیچ تغییر runtime در Baaravar/Yadavar/Khabavar، هیچ API/schema/migration/plugin و هیچ merge تا انتخاب journey و تأیید اسناد انجام نشود.
