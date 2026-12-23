@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: contract-validation-\${{ github.workflow }}-\${{ github.ref }}
+  group: contract-validation-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
