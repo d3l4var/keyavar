@@ -1,0 +1,165 @@
+# Keyavar — Discovery Evidence Register
+
+| Field | Value |
+|---|---|
+| Document ID | KEY-DISC-003 |
+| Version | 0.1 |
+| Status | Draft — evidence collection plan; owner review required |
+| Date | 2026-12-23 |
+| Scope | Candidate first commercial proof journeys A/B/C and deferral option D |
+| Implementation authority | None |
+
+## 1. Purpose and evidence discipline
+
+This register tracks what is actually known, what is only inferred from repository material, and what must be collected from real operators, customers, environments or providers before a first journey can be selected.
+
+Evidence classes:
+
+- **R — Repository evidence:** source code, tests, architecture documents, CI and repository metadata at a named revision. It can establish that an artifact or capability exists in a codebase; it does not prove a customer need or a working external integration.
+- **O — Operational evidence:** a repeatable test in a real running environment, with environment identity, sanitized inputs, logs/results and a named operator.
+- **C — Customer evidence:** direct observation or interview with a target customer/operator, including current workflow, frequency, pain, workaround and consequence.
+- **P — Provider evidence:** current official API/partner documentation, account eligibility, written access confirmation and sandbox/production test conditions.
+- **A — Approval evidence:** explicit owner decisions on problem, scope, non-goals, risk acceptance and gate transitions.
+
+No candidate is selected by this register. No repository code, API, schema, migration, plugin, credential or deployment work is authorized.
+
+## 2. Current cross-journey baseline
+
+| Topic | What is established | What is not established | Evidence class |
+|---|---|---|---|
+| Product roles | Baaravar is shop/accounting operations; Khabavar is the first specialist online shop/reference commerce; Yadavar is the smart calendar | First customer segment, first release boundary and launch sequence | R + owner direction; A pending |
+| Baaravar → Khabavar | Product/catalog and storefront concepts exist; provisional contract and schema drafts exist in Keyavar | A real shop's willingness, representative data, safe staging, operator approval and repeatable sync | R only; C/O missing |
+| Khabavar → marketplace | Marketplace integration is discussed in an ADR and plans | Selected provider, official partner access, approved API, sandbox and any real listing lifecycle | R only; P/O missing |
+| Khabavar → Yadavar | Generic webhook/OAuth infrastructure is documented and generic probes are reported in Yadavar | Campaign-specific publisher/consumer, user consent, deduplication, update/cancel/expiry and end-to-end delivery | R only; O/C missing |
+| Discount opportunity chain | Proposed plans connect Baaravar prices, Khabavar offers and Yadavar opportunities | Provenance, price freshness, canonical destination, expiry, consent and full E2E behavior | R only; O missing |
+| Existing shop plugins | Strategic direction recorded | Target platform, customer demand, plugin lifecycle/security model and support economics | Owner direction only; C/P missing |
+| Website Builder | Later-stage extraction from proven Khabavar patterns is the intended direction | Generic capability boundary and customer requirements | Owner direction only; discovery deferred |
+
+## 3. Candidate A — Baaravar → Khabavar catalog and base-price publication
+
+### Repository-level evidence already recorded
+- Baaravar contains local product, unit and price operations.
+- Khabavar contains catalog/product/variant and storefront price concepts.
+- The reviewed code paths did not establish a partner-scoped Baaravar API or a Khabavar consumer for Baaravar snapshots.
+- The provisional Keyavar contract is explicitly design-only and must not be treated as an approved interface.
+
+### Missing customer and operational evidence
+1. One named shop/operator from the intended customer segment agrees to test the workflow.
+2. Current product/price maintenance process is observed, including duplicate entry, error rate, update frequency and business consequence.
+3. A sanitized representative catalog is supplied, covering variants, sellable units, inactive products, missing prices and ambiguous units.
+4. Actual Baaravar and Khabavar versions/environments are identified; authorized access paths are confirmed.
+5. Khabavar staging behavior is demonstrated: imported records are attributable, reviewable, non-destructive to editorial content and not publicly published without approval.
+6. Repeated export/import, stale records, partial failure and manual reconciliation are demonstrated safely.
+
+### Minimum proof boundary to validate
+Read-only source extraction → attributable staging → human review/approval → visible test storefront result. No order, stock reservation/decrement, accounting entry or automatic public price update.
+
+### Evidence that closes the gap
+- Customer workflow observation/interview notes (C).
+- Sanitized sample data and mapping notes (C/R).
+- Environment/version/access record (O).
+- Recorded staging and approval walkthrough with repeat-run results (O).
+- Explicit owner approval of the problem and proof boundary (A).
+
+## 4. Candidate B — Khabavar → one Iranian marketplace
+
+### Repository-level evidence already recorded
+- Khabavar has commerce/catalog capabilities.
+- Marketplace integration remains a proposed architecture decision; no provider adapter was verified in the reviewed source.
+- Selling Khabavar's own goods through a marketplace is distinct from operating a multi-vendor marketplace.
+
+### Missing provider and customer evidence
+1. Identify the target seller/customer and the marketplace they actually need.
+2. Select exactly one marketplace based on customer demand, not assumed popularity.
+3. Obtain current official partner/API documentation and confirm the account is eligible.
+4. Confirm whether an API, partner program, sandbox, test account or approved manual process exists.
+5. Record listing fields, category mapping, image rules, price/stock semantics, rate limits, fees and update/delete behavior.
+6. Determine whether the provider permits automation and what credentials/scopes are issued.
+7. Clarify whether the proof is listing-only or includes order/cancellation/return reconciliation; do not infer lifecycle coverage from a successful listing.
+
+### Minimum proof boundary to validate
+One provider, one controlled seller account, a small approved listing set and an independently verifiable marketplace-side result. No order/payment/fulfillment/return/accounting claim unless separately tested.
+
+### Evidence that closes the gap
+- Customer/provider selection rationale (C).
+- Official provider documentation and written eligibility/access evidence (P).
+- Sandbox/test-account confirmation (P).
+- Controlled listing test with reconciliation evidence (O).
+- Explicit owner approval of provider, scope and non-goals (A).
+
+## 5. Candidate C — Khabavar → Yadavar verified campaign event
+
+### Repository-level evidence already recorded
+- Yadavar documents generic inbound/outbound integration and webhook/OAuth infrastructure.
+- Generic webhook/security probes do not prove the Khabavar campaign journey.
+- Khabavar notification paths reviewed in the baseline are not evidence of production campaign publishing to Yadavar.
+
+### Missing customer, publisher and user evidence
+1. Identify a real Khabavar operator who creates and owns campaigns.
+2. Define a campaign's business meaning: offer, event, advertisement, reminder or recommendation.
+3. Identify who verifies the publisher and who may create, approve, update, cancel or revoke a campaign.
+4. Identify a test-user cohort and obtain explicit opt-in for campaign delivery/calendar treatment.
+5. Define start/end time, timezone, eligibility/audience, destination, status and expiry.
+6. Demonstrate stable event identity, deduplication, retry, update, cancellation and expiry.
+7. Confirm that private calendar/task/note content is never exposed to the publisher.
+8. Define the distinction between organic relevance and paid placement.
+
+### Minimum proof boundary to validate
+One verified publisher → one explicitly approved campaign → one opted-in test cohort → one attributable Yadavar event with controlled update/cancel/expiry. No broad publisher onboarding, paid ranking or private-calendar disclosure.
+
+### Evidence that closes the gap
+- Publisher/operator workflow and responsibility record (C).
+- Test-user consent and calendar-treatment walkthrough (C/O).
+- Campaign lifecycle test evidence including retries and duplicate suppression (O).
+- Privacy and publisher-verification policy decision (A).
+- Explicit owner approval of event semantics and scope (A).
+
+## 6. Option D — targeted discovery before selection
+
+Choose this option if no candidate has enough customer/provider evidence to justify prioritization. D is not a failure or a permanent pause; it is a bounded evidence-gathering phase.
+
+Suggested activities:
+- Interview a small, deliberately varied set of physical retailers and online-first businesses about catalog duplication, marketplace operations and campaign/event distribution.
+- Observe at least one current workflow rather than relying only on feature requests.
+- Ask each candidate customer to rank the business consequence of the problem and show the current workaround.
+- For marketplace interest, contact only the provider(s) customers actually use and request official partner-access information.
+- For Yadavar events, test the user value and consent expectations with real prospective users before designing campaign delivery.
+- Record negative evidence and reasons a journey should not be pursued.
+
+D exit criteria: comparable evidence exists for A/B/C; customer urgency, commercial consequence, proof feasibility, failure containment and operational ownership can be discussed using facts rather than assumptions.
+
+## 7. Common interview and evidence capture template
+
+For every interview or observed workflow, record:
+
+- Date, participant role and business type (avoid unnecessary personal data).
+- Current tools and workflow, from trigger to completion.
+- Frequency and approximate volume.
+- Where duplication, delay, errors or lost opportunities occur.
+- Current workaround and its cost/risk.
+- What the participant would consider a successful outcome.
+- Existing systems, versions and access constraints.
+- Who can authorize a test and who operates/supports it.
+- Sanitized artifacts supplied and their provenance.
+- Direct quotes only with permission; otherwise paraphrase.
+- Contradictory evidence, confidence and open questions.
+
+Do not collect passwords, live secrets, unnecessary customer records or unredacted financial/personal data in this register.
+
+## 8. Selection gate
+
+A, B or C may be recommended only when the corresponding minimum evidence set is available. The owner makes the selection. Technical convenience alone is not a selection criterion.
+
+Before transition to initial product documents, the owner must explicitly approve:
+- the target customer/user and evidenced problem;
+- the first journey and proof boundary;
+- measurable success and failure criteria;
+- non-goals and risk limits;
+- data ownership, authorization/consent and operational support;
+- whether discovery is complete enough to proceed.
+
+## 9. Current decision
+
+**No candidate selected.** A/B/C remain hypotheses with repository-level evidence but missing customer/operational/provider proof. D remains available if evidence collection cannot close those gaps.
+
+**Implementation status: BLOCKED.** This register is a discovery instrument only.
