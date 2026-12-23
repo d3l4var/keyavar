@@ -202,3 +202,11 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 2. پس از تأیید CI، PR #1 را همچنان Draft نگه دارید؛ بررسی کیفیت محتوای قراردادها و هم‌پوشانی/انسجام اسناد را جدا از CI انجام دهید.
 3. از طریق پروتکل مصاحبه، شواهد مشتری واقعی جمع‌آوری شود. تا وقتی مصاحبه/مشاهده واقعی در دسترس نیست، هیچ نتیجهٔ بازار یا journey selection ثبت نشود.
 4. مالک A/B/C/D را پس از مشاهدهٔ evidence register انتخاب کند. هیچ implementation یا تغییر مخزن فرزند مجاز نیست.
+
+
+## 11. CI نتیجهٔ اصلاح سوم — 2026-12-23
+
+- GitHub Actions push run `51402513587` برای commit `8108d666aaf2e155a742cc7dc472a75e9cd38ecd` با نتیجهٔ **success** کامل شد. تمام مراحل job شامل setup، نصب validatorها و `Validate contracts and fixtures` موفق بودند.
+- این نتیجه نشان می‌دهد اسکریپت اعتبارسنجی در همین commit، شامل JSON Schema meta-validation، fixture و negative checks، تبدیل سه external ref به component و rewrite ارجاع‌های داخلی `$defs`، و OpenAPI validation را با موفقیت اجرا کرده است.
+- این pass فقط مربوط به push workflow همان commit است؛ PR workflow برای همان SHA در زمان آخرین مشاهده queued بود. همچنین این نتیجه، تأیید نیازمندی/قرارداد از سوی مالک یا مجوز implementation نیست.
+- پس از این یادداشت، head شاخه به‌روزرسانی می‌شود؛ CI نهایی PR را برای head جدید دوباره بررسی کنید و نتیجه را جداگانه ثبت کنید.
