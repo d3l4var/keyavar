@@ -153,6 +153,13 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 
 ## 9. Change Log
 
+### 2026-12-23 — Installation lifecycle trace
+- مسیر دیتابیس CLI از `--db` یا `BARAVAR_DATA_DIR` و مسیر Desktop از `os.UserConfigDir()` تعیین می‌شود.
+- startup پس از اتصال، Migration را اجرا می‌کند؛ سرویس Desktop نیز همین DB را باز می‌کند.
+- Backup با SQLite `VACUUM INTO` ساخته می‌شود و Restore فایل DB را با فایل موقت و Rename اتمیک جایگزین می‌کند؛ بنابراین شناسهٔ ذخیره‌شده داخل DB در backup/restore عادی حفظ خواهد شد.
+- شناسه نصب فعلی وجود ندارد؛ نام/تلفن/آدرس فروشگاه مناسب نیست.
+- پیشنهاد ADR برای شناسه immutable داخل settings، حفظ در restore، و re-key صریح در clone در Keyavar ثبت شد.
+
 ### 2026-12-23 — I-1.0 currency/unit audit
 - از کد و تست‌های Baaravar تأیید شد مبلغ INTEGER بر حسب ریال است؛ تبدیل تومان فقط ×/÷۱۰ برای ورودی/نمایش است.
 - ضریب واحد کالا کسر مثبت دقیق numerator/denominator نسبت به واحد پایه است.
@@ -168,4 +175,4 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 - تعیین پروتکل handoff برای ادامهٔ مستقل از نشست و محدودیت توکن.
 
 ### Next exact action
-**I-1.0 ادامه:** در مخزن Baaravar فقط startup، database initialization، backup/restore و clone semantics را بررسی کن تا چرخهٔ عمر installation ID مشخص شود. هیچ فایل Baaravar را تغییر نده؛ نتیجه و ADR پیشنهادی را در Keyavar ثبت کن.
+**گیت تصمیم I-1.0:** سند پیشنهادی [Baaravar Installation ID Lifecycle ADR](../architecture/BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md) را بازبینی و تأیید کن. پس از تأیید، مشخصات دقیق migration، bootstrap، clone/re-key و آزمون‌ها را تکمیل کن؛ تا قبل از آن هیچ فایل Baaravar تغییر نکند.
