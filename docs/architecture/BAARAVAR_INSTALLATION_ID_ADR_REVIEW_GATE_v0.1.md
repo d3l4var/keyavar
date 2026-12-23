@@ -3,7 +3,7 @@
 - **Document ID:** KEY-ADR-BAARAVAR-ID-REVIEW-001
 - **Version:** 0.1
 - **Date:** 2026-12-23
-- **Status:** Review memo; no decision or implementation authorization
+- **Status:** Review memo; owner decision recorded 2026-12-23 (§4.1). Implementation authorization is NOT created by this document.
 - **Related proposal:** [BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md](BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md)
 - **Related audit:** [BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md](../audits/BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md)
 
@@ -70,6 +70,14 @@ The proposal remains **Proposed / Not Accepted** until the owner explicitly choo
 3. **Request changes:** specify the sections or lifecycle behavior to revise.
 
 No implementation in Baaravar is authorized by this review memo. After approval, the next deliverable is a detailed migration/bootstrap/settings-guard/restore-clone-rekey/credential-lifecycle specification with acceptance tests, all first recorded in Keyavar.
+
+### 4.1 Decision record — 2026-12-23
+
+The owner selected **Option 1: Approve with clarifications**, replying «ادامه بده» to the decision-gate report that presented the three options above. Consequences:
+
+- The [ADR Proposal v0.1](BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md) status changed from *Proposed* to **Accepted with clarifications**; sections 3.1–3.6 became normative requirements.
+- [Implementation Spec v0.1](BAARAVAR_INSTALLATION_ID_IMPLEMENTATION_SPEC_v0.1.md) is the reference design for migration/bootstrap/settings-guard/restore-clone-rekey/credential-lifecycle and its acceptance tests.
+- This record authorizes documentation only. No Baaravar code change is authorized; implementation enters through I-1.5 with independently approved PRs.
 
 ## 5. Evidence limits
 
