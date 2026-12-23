@@ -273,3 +273,23 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 2. Finish the status/authority consistency pass over remaining PR files. Do not treat accepted ADR design as permission for implementation.
 3. Keep PR #1 Draft and unmerged. Do not modify Baaravar, Yadavar or Khabavar.
 4. Continue customer/operator discovery for the Keyavar mission and first journey; the first commercial journey remains unselected.
+
+
+## 15. Latest installation-identity consistency pass and CI — 2026-12-23
+
+- Latest branch/PR refresh before this handoff update: `docs/ecosystem-foundation` at `ffe590f90381960b3bc310a2dc425166576fd7a2`; PR #1 Open, Draft, unmerged, `mergeable=true`, 87 commits and 23 changed files. Base `main` remains `6efc1a84b99da431571867fd41627f1e49dedf4d`.
+- The previously pending PR workflow run `51405214962` completed **success** for exact head `f13ca49757d1bfeb0ebac3ea1e86ee5f5e7be690`.
+- A focused follow-up review found remaining historical wording inconsistencies in the Baaravar installation-identity documents. Corrected on this Keyavar documentation branch only:
+  - `BAARAVAR_INSTALLATION_ID_ADR_REVIEW_GATE_v0.1.md` — commit `4e7b95dbd66483cf28537f7883375adb90be59a3`: clarified that §§1–3 contain historical review/recommendation text and that §4.1 is the operative owner decision; implementation authority remains explicitly excluded.
+  - `BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md` — commit `4a96d3b129f3f96254bc5103913d7a5c6ed47112`: persistence wording now directly specifies canonical plain UUIDv4 without an application prefix, consistent with Review Gate §3.1 and Implementation Spec §3.
+  - `BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md` — commit `ffe590f90381960b3bc310a2dc425166576fd7a2`: initial identity gap and next action are marked historical/superseded by the source-level lifecycle review and accepted design; T-0 and I-1.5 remain open.
+- Latest head check: GitHub Actions PR check `51406993332` for exact SHA `ffe590f90381960b3bc310a2dc425166576fd7a2` was **queued** at the time of this entry; no success is claimed for this head. The earlier success on `f13ca497...` does not validate the later documentation commits.
+- No Baaravar, Yadavar or Khabavar files were changed. No product code, API, schema, migration, credentials, deployment or runtime behavior was changed. No T-0 full-repository identifier search or lifecycle runtime test is claimed.
+- The ADR is accepted with clarifications for documentation/design only. The Implementation Spec is a planning reference; I-1.5 and owner-approved PRs are still required before Baaravar implementation. Candidate first commercial journey A/B/C/D remains unselected; no customer interviews/provider sandbox/E2E proof is newly evidenced.
+
+### Next exact action
+
+1. Refresh run `51406993332` and verify whether it completed for exact head `ffe590f90381960b3bc310a2dc425166576fd7a2`. If failed, inspect that run's job logs and fix only a demonstrated cause.
+2. Continue the read-only authority/status pass over remaining PR documents; preserve distinction between accepted design, proposed journey, and implemented capability.
+3. Keep PR #1 Open/Draft/unmerged. Do not write to `main` or the Baaravar/Yadavar/Khabavar repositories.
+4. Continue customer/operator and provider discovery using the neutral interview guide and evidence register. Do not select A/B/C/D until evidence is recorded and the owner chooses.
