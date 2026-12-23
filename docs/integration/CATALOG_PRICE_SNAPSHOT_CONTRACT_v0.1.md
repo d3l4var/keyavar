@@ -119,4 +119,4 @@ No stock reservation, order ingestion, marketplace publishing, campaign notifica
 
 ## 10. Blocking decisions
 
-Money and unit semantics are now resolved by source-code evidence: integer rial and exact rational product-unit conversion. **Stable installation identity remains unresolved.** Inspect Baaravar startup/database lifecycle and backup/restore semantics; then propose an immutable persisted installation ID and explicit clone/restore rules before implementation.
+Money and unit semantics are resolved by source-code evidence: integer rial and exact rational product-unit conversion. The startup/database and backup/restore source trace is complete, and a persisted installation-ID lifecycle proposal now exists. **The owner decision remains open:** the ADR is Proposed, not Accepted. Review [the ADR decision gate](../architecture/BAARAVAR_INSTALLATION_ID_ADR_REVIEW_GATE_v0.1.md). Until explicit approval, do not implement the identity, partner API or connector in Baaravar. After approval, complete the migration/bootstrap/clone-rekey/credential-lifecycle specification and tests in Keyavar first.
