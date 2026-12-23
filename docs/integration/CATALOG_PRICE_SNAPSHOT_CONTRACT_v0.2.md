@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Contract | KEY-INT-I1 |
-| Version | 0.2 (design-complete candidate) |
-| Status | Proposed; documentation only; not implemented |
+| Version | 0.2 (conditional design candidate; review only if journey A is selected) |
+| Status | Conditional proposal; not approved as the first journey; documentation only; not implemented |
 | Date | 2026-12-23 |
 | Producer | Baaravar |
 | Consumer | Khabavar / Reference Commerce |
@@ -14,7 +14,7 @@
 
 ## 1. Purpose and scope
 
-I-1 transfers a bounded, immutable, read-only projection of Baaravar product/unit identity and base sale price to Khabavar. Khabavar may create or update external mappings and price proposals in staging. It remains authoritative for editorial storefront content and approval/publication of storefront prices.
+If the owner selects candidate A after Discovery, I-1 would transfer a bounded, immutable, read-only projection of Baaravar product/unit identity and base sale price to Khabavar. Until that decision, this is a conditional design candidate and does not establish A as the first commercial journey. Khabavar may create or update external mappings and price proposals in staging. It remains authoritative for editorial storefront content and approval/publication of storefront prices.
 
 This contract does not create orders, reserve or deduct stock, write accounting documents, publish marketplace listings, or send Yadavar notifications. It does not expose purchase cost, margin, supplier/contact data, customer data, accounting identifiers, or financial documents.
 
@@ -208,4 +208,4 @@ No stock/availability guarantee, reservation, order ingestion, marketplace publi
 
 This document set defines intended behavior only. It does not prove that either product currently exposes these endpoints, stores snapshots, issues partner credentials, or passes the acceptance tests. The Installation ID ADR was accepted with clarifications on 2026-12-23, but Baaravar implementation and its tests remain a hard prerequisite for runtime use of \`source_instance_id\`.
 
-The v0.1 contract remains available as the initial decision record. This v0.2 set is the detailed I-1.1 design candidate and requires review before it is treated as an approved implementation contract.
+The v0.1 contract remains available as the initial decision record. This v0.2 set is a conditional I-1.1 design candidate. It must not be treated as the selected journey or an approved implementation contract unless A is explicitly selected and the applicable product/design gates are approved.
