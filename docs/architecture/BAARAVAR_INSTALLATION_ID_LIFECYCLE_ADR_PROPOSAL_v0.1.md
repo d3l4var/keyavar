@@ -22,7 +22,7 @@ Use one immutable `installation_id` per independent Baaravar data installation. 
 ### Persistence
 
 - Persist `installation_id` in the existing `settings` table under category `general`, key `installation_id`, value type `text`, `is_system=1`.
-- Generate a cryptographically random UUIDv4 with an application-level prefix/format policy during first successful bootstrap after migrations.
+- Generate a cryptographically random, canonical plain UUIDv4 (lowercase dashed form; no application prefix) during first successful bootstrap after migrations.
 - Use an idempotent transaction and a uniqueness/validation check; concurrent startup must never create two identities.
 - Treat the value as immutable through normal settings APIs and UI.
 - Do not derive it from shop name, phone, address, hostname, MAC address, OS user, filesystem path, or other mutable/device-identifying attributes.
