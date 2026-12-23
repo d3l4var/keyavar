@@ -354,3 +354,22 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 3. The next substantive project activity is Discovery evidence collection, not additional speculative architecture: obtain anonymized workflow evidence from both owner-defined target segments and verify provider access only for candidates that remain relevant.
 4. Once evidence is recorded, present the owner with a concise mission/problem/scope decision brief. Only after explicit approval prepare the Initial Product Brief; then Development Specs, Execution Plan/Test Strategy, and Runbooks in sequence.
 5. Keep PR #1 Open/Draft/unmerged and all child repositories read-only until their respective approval gates.
+
+
+## 19. Latest PR validation and owner-decision register — 2026-12-23
+
+- Fresh GitHub refresh confirmed branch `docs/ecosystem-foundation` and PR #1 head were both `a42728ca15f950a86f3f5d06349f943a81a67575`. PR #1 remains Open/Draft/unmerged, targets `main`, and reports `mergeable=true` / `mergeable_state=clean`. It contains 92 commits and 23 changed files.
+- Main remains at `6efc1a84b99da431571867fd41627f1e49dedf4d`. Compare `main...docs/ecosystem-foundation`: 92 commits ahead, 0 behind. No main write or merge occurred.
+- Exact-head PR workflow run `51408842430` for `a42728ca15f950a86f3f5d06349f943a81a67575` completed **success**. Job `Validate OpenAPI and JSON Schema` and all steps passed. This proves the checked-in OpenAPI/JSON Schema and fixtures pass that CI validator only; it is not runtime or cross-product E2E proof.
+- Created `docs/PROJECT_CONTROL/OWNER_DIRECTION_AND_OPEN_DECISIONS_v0.1.md` — commit `c0f49e400ddafa903767ccdad24200ef8bb6e45a`. It records nine owner-provided directions (OD-01…OD-09), distinguishes proposed architecture principles from explicit owner decisions, and lists open decisions OD-10…OD-17. It deliberately grants no implementation authority.
+- Linked the register from README — commit `d1714c57f1e4b3623611a6a8f571f78aaea14d63`.
+- Re-read KEY-GOV-001 and Discovery documents. The user's stated sequence (understand purpose → initial/product docs → development/design docs → execution docs → runbooks → implementation) is accurately represented in KEY-GOV-001. The lifecycle document remains Proposed pending explicit approval. Discovery v0.2 already captures both target segments, the three existing products, Khabavar's reference role and the later website-builder direction; the decision brief and evidence register correctly leave A/B/C unselected and D available.
+- No interviews, observed customer workflows, marketplace access confirmation or operational E2E proofs are evidenced. No product repository, product code, APIs, schemas, migrations, credentials, deployments or runtime environments were changed.
+
+### Next exact action
+
+1. Refresh branch/PR and exact-head CI after the two documentation commits `c0f49e4` and `d1714c5`; the success of run `51408842430` applies only to its earlier exact SHA.
+2. Review KEY-GOV-001 and KEY-GOV-002 together for owner approval. Do not mark either Approved without explicit owner confirmation.
+3. Use OD-01…OD-09 as recorded planning direction; do not ask the owner to restate them. Gather the missing customer/operator/provider/operational evidence needed for OD-10…OD-17.
+4. After the owner confirms the mission and first journey, produce the Initial Product Brief for that journey. Follow the lifecycle in order; do not prepare implementation tasks or modify child repositories ahead of approval.
+5. Keep PR #1 Draft/unmerged and `main` unchanged.
