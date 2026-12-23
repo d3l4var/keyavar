@@ -22,6 +22,11 @@ def main() -> None:
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     validator.validate(fixture)
+    assert len(fixture["items"]) <= fixture["page_size"], "page contains more items than page_size"
+
+    invalid_page_size = copy.deepcopy(fixture)
+    invalid_page_size["page_size"] = 1
+    assert len(invalid_page_size["items"]) > invalid_page_size["page_size"], "fixture must exercise the page-size bound"
 
     invalid_currency = copy.deepcopy(fixture)
     invalid_currency["items"][0]["price"]["currency"] = "USD"
@@ -40,14 +45,14 @@ def main() -> None:
     assert_rejected(validator, invalid_tombstone, "inactive item without deactivation timestamp")
 
     assert openapi.get("openapi") == "3.1.0", "OpenAPI document must use 3.1.0"
-    validate_spec(openapi)
+    validate_spec(openapi, base_uri=OPENAPI_PATH.as_uri())
 
     referenced_schema = OPENAPI_PATH.parent / "schemas/catalog-price-snapshot-page.v1.schema.json"
     assert referenced_schema.resolve() == SCHEMA_PATH.resolve()
     assert referenced_schema.is_file(), "OpenAPI external JSON Schema reference is missing"
 
     print("PASS: JSON Schema meta-validation")
-    print("PASS: valid snapshot fixture")
+    print("PASS: valid snapshot fixture and page-size bound")
     print("PASS: invalid currency rejected")
     print("PASS: cursor/has_more mismatch rejected")
     print("PASS: malformed installation ID rejected")
