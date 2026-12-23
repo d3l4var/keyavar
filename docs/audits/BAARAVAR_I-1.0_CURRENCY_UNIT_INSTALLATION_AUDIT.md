@@ -110,6 +110,8 @@ The Catalog/Price Snapshot contract should now state:
 4. This audit does not prove the actual live database has the expected seed/settings; it proves the current main source and migration definitions.
 5. Next read-only inspection: app bootstrap and data lifecycle, backup/restore tests, settings seeding and desktop installation path. Then propose the installation ID ADR here in Keyavar before any Baaravar implementation.
 
-## Next exact action
+## Updated status and next action (2026-12-23)
 
-Continue I-1.0 by tracing Baaravar startup/database lifecycle and backup/restore semantics to determine how a stable installation ID should be generated, persisted, preserved on restore and regenerated on intentional clone. Record only evidence and a proposal in Keyavar; do not modify Baaravar.
+The startup/database and backup/restore lifecycle trace is complete at source-inspection level. The proposed lifecycle ADR is recorded in [BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md](../architecture/BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md), and its owner decision requirements are summarized in [BAARAVAR_INSTALLATION_ID_ADR_REVIEW_GATE_v0.1.md](../architecture/BAARAVAR_INSTALLATION_ID_ADR_REVIEW_GATE_v0.1.md).
+
+**Current gate:** owner review/approval of the proposed lifecycle model. The ADR is still Proposed, not Accepted. No Baaravar files may be changed until explicit approval. The review memo recommends approval with the clarifications in sections 3.1–3.6. Source inspection is not runtime verification; lifecycle behavior still requires implementation and tests.
