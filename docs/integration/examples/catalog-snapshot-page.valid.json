@@ -16,11 +16,11 @@
       "product_name": "Example product",
       "unit_name": "Each",
       "item_state": "active",
-      "factor_numerator": 1,
-      "factor_denominator": 1,
+      "factor_numerator": "1",
+      "factor_denominator": "1",
       "price": {
         "status": "priced",
-        "amount_rial": 1250000,
+        "amount_rial": "1250000",
         "currency": "IRR",
         "valid_from": "2026-12-23T00:00:00Z",
         "valid_until": null
@@ -36,8 +36,8 @@
       "product_name": "Discontinued example product",
       "unit_name": "Box",
       "item_state": "inactive",
-      "factor_numerator": 12,
-      "factor_denominator": 1,
+      "factor_numerator": "12",
+      "factor_denominator": "1",
       "price": null,
       "source_updated_at": "2026-12-23T11:50:00Z",
       "deactivated_at": "2026-12-23T11:50:00Z"
