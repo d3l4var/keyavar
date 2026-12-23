@@ -69,6 +69,8 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 
 این جدول snapshot تاریخی است، نه ادعای وضعیت زنده. در هر نشست، وضعیت PR، SHA شاخه و base، CI و فایل‌های تغییرکرده را از GitHub دوباره بخوانید. هیچ PRی صرفاً به‌دلیل Draft بودن یا mergeable=true بودن آمادهٔ ادغام تلقی نشود.
 
+**تنظیمات محافظتی مخزن (مشاهدهٔ زنده 2026-12-23):** شاخهٔ main در GitHub با `protected=false` گزارش شد و required status check ندارد. پیش از اولین merge باید پس از اثبات CI، حفاظت شاخه و الزام بررسی/چک‌ها تنظیم شود؛ در این جریان هیچ تنظیم مخزن بدون تأیید صریح تغییر نمی‌کند.
+
 ## 6. مسیر جاری: Baaravar → Khabavar (I-1 Catalog/Price Snapshot)
 
 ### هدف
@@ -154,6 +156,7 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 ## 9. Change Log
 
 ### 2026-12-23 — I-1.1 contract design and validation baseline
+- برای جلوگیری از خطای گردکردن در کلاینت‌های JavaScript، مبلغ ریالی و ضرایب تبدیل واحد در payload به‌صورت رشته‌های عدد صحیح ده‌دهی canonical تعریف شدند؛ validator دامنهٔ int64، کاهش‌یافتگی کسر و یکتایی کلید محصول/واحد را نیز بررسی می‌کند.
 - نامزد تفصیلی I-1.1 در `docs/integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.2.md` ثبت شد؛ نسخه اولیه v0.1 حفظ شده و حذف/بازنویسی نشده است.
 - OpenAPI 3.1، JSON Schema 2020-12، نمونه معتبر payload، اسکریپت اعتبارسنجی و GitHub Actions workflow اضافه شدند.
 - برای تضمین سازگاری چندصفحه‌ای، snapshot باید از یک read-consistent source view به‌صورت immutable materialize شود؛ cursor فقط روی همان snapshot کار می‌کند. Pagination زنده با offset یا watermark به‌تنهایی کافی نیست.
@@ -194,7 +197,7 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 - تعیین پروتکل handoff برای ادامهٔ مستقل از نشست و محدودیت توکن.
 
 ### Next exact action
-1. **اعتبارسنجی I-1.1:** نتیجهٔ workflow جدید را روی PR #1 بررسی کن؛ خطاهای واقعی OpenAPI/JSON Schema را اصلاح کن و تا run موفق، I-1.1 را تکمیل‌شده اعلام نکن. سپس قرارداد v0.2 را به‌عنوان نامزد برای بازبینی مالک ارائه کن.
+1. **اعتبارسنجی I-1.1:** workflow در GitHub فعال است اما برای SHA فعلی هنوز run ثبت نشده و status صفر check دارد. اجرای آن را با push/PR event از یک مسیر مجاز GitHub Actions trigger کن؛ خطاهای واقعی OpenAPI/JSON Schema را اصلاح کن و تا run موفق، I-1.1 را تکمیل‌شده اعلام نکن. بررسی دستی فعلی فقط JSON parsing، ساختار fixture، UUIDv4، cursor، page-size، یکتایی fixture و نسبت‌های کاهش‌یافته را پوشش داده و جایگزین اجرای validator نیست. سپس قرارداد v0.2 را به‌عنوان نامزد برای بازبینی مالک ارائه کن.
 2. **T-0 (read-only):** full-repo audit شناسه نصب در Baaravar را با checkout/فایل‌های کامل انجام بده؛ GitHub Code Search فعلی به‌دلیل `incomplete_results=true` برای اثبات نبودن شناسه کافی نیست. نتیجه و SHA فایل‌های بررسی‌شده را در گزارش I-1.0 ثبت کن.
 3. پس از تثبیت I-1.1 و T-0، **I-1.2** را در Keyavar آغاز کن: مدل mapping، staging قیمت، مالکیت فیلدها، migration proposal و reconciliation در Khabavar.
 
