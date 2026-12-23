@@ -86,7 +86,7 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 
 | مخزن | PR | شاخه | وضعیت و شواهد | لینک |
 |---|---:|---|---|---|
-| Keyavar | #1 | `docs/ecosystem-foundation` | Open/Draft؛ head `df11bfad50`؛ 46 commits ahead؛ main فقط README دارد | https://github.com/d3l4var/keyavar/pull/1 |
+| Keyavar | #1 | `docs/ecosystem-foundation` | Open/Draft؛ آخرین head هنگام این ثبت `5c2e78e69a4a922d949e3ee06afce85a6ac70f39`؛ وضعیت mergeability در GitHub هنوز `false` گزارش شده و باید مجدداً بررسی شود | https://github.com/d3l4var/keyavar/pull/1 |
 | Baaravar | #5 | `fix/p0-financial-integrity` | Open/Draft؛ head `1df055ef6f`؛ 190 commits ahead؛ CI آخرین head مشاهده‌شده سبز | https://github.com/d3l4var/baaravar/pull/5 |
 | Baaravar | #6 | `docs/optional-ecosystem-integrations` | Open/Draft؛ head `1d6807deb5`؛ 6 commits ahead؛ CI سبز؛ با PR #5 در `docs/DOCUMENT_REGISTER.md` هم‌پوشانی دارد | https://github.com/d3l4var/baaravar/pull/6 |
 | Yadavar | #111 | `docs/ecosystem-client-alignment` | Open/Draft؛ 5 ahead و 8 behind؛ diverged از main | https://github.com/d3l4var/yadavar/pull/111 |
@@ -268,3 +268,14 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 - PR #1 در بازبینی زنده Open/Draft و unmerged بود؛ head پیش از این ثبت a663f216bcae5da06766864f1fdd53ef2a759d2e بود. commit مقایسه: a830712e9e13d59dd9d15968e3b1b8b378a6d266.
 - CI روی head قبلی اجرا شد و شکست خورد: workflow Contract Validation، run 51397066616؛ خطا در resolve ارجاع نسبی ./schemas/catalog-price-snapshot-page.v1.schema.json هنگام validate_spec. این خطا به‌عنوان نقص validator/مسیر مرجع ثبت می‌شود، نه اثبات ایراد رفتاری یک اتصال. اصلاح CI و ادامه قرارداد فنی تا عبور از Discovery gate متوقف است.
 - هیچ تغییری در main یا مخازن فرزند انجام نشد؛ هیچ پیاده‌سازی یا merge انجام نشد.
+
+
+## 9. ثبت ادامه کار — 2026-12-23 (پس از refresh زنده)
+
+- PR #1 همچنان Open/Draft و unmerged است؛ main روی 6efc1a84b99da431571867fd41627f1e49dedf4d دست‌نخورده باقی مانده است.
+- head شاخه docs/ecosystem-foundation پس از اصلاح اعتبارسنجی قراردادها: 5c2e78e69a4a922d949e3ee06afce85a6ac70f39.
+- آخرین اجرای CI قابل مشاهده برای head قبلی، run 51397850015 از workflow «Contract Validation» بود و در مرحله اعتبارسنجی OpenAPI شکست خورد. علت دقیق: مسیر external schema در OpenAPI از پوشه openapi/ با ./schemas/... ارجاع داده شده بود، در حالی که فایل واقعی در پوشه خواهر schemas/ قرار دارد.
+- اصلاح محدود و مستنداتی در همین شاخه انجام شد: هر دو ارجاع OpenAPI به ../schemas/catalog-price-snapshot-page.v1.schema.json تغییر یافت و مسیر assertion در validator نیز با همان محل واقعی هم‌راستا شد. این اصلاح فقط ابزار/مسیر اعتبارسنجی را درست می‌کند و به معنی تأیید قرارداد، API یا مجوز پیاده‌سازی نیست.
+- برای head جدید هنوز workflow run ثبت نشده بود؛ بنابراین وضعیت CI جدید Pending / not yet observed است، نه سبز. وضعیت mergeability نیز در آخرین خواندن false بود و نباید از روی آن نتیجه قطعی درباره conflict گرفت.
+- گام بعدی مجاز: تکمیل Discovery و گردآوری شواهد مشتری/اپراتور و دسترسی واقعی برای گزینه‌های A/B/C، بدون انتخاب مسیر به‌جای مالک. پس از تصمیم مالک، فقط همان journey وارد Initial Product Brief و تحلیل مسیرهای عادی/خطا/لغو می‌شود.
+- هیچ تغییری در مخازن Yadavar، Baaravar یا Khabavar انجام نشده و هیچ runtime integration پیاده‌سازی نشده است.
