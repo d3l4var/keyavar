@@ -73,9 +73,12 @@ def main() -> None:
         f"Expected {EXPECTED_SCHEMA_REF_COUNT} external catalog schema references, "
         f"found {schema_ref_count}"
     )
+
+    bundled_schema = copy.deepcopy(schema)
+    rewrite_schema_internal_refs(bundled_schema)
     openapi_for_validation.setdefault("components", {}).setdefault("schemas", {})[
         "CatalogPriceSnapshotPage"
-    ] = schema
+    ] = bundled_schema
     validate_spec(openapi_for_validation)
 
     referenced_schema = OPENAPI_PATH.parent / EXTERNAL_SCHEMA_REF
@@ -103,6 +106,21 @@ def replace_external_schema_refs(value: object) -> int:
     if isinstance(value, list):
         return sum(replace_external_schema_refs(item) for item in value)
     return 0
+
+
+def rewrite_schema_internal_refs(value: object) -> None:
+    if isinstance(value, dict):
+        for key, child in list(value.items()):
+            if key == "$ref" and isinstance(child, str) and child.startswith("#/$defs/"):
+                value[key] = (
+                    "#/components/schemas/CatalogPriceSnapshotPage/"
+                    + child.removeprefix("#/")
+                )
+            else:
+                rewrite_schema_internal_refs(child)
+    elif isinstance(value, list):
+        for item in value:
+            rewrite_schema_internal_refs(item)
 
 
 def assert_snapshot_semantics(instance: dict) -> None:
