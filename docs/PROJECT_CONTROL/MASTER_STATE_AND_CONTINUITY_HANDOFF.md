@@ -232,3 +232,23 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 2. Run a focused cross-document review for any remaining language that presents a candidate journey, roadmap phase, API or platform component as approved when its relevant owner gate is still open.
 3. Keep the work at Discovery/document consistency level. Collect customer/operator evidence and provider access evidence before recommending A/B/C/D. Do not create a product implementation plan for a journey that has not been selected.
 4. Keep PR #1 Draft and do not merge. No child repository or main-branch changes are authorized by this handoff.
+
+
+## 13. Latest-head CI and architecture-status consistency review — 2026-12-23
+
+- Refreshed GitHub before this work: branch `docs/ecosystem-foundation` and PR #1 both pointed to `334b3fd3986006e6d59d67924e3508c4da1a1ea2`; PR remained Open/Draft/unmerged, `mergeable=true`, `mergeable_state=clean`, 78 commits and 23 files.
+- PR workflow run `51403388438` for exactly that head completed with **success**. The earlier run `51403328525` for the preceding head was cancelled; the latest-head successful PR run supersedes it for current validation at that point in time.
+- Cross-document review of README, Discovery Brief, Decision Brief, lifecycle gates, architecture, product boundaries, integration contracts and baseline audit found a status mismatch: Discovery and lifecycle documents correctly stated that the mission, first journey and implementation scope were still awaiting owner approval, while `ECOSYSTEM_ARCHITECTURE_v1.0.md` called its content "recorded product decisions" and `PRODUCT_BOUNDARIES_AND_ENTITLEMENTS_v1.0.md` called itself a "registered product decision".
+- Corrected on this documentation branch:
+  - `ECOSYSTEM_ARCHITECTURE_v1.0.md` — commit `556f9bb36e1c1e789d7d0081fa0d0384307d1c2e`: status now explicitly says target-architecture draft requiring owner approval; a scope/authority notice distinguishes conceptual components and proposals from implemented services; P0–P4 is labeled an illustrative dependency map, not an approved roadmap.
+  - `PRODUCT_BOUNDARIES_AND_ENTITLEMENTS_v1.0.md` — commit `8af076862e6982aef092aa6a29737b116a2261ac`: status now says proposed product policy requiring owner approval; entitlement rows and acceptance criteria are not treated as approved commercial policy or proof of implementation.
+- PR file inventory at the reviewed head contained 23 files. The audit snapshot `REPOSITORY_BASELINE_AUDIT_2026-12-23.md` is a historical point-in-time record; its stated PR head/file counts must not be read as current after subsequent commits. Its audit method and scope are documented.
+- No product code, endpoint, API contract field, JSON Schema, database migration, credential, deployment or child repository was changed in this pass.
+- No customer interview, provider sandbox access or end-to-end integration has been newly evidenced. Candidate A/B/C/D selection remains pending. The current contract and architecture artifacts are still provisional.
+
+### Next exact action
+
+1. Refresh branch head, PR #1 and the PR workflow after the two architecture-status commits above. Confirm the latest PR run for the new head; inspect logs only if it fails.
+2. Continue a focused status/authority review of all remaining documents, especially Baaravar Installation ID ADR/spec/review gate and audit, to ensure accepted-for-documentation does not get confused with implementation authorization.
+3. Keep the PR Draft and do not merge. No child repository implementation is authorized.
+4. Proceed to targeted customer/operator discovery and evidence capture; do not select A/B/C/D solely from architecture convenience.
