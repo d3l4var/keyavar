@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-23
+- **آخرین ثبت:** 2026-12-23 (ADR review gate and PR/CI refresh)
 - **وضعیت:** Living document — در هر تغییر معماری، قرارداد، وضعیت PR یا گیت پذیرش به‌روزرسانی شود.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `docs/ecosystem-foundation`
@@ -153,6 +153,11 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 
 ## 9. Change Log
 
+### 2026-12-23 — Installation ID ADR review gate
+- سند بازبینی مستقل برای پیشنهاد Installation ID اضافه شد؛ توصیه: تأیید مدل اصلی با الزام رفع ابهام‌های canonical UUID، حفاظت واقعی settings، bootstrap هم‌زمان، restore-vs-clone، ابطال اعتبارنامه در حالت آفلاین و atomic recovery.
+- پیشنهاد ADR همچنان Proposed است و هیچ مجوز پیاده‌سازی ایجاد نشده است.
+- PR #1 روی SHA `43f1965c72d23f38ac25c3e30e0fe977b14e8578` باز و Draft است؛ `mergeable=true`، اما برای این SHA هیچ workflow run از نوع pull_request برنگشت و commit status برابر pending با صفر status ثبت‌شده است؛ CI سبز اثبات نشده.
+
 ### 2026-12-23 — Installation lifecycle trace
 - مسیر دیتابیس CLI از `--db` یا `BARAVAR_DATA_DIR` و مسیر Desktop از `os.UserConfigDir()` تعیین می‌شود.
 - startup پس از اتصال، Migration را اجرا می‌کند؛ سرویس Desktop نیز همین DB را باز می‌کند.
@@ -175,4 +180,4 @@ Khabavar در مرحلهٔ اعتبارسنجی، Reference Commerce Implementat
 - تعیین پروتکل handoff برای ادامهٔ مستقل از نشست و محدودیت توکن.
 
 ### Next exact action
-**گیت تصمیم I-1.0:** سند پیشنهادی [Baaravar Installation ID Lifecycle ADR](../architecture/BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md) را بازبینی و تأیید کن. پس از تأیید، مشخصات دقیق migration، bootstrap، clone/re-key و آزمون‌ها را تکمیل کن؛ تا قبل از آن هیچ فایل Baaravar تغییر نکند.
+**گیت تصمیم I-1.0:** بازبینی و تعیین تکلیف [پیشنهاد Installation ID Lifecycle ADR](../architecture/BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md) با استفاده از [سند Review Gate](../architecture/BAARAVAR_INSTALLATION_ID_ADR_REVIEW_GATE_v0.1.md). توصیه ثبت‌شده: گزینهٔ «Approve with clarifications». تا دریافت تأیید صریح، ADR پذیرفته‌شده محسوب نمی‌شود و هیچ فایل Baaravar تغییر نکند. پس از تأیید، spec کامل migration/bootstrap/settings guard/restore-clone-rekey/credential lifecycle و آزمون‌ها ابتدا در Keyavar نوشته شود.
