@@ -56,6 +56,8 @@ Khabavar خود Keyavar Platform Core نیست و نباید وابستگی اج
 
 این سند معیار هدف است، نه اعلام پیاده‌سازی. Khabavar فعلاً به‌عنوان اولین implementation مرجع انتخاب شده؛ آماده بودن اتصال‌های واقعی فقط با شواهد مخزن و E2E اثبات می‌شود. هیچ provider یا قرارداد Marketplace در این سند انتخاب نشده است.
 
-## 7. ترتیب اجرا
+## 7. توالی فرضی و مشروط، نه برنامهٔ مصوب اجرا
 
-I-0 قرارداد و احراز اتصال → I-1 catalog/price snapshot → I-2 availability/reservation/order → I-3 یک Marketplace ایرانی → I-4 campaign events به Yadavar → I-5 discounted-product Opportunity. هر فاز gate مستقل دارد و شکست فاز قبلی مانع ورود به فاز بعدی است.
+توالی زیر صرفاً یک نقشهٔ وابستگی احتمالی برای بحث معماری است و **اولویت، ترتیب تحویل یا مجوز اجرا محسوب نمی‌شود**: I-0 قرارداد و احراز اتصال → I-1 catalog/price snapshot → I-2 availability/reservation/order → I-3 یک Marketplace ایرانی → I-4 campaign events به Yadavar → I-5 discounted-product Opportunity.
+
+انتخاب نخستین journey همچنان در Discovery باز است. هر مسیر باید مستقل از این توالی فرضی، با شواهد مشتری/اپراتور و دسترسی عملیاتی بررسی شود. فقط پس از انتخاب صریح مالک، برای همان مسیر اسناد محصول، طراحی، اجرا و Runbook تهیه می‌شود. هر فاز در آینده gate مستقل خواهد داشت و شکست فاز قبلی مانع ورود به فاز بعدی است.
