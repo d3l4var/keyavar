@@ -1,0 +1,48 @@
+{
+  "contract_version": "1.0",
+  "snapshot_id": "snap_01JGF2Y7V8Q9M3N4P5R6S7T8U9",
+  "source_system": "baaravar",
+  "source_instance_id": "00000000-0000-4000-8000-000000000001",
+  "generated_at": "2026-12-23T12:00:00Z",
+  "expires_at": "2026-12-24T12:00:00Z",
+  "include_inactive": true,
+  "page_size": 200,
+  "items": [
+    {
+      "source_product_id": "product-1001",
+      "source_product_unit_id": "product-unit-1001-each",
+      "source_unit_id": "unit-each",
+      "sku": "SKU-1001",
+      "product_name": "Example product",
+      "unit_name": "Each",
+      "item_state": "active",
+      "factor_numerator": 1,
+      "factor_denominator": 1,
+      "price": {
+        "status": "priced",
+        "amount_rial": 1250000,
+        "currency": "IRR",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "valid_until": null
+      },
+      "source_updated_at": "2026-12-23T11:45:00Z",
+      "deactivated_at": null
+    },
+    {
+      "source_product_id": "product-1002",
+      "source_product_unit_id": "product-unit-1002-box",
+      "source_unit_id": "unit-box",
+      "sku": null,
+      "product_name": "Discontinued example product",
+      "unit_name": "Box",
+      "item_state": "inactive",
+      "factor_numerator": 12,
+      "factor_denominator": 1,
+      "price": null,
+      "source_updated_at": "2026-12-23T11:50:00Z",
+      "deactivated_at": "2026-12-23T11:50:00Z"
+    }
+  ],
+  "has_more": false,
+  "next_cursor": null
+}
