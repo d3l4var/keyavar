@@ -252,3 +252,24 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 2. Continue a focused status/authority review of all remaining documents, especially Baaravar Installation ID ADR/spec/review gate and audit, to ensure accepted-for-documentation does not get confused with implementation authorization.
 3. Keep the PR Draft and do not merge. No child repository implementation is authorized.
 4. Proceed to targeted customer/operator discovery and evidence capture; do not select A/B/C/D solely from architecture convenience.
+
+
+## 14. Baaravar Installation ID decision-status reconciliation — 2026-12-23
+
+- Reviewed the installation identity proposal, review gate, implementation specification and I-1.0 audit together.
+- Found two stale/contradictory status statements:
+  1. Review Gate §4 historical text said the ADR remained Proposed / Not Accepted, while §4.1 recorded the later owner choice Option 1 (Approve with clarifications).
+  2. I-1.0 audit's final status still said the ADR was Proposed and awaiting owner approval, despite the recorded owner decision and accepted-with-clarifications ADR status.
+- Corrected:
+  - `BAARAVAR_INSTALLATION_ID_ADR_REVIEW_GATE_v0.1.md` — commit `90682cf102fd1c0da2583c0b5e31944276c03fac`: §4 now labels the three options as the historical initial decision gate; §4.1 remains the operative decision record.
+  - `BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md` — commit `d2c38b538617300477eeb269a652a5d821495b18`: current status now reflects accepted-with-clarifications for documentation/design, while preserving the separate I-1.5 implementation gate and mandatory T-0 full-repository identifier search.
+- The ADR proposal's prefix wording is explicitly superseded by Review Gate §3.1; canonical identifier is plain UUIDv4. The implementation spec is accepted as a planning/design reference, not authorization to modify Baaravar.
+- No Baaravar repository files, code, migration or runtime behavior were changed. No T-0 full-repository search or runtime lifecycle test is claimed.
+- PR CI run `51405068393` was observed in progress for head `8af0768...` while the branch advanced. It does not validate the later head `1bb7325...` or the two subsequent commits. The latest head must receive its own completed PR workflow before claiming CI green.
+
+### Next exact action
+
+1. Refresh the branch, PR and workflow runs after commits `90682cf...` and `d2c38b5...`; wait for and verify a completed PR run on the exact latest head.
+2. Finish the status/authority consistency pass over remaining PR files. Do not treat accepted ADR design as permission for implementation.
+3. Keep PR #1 Draft and unmerged. Do not modify Baaravar, Yadavar or Khabavar.
+4. Continue customer/operator discovery for the Keyavar mission and first journey; the first commercial journey remains unselected.
