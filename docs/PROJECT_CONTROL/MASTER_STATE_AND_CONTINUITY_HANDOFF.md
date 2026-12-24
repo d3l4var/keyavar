@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§32 — NFR-12 backup/restore measured locally at 10k scale (DISC §13 addendum); baaravar Draft PR #5 still open (renumber risk); remaining: owner acceptance #8, independent env/operator #6, independent security review, D7, §6 exceptions)
+- **آخرین ثبت:** 2026-12-24 (§33 — concurrent continue guard fixed (khabavar 37fc89d, 409 run_conflict, PG race test); DISC §12 addendum; EXEC §2.1 FR-A-11; remaining: owner acceptance #8, independent env/operator #6, independent security review, D7, §6 exceptions, renumber policy)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -515,3 +515,10 @@
 - **Repo state check:** `d3l4var/baaravar` Draft PR #5 (P0 financial integrity, migrations 0045–0060) is still open/draft — migration-renumber risk for WA-01/WA-02 unchanged and still an owner decision.
 - **Keyavar docs this PR:** KEY-DISC-003 §13 addendum + change log; KEY-GOV-007 change log; handoff §32.
 - **Owner actions outstanding (for #8 and open decisions):** record WA-05 acceptance and next gate in KEY-GOV-002/003; decide migration renumber policy if Draft PR #5 merges; KEY-SPEC §6 identity-exception list; D7 interviews; assign a second operator/target environment for #6 and an independent security reviewer.
+
+## 33. Concurrent continue guard — 2026-12-24
+
+- **Finding (debug probe):** two simultaneous `POST .../continue` on the same run both committed the same page; items converged but `items_imported` and `page_committed` audit rows inflated.
+- **Fix — khabavar PR #14 → main `37fc89d`:** `PageCommit.ExpectedPages` + run update `WHERE snapshot_id=$1 AND pages_committed=$9`; losing tx rolls back and returns `ErrRunConflict` → `409 run_conflict`. New `TestPG_ConcurrentContinueDoesNotInflate` (goroutines gated inside partner fetch): exactly one success + one conflict, pages 2, items 2, exactly 2 page audits, 2 staged items. ADR-ARCH-013, runbook and OpenAPI updated. CI green on PR #14 and main (13 success / 2 scheduled skips).
+- **Keyavar docs this PR:** KEY-DISC-003 §12 addendum + change log; KEY-EXEC-001 §2.1 FR-A-11 row; KEY-GOV-007 change log; handoff §33.
+- **Unchanged open items:** owner acceptance + next gate (#8); independent environment/second-operator walkthrough (#6); independent security-reviewer sign-off; D7 interviews; KEY-SPEC §6 exception list; migration-renumber policy if Baaravar Draft PR #5 merges.
