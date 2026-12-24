@@ -38,10 +38,10 @@ Existing (R-class, audited 2026-12-23): document register (DOC-REG-001), ADR-001
 |---|---|---|---|
 | B1 | Installation identity migration + bootstrap + guard (WA-01 / spec PR-1) | `migrations/0045_installation_identity.sql`, `internal/identity`, settings guard, tests T1,T2,T5,T7,T8,T9 | **PR #7 open — 4/4 checks green, awaiting owner merge approval** |
 | B2 | ADR for installation identity in the product repo | `docs/05-management/adr/ADR-009-installation-identity.md` referencing KEY-ADR-BAARAVAR-ID-001 / KEY-SPEC-BAARAVAR-ID-001 | **Done — baaravar main `9d038dd` (PR #8)** |
-| B3 | Partner surface: snapshot export API, credential + scopes, audit (WA-02) | `internal/partner` + routes per contract v0.2 | After B1 merged; plan entry required |
+| B3 | Partner surface: snapshot export API, credential + scopes, audit (WA-02) | `internal/partner` + `/partner/v1` per contract v0.2 | **Done — baaravar main `d4c8000` (PR #9)** |
 | B4 | Alignment document (S1–S10 checklist filled for Baaravar) | `docs/ecosystem/KEYAVAR_ALIGNMENT.md` | **Done — baaravar main `9d038dd` (PR #8)** |
 | B5 | Roadmap entry: journey A ecosystem work | `docs/05-management/ROADMAP_AND_RISKS.md` | **Done — baaravar main `9d038dd` (PR #8)** |
-| B6 | Runbook: partner credential issue/rotate/revoke + snapshot operation | `docs/04-runbook/` | With WA-02 |
+| B6 | Runbook: partner credential issue/rotate/revoke + snapshot operation | `docs/04-runbook/PARTNER_SNAPSHOT_INTEGRATION.md` (DOC-D-003) | **Done — baaravar main `d4c8000` (PR #9)** |
 | B7 | CI: secret-scanning gate if missing | `.github/workflows/ci.yml` | **Done — gitleaks job merged, baaravar main `9d038dd`** |
 
 ### 3.2 `khabavar` (consumer for journey A; future producer for B/C)
@@ -51,7 +51,7 @@ Existing (R-class): `docs/INDEX.md`, `docs/STATUS.md`, `docs/ACTIVITY-LOG.md`, `
 | Action | Content | Where | Status |
 |---|---|---|---|
 | K1 | Fix Draft PR #5 CI (openapi-validate, security) and enable a secret-scanning gate on main | `.github/workflows/` | **Done — khabavar main `4105131` (PR #7)** |
-| K2 | Consumer work for journey A (WA-03): provenance fields (`source_*`), staging/proposal tables, mapping by full tuple, quarantine, reconcile, publish-gate preservation | New migrations + modules per contract v0.2 | Plan entry required; after B1 |
+| K2 | Consumer work for journey A (WA-03): provenance fields (`source_*`), staging/proposal tables, mapping by full tuple, quarantine, reconcile, publish-gate preservation | New migrations + modules per contract v0.2 | **Next — producer side merged (baaravar `d4c8000`)** |
 | K3 | ADR: import provenance and staging model (extends the proposed ADR-ARCH-012) | `docs/adr/` | With WA-03 design |
 | K4 | Alignment document + document register alignment (IDs for existing docs) | `docs/ecosystem/KEYAVAR_ALIGNMENT.md`, `docs/INDEX.md` | **Done — khabavar main `3777f5c` (PR #6)** |
 | K5 | Roadmap entry: journey A consumer work + future B/C conditional entries | `docs/STATUS.md` and/or `docs/source-material/09-implementation-roadmap.md` | **Done — khabavar main `3777f5c` (PR #6)** |
@@ -85,3 +85,5 @@ Existing (R-class): numbered documentation tree (00…12), `11_RUNBOOK`, `12_IMP
 - 2026-12-24 — Created v0.1 adoption plan for the three product repositories; per-repo actions B1–B7, K1–K6, Y1–Y4; documentation only.
 
 - 2026-12-24 — Adoption executed: Baaravar PR #8 (main `9d038dd`), Khabavar PR #7 (main `4105131`) and PR #6 (main `3777f5c`), Yadavar PR #122 (main `e084d12`) merged; Baaravar PR #7 (WA-01) checks green and awaiting owner merge approval.
+
+- 2026-12-24 — Baaravar B3/B6 merged (main `d4c8000`, PR #9: partner snapshot API + DOC-D-003 runbook); WA-04 fixture matrix merged in Keyavar (main `4a0e3d3`); next Khabavar K2 (WA-03).
