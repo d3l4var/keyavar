@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§34 — functional restore check on restored 10k copies (khabavar readyz+reads, baaravar partner 201) closes NFR-12 stack-boot gap; open-PR sweep clean for journey A; remaining: owner acceptance #8, independent env/operator #6, independent security review, D7, §6 exceptions)
+- **آخرین ثبت:** 2026-12-24 (§35 — ordered debug pass: gates green on all mains, producer idempotency concurrency probe OK, khabavar 77bf7a7 real-audit graph + mapping persistence test; no new defect; remaining owner-gated items unchanged)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -529,3 +529,12 @@
 - **Open-PR sweep (all four repos):** journey A has no open PRs; only pre-existing draft documentation/integrity PRs remain: baaravar #5 (P0 financial integrity, migrations 0045–0060) and #6, khabavar #5, yadavar #108 and #111. No action taken on them (outside journey A authority).
 - **Keyavar docs this PR:** KEY-DISC-003 §13 addendum + change log; KEY-GOV-007 change log; handoff §34.
 - **Remaining (all owner-gated):** WA-05 acceptance + next gate (#8); independent environment/second-operator runbook walkthrough (#6); independent security-reviewer sign-off; D7 interviews; KEY-SPEC §6 identity-exception list; migration-renumber policy if baaravar Draft PR #5 merges.
+
+## 35. Ordered debug pass — 2026-12-24
+
+- **Order:** repos/CI state → code gates → probes.
+- **Baseline on latest mains (fresh runs):** khabavar `37fc89d` gofmt/vet clean, `go test ./...` with real PG16 green, all audit scripts green (pg-coverage 99.1%), Spectral clean; baaravar `3569c25` gofmt/vet clean, `go test ./...` green; keyavar `74d14bc` check_docs + validate_contracts green; worktrees clean. Open PRs remain only the pre-existing drafts outside journey A (`baaravar #5/#6`, `khabavar #5`, `yadavar #108/#111`); local yadavar checkout sits on `docs/ecosystem-alignment` (not touched).
+- **Probe 1 — producer idempotency under concurrency** (local staging SQLite, baaravar `3569c25`): 4 simultaneous creates with the same `Idempotency-Key` → 1×201 + 3×200 `Idempotency-Replayed: true`, same snapshot id; sequential replay 200; 4 concurrent distinct keys → 4×201 distinct snapshots. No defect.
+- **Probe 2 — consumer audit graph with real recorder:** new `TestPG_AuditGraphWithRealRecorder` (khabavar PR #15 → main `77bf7a7`, CI green) asserts mapping survives a later snapshot and the complete `partner.import.*` audit graph (`started=3`, `page_committed=3`, `failed=1`, `item_mapped=1`, `proposal_decided=1`; admin actor on every row; run-level rows NULL `entity_id` + `snapshot_id` in `new_values`; decision row carries the price record id; no cursor/credential in payloads). No defect; test strengthens FR-A-10/11/FR-A-12 evidence.
+- **Keyavar docs this PR:** KEY-DISC-003 §12 addendum + change log; KEY-EXEC-001 §2.1 FR-A-10 row; KEY-GOV-007 change log; handoff §35.
+- **Remaining (all owner-gated, unchanged):** acceptance #8 + next gate; independent env/second-operator runbook walkthrough (#6); independent security-reviewer sign-off; D7 interviews; KEY-SPEC §6 exception list; migration-renumber policy if Draft PR #5 merges.
