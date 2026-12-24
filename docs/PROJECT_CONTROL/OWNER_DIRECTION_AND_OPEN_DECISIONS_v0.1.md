@@ -62,6 +62,49 @@ The original register above listed OD-01…OD-17. The following gate records and
 
 Open decisions after these records: OD-14 (#6, only if B), OD-15 (#7, only if C), OD-16 (#8, deferred). External evidence (D7) remains an obligation of the owner/team and is recorded in KEY-DISC-003.
 
+## 3.2 Proposed journey-A acceptance packet — awaiting owner signature (2026-12-24)
+
+**Status: proposal only.** No owner acceptance is recorded in this section. Criterion 8 of KEY-EXEC-001 §3 requires the owner to record acceptance and the next gate; the material below is prepared so that review can be a single decision.
+
+### A. Criteria summary (detail: KEY-EXEC-001 §3.1)
+
+| # | Criterion | Status |
+|---|---|---|
+| 1 | Candidate block frozen/approved; NFR targets filled | Met |
+| 2 | Requirements tested on named CI runs on exact SHAs | Met (local); NFR 9/10/12 measured locally (KEY-DISC-003 §13) |
+| 3 | Contract validator passes on implemented payloads incl. negatives; schema/OpenAPI/implementation agree | Met |
+| 4 | Negative/failure matrix incl. auth, replay, expiry, malformed input, downtime/retry exhaustion, crash/restart | Met (local drills, KEY-DISC-003 §12) |
+| 5 | Security checklist KEY-SEC-001 §7 complete; no secret in tree/log/output; secret scanning green | Met (local evidence, KEY-SEC-001 §7.1); independent security review absent |
+| 6 | Operator walkthrough in target test environment; backup/restore and rollback demonstrated | Partially met — local runbook walkthrough incl. backup/restore/rollback done; independent environment + second operator pending |
+| 7 | Evidence in KEY-DISC-003 with environment identity, sanitized results, named operator, classification; no claim exceeds execution | Met — KEY-DISC-003 §11, §12, §13 |
+| 8 | Owner records acceptance and the next gate | **Not met — this section proposes the record** |
+
+### B. Implementation SHAs covered by the evidence
+
+- Baaravar: `d4c8000` (partner API, WA-02) and `3569c25` (log-capture test).
+- Khabavar: `82112f6` (consumer base, PR #8) with follow-up fixes/tests `31f63bf`, `90ab0b1`, `76c640a`, `6cf7f29`, `7f76c35`, `7ae7c3c`, `a270dce`, `542f2c9`, `2e33512` (migrations up to `000018`).
+- Keyavar: this repository's `main` (documentation and contract validator; WA-04 fixture matrix `4a0e3d3`).
+
+### C. Known gaps before any production claim
+
+- No persistent staging/production host; NFR numbers are local-loopback indicative only (KEY-DISC-003 §13 limits).
+- Criterion 6: independent environment and second-operator walkthrough not executed.
+- No independent security-reviewer sign-off (KEY-SEC-001 §7.1 is a self-assessment against tests/CI).
+- D7 customer/operator validation interviews not yet collected (open risk acceptance from 2026-12-24).
+- Baaravar Draft PR #5 still carries migrations 0045–0060; migration-renumber policy undecided.
+
+### D. Proposed acceptance wording (optional; owner may edit freely)
+
+> WA-01…WA-05 for journey A (Baaravar → Khabavar catalog/price snapshot) is accepted on the evidence recorded in KEY-DISC-003 §11–§13, with criteria 1/2/3/4/5/7 met, criterion 6 partially met (local runbook walkthrough + backup/restore/rollback; independent environment pending) and criterion 8 completed by this record. The next gate covers: a persistent staging environment and independent second-operator runbook walkthrough; D7 validation interviews; an independent security review; and resolution of the migration-renumber policy before any further Baaravar migration work is merged. I-1.5 scope is extended to defect fixes found during these activities only.
+
+### E. Open owner decisions (listed in order of dependency)
+
+1. Accept, amend or reject the proposed record in D and state the next gate (criterion 8).
+2. Migration-renumber policy if Baaravar Draft PR #5 (0045–0060) is to merge.
+3. KEY-SPEC §6 identity-exception list (system keys such as UI/calendar settings).
+4. Name the target environment and second operator for the runbook walkthrough, and the independent security reviewer.
+5. Start D7 interviews (KEY-DISC-004 / KEY-DISC-005) for validation evidence.
+
 ## 4. Open owner decisions
 
 Each open decision is tracked as a GitHub issue labelled `owner-decision` on `d3l4var/keyavar`: OD-10 #2, OD-11 #3, OD-12 #4, OD-13 #5, OD-14 #6, OD-15 #7, OD-16 #8, OD-17 #9. The issues track status only; the register below remains the canonical record, and closing an issue requires recording the decision here.
@@ -103,3 +146,4 @@ Each open decision is tracked as a GitHub issue labelled `owner-decision` on `d3
 - 2026-12-24 — OD-10 resolved: mission ratified as KEY-GOV-004 v1.0 (wording option b+c+d recorded in its §5); issue #2 closed. OD-11…OD-17 remain open.
 - 2026-12-24 — OD-17 resolved: KEY-GOV-001 approved (see its §10 approval record); issue #9 closed.
 - 2026-12-24 — §3.1 added: OD-11=A, OD-12=both segments, OD-13=A scope block, document set v1.0 approved, NFR targets approved, operational owner d3l4var, I-1.5 authorized for WA-01…WA-05; OD-14/OD-15 N/A for A (open for future B/C), OD-16 deferred; evidence-gate deviation recorded as owner risk acceptance; issues #3, #4, #5 closed.
+- 2026-12-24 — §3.2 added: proposed journey-A acceptance packet (criteria summary, covered SHAs, gaps, optional acceptance wording, open owner decisions) — awaiting owner signature; no decision recorded.
