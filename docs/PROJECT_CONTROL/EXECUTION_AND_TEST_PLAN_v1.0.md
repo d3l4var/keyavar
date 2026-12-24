@@ -61,7 +61,7 @@ This document is the execution/test document required by `DEVELOPMENT_LIFECYCLE_
 | FR-A-01…FR-A-16 | WA-04 contract matrix + WA-05 E2E + consumer tests (tombs, quarantine, replay) | validator output, test logs, operator walkthrough record — **WA-05 local E2E + live schema validation recorded in KEY-DISC-003 §11** |
 | FR-B-01…FR-B-10 | WB-02/WB-03 + WB-04 verification | provider docs, reconciliation record |
 | FR-C-01…FR-C-10 | WC-02/WC-03/WC-04 + WC-05 | delivery logs, consent record, publisher verification record |
-| NFR-01…NFR-15 | Offline/failure drills, security checklist (KEY-SEC-001 §7), failure matrix (KEY-FAIL-001 §6), benchmarks for TBD targets | drill records, benchmark results |
+| NFR-01…NFR-15 | Offline/failure drills, security checklist (KEY-SEC-001 §7), failure matrix (KEY-FAIL-001 §6), NFR-09/10/12 local measurements, NFR-14 trace correlation tests (`trace_http_test.go`, `TestPG_AuditRowsCarryTraceID`) | drill records, benchmark results, KEY-DISC-003 §12/§13 |
 | KEY-SEC-001 controls | Security acceptance checklist per PR | review notes |
 | KEY-FAIL-001 matrices | Negative/fault-injection tests | test logs |
 
@@ -182,3 +182,4 @@ Rollback is executed and recorded in the proof environment before the final acce
 - 2026-12-24 — FR-A-11 row adds `TestPG_ConcurrentContinueDoesNotInflate` (khabavar `37fc89d`, PR #14) after the concurrency guard was added.
 - 2026-12-24 — FR-A-10 row adds `TestPG_AuditGraphWithRealRecorder` (khabavar `77bf7a7`, PR #15): mapping persists across snapshots and the full audit graph is asserted.
 - 2026-12-24 — FR-A-12 row adds contract §8 retry tests and FR-A-04 notes the 100,000-item capacity run (khabavar `7f76c35`, PR #16).
+- 2026-12-24 — NFR traceability row points to KEY-DISC-003 §12/§13 measurements and NFR-14 trace tests (khabavar `7ae7c3c`, PR #17).
