@@ -28,7 +28,11 @@ DOC_ID_RE = re.compile(
     r"(?:^\| Document ID \| (KEY-[A-Z]+-[0-9]+) \||شناسه: (KEY-[A-Z]+-[0-9]+))",
     re.MULTILINE,
 )
+KEY_REF_RE = re.compile(r"\bKEY-[A-Z]+-[0-9]+\b")
+OD_RE = re.compile(r"\bOD-\d{2}\b")
 HANDOFF_SECTION_RE = re.compile(r"^## (\d+)\. ", re.MULTILINE)
+OWNER_REGISTER = "docs/PROJECT_CONTROL/OWNER_DIRECTION_AND_OPEN_DECISIONS_v0.1.md"
+TRACEABILITY_MATRIX = "docs/PROJECT_CONTROL/OWNER_DIRECTION_TRACEABILITY_MATRIX_v0.1.md"
 
 
 def markdown_files() -> list[Path]:
@@ -71,6 +75,44 @@ def check_document_ids(files: list[Path]) -> list[str]:
     return errors
 
 
+def defined_document_ids(files: list[Path]) -> set[str]:
+    ids: set[str] = set()
+    for path in files:
+        for match in DOC_ID_RE.finditer(path.read_text(encoding="utf-8")):
+            ids.add(match.group(1) or match.group(2))
+    return ids
+
+
+def check_document_id_references(files: list[Path]) -> list[str]:
+    defined = defined_document_ids(files)
+    errors: list[str] = []
+    for path in files:
+        for match in sorted(set(KEY_REF_RE.findall(path.read_text(encoding="utf-8")))):
+            if match not in defined:
+                errors.append(f"undefined Document ID {match} referenced in {path.relative_to(ROOT)}")
+    return errors
+
+
+def check_od_coverage(files: list[Path]) -> list[str]:
+    register = ROOT / OWNER_REGISTER
+    matrix = ROOT / TRACEABILITY_MATRIX
+    if not register.is_file() or not matrix.is_file():
+        return []
+    defined = set(OD_RE.findall(register.read_text(encoding="utf-8")))
+    errors: list[str] = []
+    for path in files:
+        for match in sorted(set(OD_RE.findall(path.read_text(encoding="utf-8")))):
+            if match not in defined:
+                errors.append(
+                    f"OD id {match} in {path.relative_to(ROOT)} is not defined in {OWNER_REGISTER}"
+                )
+    matrix_text = matrix.read_text(encoding="utf-8")
+    for od in sorted(defined):
+        if od not in matrix_text:
+            errors.append(f"OD id {od} defined in the register is missing from {TRACEABILITY_MATRIX}")
+    return errors
+
+
 def check_handoff_sections() -> list[str]:
     handoff = ROOT / "docs/PROJECT_CONTROL/MASTER_STATE_AND_CONTINUITY_HANDOFF.md"
     if not handoff.is_file():
@@ -90,6 +132,8 @@ def main() -> int:
         ("required canonical files present", check_required_files()),
         ("relative markdown links resolve", check_links(files)),
         ("Document IDs are unique", check_document_ids(files)),
+        ("Document ID references are defined", check_document_id_references(files)),
+        ("OD references are defined and traced in the matrix", check_od_coverage(files)),
         ("continuity handoff sections are consecutive", check_handoff_sections()),
     ]
     failed = False

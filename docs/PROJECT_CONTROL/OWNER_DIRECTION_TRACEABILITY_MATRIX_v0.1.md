@@ -39,6 +39,8 @@ A document existing in GitHub is not equivalent to the capability it describes b
 
 ## 3. Open-decision traceability
 
+Open decisions are tracked as GitHub issues #2–#9 (label `owner-decision`); the issue is a status tracker only and this matrix plus KEY-GOV-002 §4 remain the canonical record.
+
 | Decision | Required input | Current state | Exit artifact |
 |---|---|---|---|
 | OD-10 — Approve Keyavar mission/outcomes | Owner ratification of mission charter KEY-GOV-004 (element table and flags) plus Discovery Brief review | Pending; canonical draft mission text stabilized in KEY-GOV-004 v0.1; no approval inferred | KEY-GOV-004 ratified to v1.0 with approved outcome set |
@@ -92,3 +94,4 @@ A document existing in GitHub is not equivalent to the capability it describes b
 
 - 2026-12-24 — Created initial traceability across owner directions, open decisions, proof journeys and lifecycle gates. No owner decision or implementation authority added.
 - 2026-12-24 — OD-10 exit artifact linked to mission charter KEY-GOV-004; no approval inferred.
+- 2026-12-24 — Open decisions linked to tracking issues #2–#9 (label `owner-decision`); no status changed.

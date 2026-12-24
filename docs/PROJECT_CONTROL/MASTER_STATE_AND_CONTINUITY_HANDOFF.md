@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§8 — debug pass and CI hardening; historical session records §8–§26 of the previous revision moved verbatim to [HANDOFF_SESSION_LOG_2026-12.md](HANDOFF_SESSION_LOG_2026-12.md) and renumbered as §8 from the current revision)
+- **آخرین ثبت:** 2026-12-24 (§9 — cross-reference gate added to Docs Hygiene; owner decision packet D1–D7 posted as PR #1 comment 8021430969; no decision recorded)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `docs/ecosystem-foundation`
@@ -192,3 +192,17 @@
 2. **Owner/team (external evidence):** OD-11/OD-12 require real customer/operator interviews and provider access recorded in `DISCOVERY_EVIDENCE_REGISTER_v0.1.md`; nothing in the repository can generate this evidence.
 3. **Do not open another verification-only session while the tree is unchanged.** Docs Hygiene and Contract Validation both run on every commit; read their result from the exact head SHA instead of registering a new handoff section for it.
 4. Keep PR #1 Draft/unmerged, `main` unchanged and Baaravar/Yadavar/Khabavar read-only until OD-10 and the applicable gates pass.
+
+## 9. Cross-reference gate and owner decision packet — 2026-12-24
+
+- **Added to Docs Hygiene:** `check_docs.py` now also fails when a referenced `KEY-*` Document ID is not defined in any document, when an `OD-NN` reference is not defined in KEY-GOV-002, or when an OD defined in the register has no row in the traceability matrix. Mutation-tested: a deliberately undefined Document ID, an out-of-range OD reference and a traceability-matrix row removed for a defined OD each fail with a specific message.
+- **Traceability:** `OWNER_DIRECTION_TRACEABILITY_MATRIX_v0.1.md` §3 now links the tracking issues #2–#9 (label `owner-decision`) and notes that issues are status trackers only; the register and matrix remain canonical.
+- **Owner decision packet posted as PR #1 comment** ([issuecomment-8021430969](https://github.com/d3l4var/keyavar/pull/1#issuecomment-8021430969)): D1 OD-10 mission ratification (wording options a–e); D2 merge PR #1 into `main`; D3 branch protection on `main`; D4 tighten three schema rules (`valid_until`/`valid_from`, empty `sku`, whitespace in `snapshot_id`); D5 schema `$id` canonicalization; D6 OD-17 lifecycle-policy approval; D7 external evidence plan for OD-11/OD-12. No decision is recorded by posting it.
+- No merge, no `main` write, no owner decision, no child-repository change.
+
+### Next exact action
+
+1. **Owner:** answer D1–D7 from the decision packet comment; D1 (OD-10) unblocks everything downstream.
+2. **Owner:** if D2 is approved, merge PR #1 so `main` becomes the canonical reference; if D3 is approved, enable required checks on `main`.
+3. **Owner/team:** D7 external evidence — real interviews/provider access recorded in the evidence register.
+4. No verification-only session while the tree is unchanged: both workflows run on every commit; read results from the exact head SHA.
