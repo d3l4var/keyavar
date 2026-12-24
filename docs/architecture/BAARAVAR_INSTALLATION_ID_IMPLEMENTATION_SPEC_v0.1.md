@@ -26,11 +26,11 @@ Inspected read-only on 2026-12-23 against `main@1166fce1f4f629b31b0ef7b090157e87
 | `settings` schema: `id TEXT PK`, `category` CHECK-limited (includes `general`), `key`, `value`, `value_type` CHECK ('text','int','bool','json'), `description`, `is_system INTEGER`, epoch-millisecond timestamps, `UNIQUE(category, key)`, table is STRICT | `migrations/0001_settings_units_fiscal_periods.sql` @ `92f791a97d2ad8dd0fe2048e8c12b6ef59208c84` |
 | DB-level `UNIQUE(category, key)` already guarantees at most one `installation_id` row; no extra index needed | same as above |
 | `ids.New(prefix)` produces a lowercase dashed UUIDv4 from `crypto/rand`; `ids.New("")` is a plain canonical UUIDv4 without prefix; identifiers are TEXT per ADR-006 / ARCHITECTURE §8.3 | `internal/core/ids/ids.go` @ `8ff1359ae12703ab846862aadb007873e71f848e` |
-| 44 migrations exist (`0001`–`0044`, latest `0044_cash_adjustment_type.sql`); next sequential number is `0045` — MUST be re-checked at PR time | `migrations/` directory listing @ `1166fce1…` |
+| 44 migrations exist (`0001`–`0044`, latest `0044_cash_adjustment_type.sql`); the unmerged Draft PR #5 branch (`fix/p0-financial-integrity` @ `1df055ef6f`) already carries `0045`–`0060` — the next sequential number MUST be re-checked at PR time (0045 or later) | `migrations/` directory listing @ `1166fce1…`, re-verified 2026-12-24 |
 | Existing DB-level trigger precedent in this codebase | `migrations/0027_db_integrity_triggers.sql` (pattern reference) |
 | Backup via SQLite `VACUUM INTO`; restore replaces the DB via temp file + atomic rename; startup runs migrations after connect | lifecycle trace recorded in Master Handoff Change Log (source-level, prior session) |
 
-GitHub code-search for `installation_id` / `device_id` over `baaravar` returned inconclusive results (incomplete index), so task T-0 (§12) stays mandatory.
+GitHub code-search was inconclusive at first-audit time; task T-0 (§12) was completed read-only on 2026-12-24 against `main@1166fce1…`: no `installation` / `install_id` / `installation_id` / `device_id` / `machine_id` / `fingerprint` / `hostid` / `instance_id` / `node_id` identifier exists in any of the 225 tracked files. Details and false-positive notes are recorded in the [I-1.0 audit §3.1](../audits/BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md). `dist/`, `data/` and `backups/` are untracked local directories and not part of the repository.
 
 ## 3. Canonical representation (Gate 3.1)
 
@@ -166,8 +166,8 @@ All tests run offline on temp databases via the existing test-support helper (`i
 
 ## 12. Implementation order (not authorized yet; each step lands as an owner-approved PR)
 
-- **T-0 (pre-task, read-only, may run anytime):** definitive full-repo search in `baaravar` for identity-bearing identifiers (`installation`, `install_id`, `device_id`, `machine_id`, `fingerprint`, `hostid`); record findings + SHA in the I-1.0 audit document. Closes the residual Medium-confidence gap left by the incomplete GitHub search index.
-- **PR-1:** migration `0045` + bootstrap + guard + tests T1, T2, T5, T7, T8, T9.
+- **T-0 (pre-task, read-only, may run anytime) — COMPLETED 2026-12-24:** definitive full-repo search in `baaravar` for identity-bearing identifiers (`installation`, `install_id`, `installation_id`, `device_id`, `machine_id`, `fingerprint`, `hostid`, `instance_id`, `node_id`, hostname and Persian equivalents) over 225 tracked files at `main@1166fce1`; zero identity hits; findings + SHA recorded in [I-1.0 audit §3.1](../audits/BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md). Closes the residual Medium-confidence gap left by the incomplete GitHub search index.
+- **PR-1:** migration `0045_installation_identity.sql` (number re-checked against the branch at PR time — see §2/§4) + bootstrap + guard + tests T1, T2, T5, T7, T8, T9.
 - **PR-2:** re-key CLI + audit + tests T3, T4, T6.
 - **PR-3:** partner-scope exposure hook + fail-closed checks (consumed by I-1.3 design).
 
