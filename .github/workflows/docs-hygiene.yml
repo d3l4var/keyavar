@@ -2,18 +2,10 @@ name: Docs Hygiene
 
 on:
   pull_request:
-    paths:
-      - "**/*.md"
-      - ".github/scripts/check_docs.py"
-      - ".github/workflows/docs-hygiene.yml"
   push:
     branches:
       - main
       - "docs/**"
-    paths:
-      - "**/*.md"
-      - ".github/scripts/check_docs.py"
-      - ".github/workflows/docs-hygiene.yml"
 
 permissions:
   contents: read

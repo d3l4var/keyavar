@@ -2,18 +2,10 @@ name: Contract Validation
 
 on:
   pull_request:
-    paths:
-      - "docs/integration/**"
-      - ".github/scripts/validate_contracts.py"
-      - ".github/workflows/contract-validation.yml"
   push:
     branches:
       - main
       - "docs/**"
-    paths:
-      - "docs/integration/**"
-      - ".github/scripts/validate_contracts.py"
-      - ".github/workflows/contract-validation.yml"
 
 permissions:
   contents: read
