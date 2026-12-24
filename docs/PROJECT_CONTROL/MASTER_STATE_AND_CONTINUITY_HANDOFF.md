@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§38 — FR-A-06 stale pending proposal dropped when item unpriced/tombstone (khabavar a270dce, PR #18); NFR-13 compat test; DISC §12, EXEC §2.1; remaining owner-gated)
+- **آخرین ثبت:** 2026-12-24 (§39 — concurrent approve created duplicate price records; fixed khabavar 542f2c9 (migration 000018 approval claim, 409 proposal_in_progress); DISC §12, EXEC §2.1 FR-A-16; remaining owner-gated)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -559,4 +559,11 @@
 - **Finding (ordered probe):** a `PENDING` proposal survived a snapshot where the source item became unpriced or a tombstone — approving it would have published a stale price (FR-A-06).
 - **Fix — khabavar PR #18 → main `a270dce`:** `CommitPage` drops the item's single `PENDING` proposal whenever the item is not active+priced; decided proposals and price records untouched; repricing opens a fresh proposal. `TestPG_UnpricedOrTombstoneDropsPendingProposal` red before / green after (priced → unpriced → repriced → tombstone). `TestPartnerPageIgnoresUnknownFields` covers NFR-13 additive fields (unknown ignored, unknown enum quarantined). Runbook + ADR updated. CI green on PR #18.
 - **Keyavar docs this PR:** KEY-DISC-003 §12 addendum + change log; KEY-EXEC-001 §2.1 FR-A-06 row and NFR traceability row; KEY-GOV-007 change log; handoff §38.
+- **Remaining (owner-gated):** acceptance #8 + next gate; independent env/second-operator walkthrough (#6); independent security review; D7; KEY-SPEC §6 exceptions; migration-renumber policy (Draft PR #5 still open).
+
+## 39. Proposal approval claim — duplicate price-record race fixed — 2026-12-24
+
+- **Finding (ordered probe):** two simultaneous approvals of the same `PENDING` proposal both created a price record through the pricing boundary (2 records in the DB) before one decision update lost — violates FR-A-16 single-decision semantics.
+- **Fix — khabavar PR #19 → main `542f2c9`:** migration `000018_proposal_approval_claim` adds `approval_claimed_at` (+ partial index); `ClaimProposal`/`ReleaseProposalClaim` primitives; approve = claim (5-minute stale takeover) → pricing boundary → decision requiring the claim; pricing error releases the claim; reject requires no claim (`409 proposal_in_progress`). `TestPG_ConcurrentApproveCreatesSinglePriceRecord` red before (2 records) / green after (1 record + 1 conflict); `TestPG_ProposalClaimLifecycle` covers claim/reject-while-claimed/release/stale-takeover/decided/unknown. Runbook, ADR-ARCH-013 and OpenAPI updated. CI green on PR #19.
+- **Keyavar docs this PR:** KEY-DISC-003 §12 addendum + change log; KEY-EXEC-001 §2.1 FR-A-16 row; KEY-GOV-007 change log; handoff §39.
 - **Remaining (owner-gated):** acceptance #8 + next gate; independent env/second-operator walkthrough (#6); independent security review; D7; KEY-SPEC §6 exceptions; migration-renumber policy (Draft PR #5 still open).
