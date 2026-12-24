@@ -102,3 +102,4 @@ Existing (R-class): numbered documentation tree (00…12), `11_RUNBOOK`, `12_IMP
 - 2026-12-24 — NFR-14 trace correlation added (khabavar PR #17 → main `7ae7c3c`: TraceHeaders middleware, trace_id in error bodies and partner.import.* audit rows; tests trace_http_test.go / TestWriteImportErrRateLimited / TestPG_AuditRowsCarryTraceID); DISC §13 addendum, EXEC §2 NFR row updated.
 - 2026-12-24 — FR-A-06 stale-proposal fix (khabavar PR #18 → main `a270dce`) + NFR-13 compat test; DISC §12 addendum, EXEC §2.1 FR-A-06 + NFR row updated.
 - 2026-12-24 — Approval race fixed (khabavar PR #19 → main `542f2c9`, migration 000018 `approval_claimed_at`, 409 proposal_in_progress, concurrent-approve PG test); DISC §12 addendum, EXEC §2.1 FR-A-16 updated.
+- 2026-12-24 — Admin mutation body cap 16 KiB → 413 (khabavar PR #20 → main `2e33512`, `TestAdminMutationsRejectOversizedBody`); approval crash-window residual risk documented; DISC §12, SEC §7.1 item 3 updated.
