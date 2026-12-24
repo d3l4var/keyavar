@@ -390,3 +390,25 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 3. Collect actual, anonymized customer/operator workflow evidence across both intended segments using the existing interview guide and evidence register. Do not fabricate interview records or infer demand from repository artifacts.
 4. Retain A/B/C/D as open until comparable evidence supports a recommendation. Then obtain explicit owner decisions on mission, journey, segment and first-release boundary before producing the Initial Product Brief.
 5. Keep PR #1 Open/Draft/unmerged, main unchanged and child repositories read-only until their applicable gates and explicit authorization pass.
+
+
+## 21. Discovery consistency review — 2026-12-24
+
+- Refreshed baseline before edits: branch and PR #1 head were `62e39443ae17759ed123ba3158e89a60e549568e`; PR #1 remained Open/Draft/unmerged, `mergeable=true`, `mergeable_state=clean`, with 97 commits and 25 changed files. Main remained `6efc1a84b99da431571867fd41627f1e49dedf4d`.
+- Exact-head CI run `51493639698` for `62e39443ae17759ed123ba3158e89a60e549568e` completed **success**. The immediately older run `51493621636` for `e989a8e...` was cancelled; it is not the applicable result.
+- Content review found a governance ambiguity in Discovery Brief v0.2: section 8 mixed recorded owner direction with proposed architecture principles and phrased candidate A (Baaravar→Khabavar) as though it should be the first commercially valuable workflow, despite A/B/C/D remaining unselected. Corrected section 8 to:
+  - restate the three-product initial focus and both target segments as recorded owner direction;
+  - separate autonomy, local-first, sponsored/organic distinction and shared identity/contract ideas into proposed principles requiring owner confirmation;
+  - explicitly state A is one candidate, not a selected priority.
+- Updated README to link the owner-direction traceability matrix directly.
+- Changes: Discovery Brief commit `09ec88b8761e985cd9b575f41b0fae765894d27e`; README commit `e7b1c19ce5c099f1abcff7077ac268a964b3db96`.
+- The interview guide, evidence register and journey decision brief were reviewed. They consistently keep A/B/C as hypotheses, D as a valid discovery option, and implementation blocked. No participant interviews, operational observations or provider access evidence were fabricated or added.
+- No product child repository, product code, APIs, schemas, migrations, credentials, deployments or runtime environments were changed.
+
+### Next exact action
+
+1. Refresh the branch head and PR; run/read CI for the exact latest SHA after commits `09ec88b` and `e7b1c19`.
+2. Continue a terminology/traceability pass across Discovery Brief, KEY-GOV-002 and KEY-GOV-003. Ensure product autonomy, local-first behavior, platform boundaries and sponsored-content policy remain proposed until explicitly approved.
+3. Do not mark the lifecycle, mission or commercial journey approved based on the owner's instruction to continue.
+4. Actual customer interviews/observations and provider access evidence must come from the owner/team or authorized participants; no such evidence is currently available in the repository.
+5. Keep PR #1 Draft/unmerged and main unchanged. No child-repository implementation before approved Discovery, product documents, design, execution/test pack, runbooks and explicit implementation authorization.
