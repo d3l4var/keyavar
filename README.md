@@ -50,11 +50,14 @@
 - [نمونه معتبر Snapshot](docs/integration/examples/catalog-snapshot-page.valid.json)
 - [اسکریپت اعتبارسنجی قراردادها](.github/scripts/validate_contracts.py)
 - [Workflow اعتبارسنجی قراردادها](.github/workflows/contract-validation.yml)
+- [اسکریپت بررسی بهداشت مستندات](.github/scripts/check_docs.py)
+- [Workflow بهداشت مستندات](.github/workflows/docs-hygiene.yml)
 - [گزارش ممیزی پول، واحد و شناسه نصب بارآور](docs/audits/BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md)
 - [پیشنهاد چرخه عمر شناسه نصب بارآور](docs/architecture/BAARAVAR_INSTALLATION_ID_LIFECYCLE_ADR_PROPOSAL_v0.1.md)
 - [گیت بازبینی و تصمیم ADR شناسه نصب](docs/architecture/BAARAVAR_INSTALLATION_ID_ADR_REVIEW_GATE_v0.1.md)
 - [Spec پیاده‌سازی شناسه نصب بارآور](docs/architecture/BAARAVAR_INSTALLATION_ID_IMPLEMENTATION_SPEC_v0.1.md)
 - [وضعیت کلان و راهنمای ادامهٔ مستقل از نشست](docs/PROJECT_CONTROL/MASTER_STATE_AND_CONTINUITY_HANDOFF.md)
+- [آرشیو تاریخچهٔ نشست‌ها — Handoff §8–§26 (تاریخی)](docs/PROJECT_CONTROL/HANDOFF_SESSION_LOG_2026-12.md)
 
 ## روش ادامهٔ توسعه
 **مخزن Keyavar مرجع canonical برنامهٔ اکوسیستم است.** تصمیم‌ها، قراردادها، ممیزی‌ها، برنامهٔ آزمون، وضعیت PRها و handoffها ابتدا اینجا ثبت می‌شوند. در جریان جاری، مخازن Yadavar، Baaravar و Khabavar فقط برای ممیزی خوانده می‌شوند؛ هیچ تغییر اجرایی در آن‌ها بدون ثبت مشخصات، گیت پذیرش و تأیید مالک انجام نمی‌شود.

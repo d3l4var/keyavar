@@ -47,6 +47,8 @@ These principles appear in architecture/governance drafts or are inferred as sen
 
 ## 4. Open owner decisions
 
+Each open decision is tracked as a GitHub issue labelled `owner-decision` on `d3l4var/keyavar`: OD-10 #2, OD-11 #3, OD-12 #4, OD-13 #5, OD-14 #6, OD-15 #7, OD-16 #8, OD-17 #9. The issues track status only; the register below remains the canonical record, and closing an issue requires recording the decision here.
+
 | ID | Decision needed | Why it matters | Required input |
 |---|---|---|---|
 | OD-10 | Approve one concise Keyavar mission and intended outcomes. | Becomes the authority for product briefs and prioritization. | Owner ratification of mission charter KEY-GOV-004 and approval of Discovery brief |
@@ -80,3 +82,4 @@ These principles appear in architecture/governance drafts or are inferred as sen
 
 - 2026-12-23 — Initial capture of owner direction and open decisions. No implementation authority granted.
 - 2026-12-24 — OD-10 ratification target linked to mission charter KEY-GOV-004 (ECOSYSTEM_MISSION_CHARTER_v0.1). No new owner decision recorded.
+- 2026-12-24 — Open decisions OD-10…OD-17 linked to tracking issues #2–#9 (label `owner-decision`). No decision recorded; all eight remain open.
