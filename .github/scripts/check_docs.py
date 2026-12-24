@@ -113,6 +113,21 @@ def check_od_coverage(files: list[Path]) -> list[str]:
     return errors
 
 
+def check_readme_coverage(files: list[Path]) -> list[str]:
+    readme = ROOT / "README.md"
+    if not readme.is_file():
+        return []
+    readme_text = readme.read_text(encoding="utf-8")
+    errors: list[str] = []
+    for path in files:
+        rel = path.relative_to(ROOT).as_posix()
+        if rel == "README.md":
+            continue
+        if rel not in readme_text:
+            errors.append(f"document not linked from README.md: {rel}")
+    return errors
+
+
 def check_handoff_sections() -> list[str]:
     handoff = ROOT / "docs/PROJECT_CONTROL/MASTER_STATE_AND_CONTINUITY_HANDOFF.md"
     if not handoff.is_file():
@@ -134,6 +149,7 @@ def main() -> int:
         ("Document IDs are unique", check_document_ids(files)),
         ("Document ID references are defined", check_document_id_references(files)),
         ("OD references are defined and traced in the matrix", check_od_coverage(files)),
+        ("every document is linked from README.md", check_readme_coverage(files)),
         ("continuity handoff sections are consecutive", check_handoff_sections()),
     ]
     failed = False

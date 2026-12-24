@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§10 — Baaravar T-0 identifier search closed at main@1166fce1: no installation identity in 225 tracked files; migration numbering risk recorded from Draft PR #5; no owner decision recorded)
+- **آخرین ثبت:** 2026-12-24 (§11 — README coverage gate added, 5 documents linked, 2 Document IDs added, live child-repo CI snapshots re-verified; D1–D7 still unanswered, no decision recorded)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `docs/ecosystem-foundation`
@@ -220,3 +220,17 @@
 1. **Owner:** answer D1–D7 from the PR #1 decision packet comment (8021430969). D1 (OD-10) unblocks the documentation chain; D2 (merge PR #1) makes `main` canonical.
 2. **Owner/team:** D7 external evidence for OD-11/OD-12 — real interviews and provider access recorded in the evidence register.
 3. Nothing further can be closed from repository inspection: the Baaravar installation-ID work now waits on the I-1.5 owner gate, and the Khabavar/Yadavar sides wait on journey selection.
+
+## 11. README coverage gate and live child-repo status re-check — 2026-12-24
+
+- **Found by audit:** four canonical documents were not linked from `README.md` (`ECOSYSTEM_DISCOVERY_BRIEF_v0.2`, `FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1`, `DISCOVERY_EVIDENCE_REGISTER_v0.1`, `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1`, `REFERENCE_COMMERCE_VALIDATION_v1.0`); the two Baaravar identity documents (ADR proposal, I-1.0 audit) had no `Document ID` field. README now links all five; both documents got a `Document ID` (`KEY-ADR-BAARAVAR-ID-001`, `KEY-AUDIT-BAARAVAR-I1-001`; the audit header is now the standard Field/Value table).
+- **New Docs Hygiene check:** every markdown file under `docs/` must be linked from `README.md`. Mutation-tested: deleting a README link, and adding an unlinked document, each fail with the exact path.
+- **Live child-repo re-check (read-only, 2026-12-24)** — the §5 snapshot still holds, nothing changed since 2026-12-23: Baaravar main `1166fce1` clean, PR #5 and PR #6 checks pass; Yadavar main `0aa2da8a` checks success; Khabavar main `5078b1c0` run checks skipped and PR #5 `openapi-validate` + `security` still failing (everything downstream skipped), as recorded in the baseline audit.
+- **Decision packet status:** the D1–D7 questions were put to the owner as a form and remained unanswered (timed out). No decision was recorded and the owner's «ادامه بده» was not treated as approval of OD-10, the merge, branch protection, the schema tightening, the `$id` change or OD-17 — consistent with the rule kept in §22–§26.
+- No merge, no `main` write, no Baaravar/Yadavar/Khabavar change.
+
+### Next exact action
+
+1. **Owner:** pick D1–D7 (decision packet comment 8021430969 / §9). The only repository work left that changes state is behind those decisions.
+2. **Owner/team:** D7 external evidence for OD-11/OD-12.
+3. Read-only audits are exhausted: T-0 closed (§10), README/ID hygiene enforced by CI (§11), child-repo snapshots re-verified.

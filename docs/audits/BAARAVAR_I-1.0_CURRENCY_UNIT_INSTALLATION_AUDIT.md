@@ -1,11 +1,14 @@
 # I-1.0 Baaravar Currency, Unit & Installation Identity Audit
 
-- **Audit date:** 2026-12-23
-- **Repository:** `d3l4var/baaravar`
-- **Audited ref:** `main`
-- **Audited main SHA:** `1166fce1f4f629b31b0ef7b090157e87477c8ae9`
-- **Scope:** persisted money semantics, product unit conversion, installation identity
-- **Method:** source inspection only; no local database or runtime test was executed. T-0 identifier search (2026-12-24) ran read-only on a local checkout of `main@1166fce1` verified against the live branch head.
+| Field | Value |
+|---|---|
+| Document ID | KEY-AUDIT-BAARAVAR-I1-001 |
+| Audit date | 2026-12-23 |
+| Repository | `d3l4var/baaravar` |
+| Audited ref | `main` |
+| Audited main SHA | `1166fce1f4f629b31b0ef7b090157e87477c8ae9` |
+| Scope | persisted money semantics, product unit conversion, installation identity |
+| Method | source inspection only; no local database or runtime test was executed. T-0 identifier search (2026-12-24) ran read-only on a local checkout of `main@1166fce1` verified against the live branch head. |
 
 ## Executive result
 

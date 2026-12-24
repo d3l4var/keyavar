@@ -2,6 +2,7 @@
 
 | Field | Value |
 |---|---|
+| Document ID | KEY-ADR-BAARAVAR-ID-001 |
 | Status | **Accepted with clarifications** (owner decision 2026-12-23, [Review Gate §4.1](BAARAVAR_INSTALLATION_ID_ADR_REVIEW_GATE_v0.1.md)); implementation governed by [Implementation Spec v0.1](BAARAVAR_INSTALLATION_ID_IMPLEMENTATION_SPEC_v0.1.md) |
 | Date | 2026-12-23 |
 | Scope | Stable source identity for Baaravar → Commerce integrations |
