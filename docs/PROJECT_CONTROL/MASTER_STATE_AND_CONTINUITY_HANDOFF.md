@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (continuation session: exact-head CI `51501837156` success for `517fb284` confirmed via check run `159162043731`; five control documents independently re-verified; handoff §24 registered; no control document edited beyond this registration)
+- **آخرین ثبت:** 2026-12-24 (continuation session: exact-head CI `51503518514` success for `563d22b6` confirmed via check run `159167572851`; OD-10 decision packet posted on PR #1 as comment `8019868406`; handoff §25 registered; no control document edited beyond this registration)
 - **وضعیت:** Living document — در هر تغییر معماری، قرارداد، وضعیت PR یا گیت پذیرش به‌روزرسانی شود.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `docs/ecosystem-foundation`
@@ -460,6 +460,21 @@
 - The §23 open CI loop is closed with live evidence: PR check run `159162043731` (workflow run `51501837156`, `Validate OpenAPI and JSON Schema`) for exactly `517fb284...` completed **success** at 2026-12-24T03:36:37Z. This validates OpenAPI/JSON Schema fixtures only; it is not runtime, customer, provider or cross-product E2E proof. The head created by this §24 handoff commit has no CI result yet; refresh it before any claim.
 - Independent live re-read of five control documents confirmed the §22/§23 claims without finding any inconsistency requiring an edit: KEY-GOV-004 (§5 ratification record still empty; element table E-1…E-6 and the three owner-facing flags present), KEY-GOV-002 (OD-01…OD-09 recorded, OD-10…OD-17 open, OD-10 and §6 gate item 1 point to KEY-GOV-004), KEY-GOV-003 (§3 OD-10 row exit artifact linked to KEY-GOV-004), KEY-DISC-001 (§8 separates recorded owner direction with OD-01…OD-09 citations, proposed principles and assumptions; §8/§11 point to KEY-GOV-004 as the ratification target) and this handoff (§1 defers to the charter as canonical mission text).
 - Reader note: the §5 PR/CI snapshot in this handoff is historical (2026-12-23). Later sections (§11 onward) and this entry record the subsequent results, including exact-head success for `517fb284`. Historical snapshot sections are preserved as-is; do not read §5 as current status.
+- No control document was modified in this session beyond this handoff registration. Blockers unchanged: OD-10 requires explicit owner ratification of KEY-GOV-004 recorded in its §5; OD-11/OD-12 require real customer/operator evidence gathered outside this repository; Initial Product Brief stays blocked until OD-10…OD-13; implementation stays BLOCKED.
+
+### Next exact action
+
+1. Owner ratification gate OD-10 (unchanged): review KEY-GOV-004 elements E-1…E-6 and the three flags; record the decision in its §5; only then promote the charter to v1.0 and tick the first Discovery Brief exit criterion with a reference to the ratified charter.
+2. Evidence collection (unchanged): run `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md` with real operators in both segments and record results in `DISCOVERY_EVIDENCE_REGISTER_v0.1.md`; owner/team action outside the repository.
+3. Keep PR #1 Draft/unmerged, main unchanged and child repositories read-only.
+
+
+## 25. Continuation session — exact-head CI confirmation, OD-10 decision packet and control-document re-verification — 2026-12-24
+
+- Session-start re-verification from live GitHub (not from session memory or the PR description): branch `docs/ecosystem-foundation` and PR #1 head were both `563d22b6cfa418f8deee4c2497b8a98668375226`; PR #1 is Open/Draft/unmerged with `mergeable_state=clean`, 106 commits and 26 changed files; main remains `6efc1a84b99da431571867fd41627f1e49dedf4d`. No merge or main write occurred.
+- The §24 CI loop is closed with live evidence: PR check run `159167572851` (workflow run `51503518514`, `Validate OpenAPI and JSON Schema`) for exactly `563d22b6...` completed **success** (completed 2026-12-24T03:48:37Z). This validates OpenAPI/JSON Schema fixtures only; it is not runtime, customer, provider or cross-product E2E proof. The head created by this §25 handoff commit has no CI result at the time of writing; refresh it before any claim.
+- Independent live re-read of three control documents confirmed the §22–§24 claims without finding any inconsistency requiring an edit: KEY-GOV-004 (§5 ratification record still empty; element table E-1…E-6 and the three owner-facing flags present; status still Draft/OD-10 pending), KEY-GOV-002 (§4 OD-10 row and §6 gate item 1 point to KEY-GOV-004; OD-01…OD-09 recorded; OD-10…OD-17 open) and KEY-GOV-003 (§3 OD-10 row exit artifact linked to KEY-GOV-004 ratification to v1.0). This handoff was re-read live at session start; §1 still defers to the charter as canonical mission text.
+- An owner-facing OD-10 decision packet was posted as a PR #1 comment (comment `8019868406`). It presents elements E-1…E-6, the three owner-facing flags and the canonical-wording question as explicit confirm/amend items, restates what ratification does and does not cover, and restates the OD-11/OD-12 external evidence steps. It records no decision: the owner's instruction to continue the documentation work is not treated as ratification, consistent with the rule kept in §22–§24.
 - No control document was modified in this session beyond this handoff registration. Blockers unchanged: OD-10 requires explicit owner ratification of KEY-GOV-004 recorded in its §5; OD-11/OD-12 require real customer/operator evidence gathered outside this repository; Initial Product Brief stays blocked until OD-10…OD-13; implementation stays BLOCKED.
 
 ### Next exact action
