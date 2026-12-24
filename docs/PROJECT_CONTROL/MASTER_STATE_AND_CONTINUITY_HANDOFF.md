@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-23 (Discovery owner direction + read-only repository baseline audit recorded)
+- **آخرین ثبت:** 2026-12-24 (final Discovery audit, mission charter KEY-GOV-004 and exact-head CI results recorded)
 - **وضعیت:** Living document — در هر تغییر معماری، قرارداد، وضعیت PR یا گیت پذیرش به‌روزرسانی شود.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `docs/ecosystem-foundation`
@@ -11,11 +11,11 @@
 
 ## 1. مأموریت Keyavar
 
-### مأموریت کاری (Draft — نیازمند تکمیل و تأیید مالک)
+### مأموریت کاری (Draft — گیت تصویب: OD-10)
 
-Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی کسب‌وکارهای ایرانی در فضای دیجیتال است؛ با ارتقا و اتصال محصولات تخصصی موجود، کمک به مدیریت فروشگاه و فروش آنلاین، انتشار رویدادهای کسب‌وکار و فراهم‌کردن مسیر تبدیل راهکارهای اثبات‌شده به محصولات قابل عرضه برای کسب‌وکارهای مختلف.
+متن مأموریت کاری به‌عنوان سند اختصاصی تثبیت شد: [ECOSYSTEM_MISSION_CHARTER_v0.1.md](ECOSYSTEM_MISSION_CHARTER_v0.1.md) — کلید `KEY-GOV-004`. آن سند، متن Draft مأموریت (بازتاب جهت‌گیری شفاهی مالک در 2026-12-23)، ردیابی عنصر‌به‌عنصر به OD-01…OD-09، پرچم‌های تصمیم برای مالک و چک‌لیست تصویب را نگه می‌دارد.
 
-این متن بازتاب جهت‌گیری شفاهی مالک در 2026-12-23 است؛ هنوز منشور نهایی محصول یا تأیید کامل Discovery محسوب نمی‌شود.
+از این پس منشور مأموریت مرجع canonical متن مأموریت است؛ اگر با متن قدیمی این بخش تفاوت داشته باشد، متن منشور حاکم است. هیچ سند پایین‌دستی نباید تا تصویب صریح مالک (OD-10)، مأموریت را «مصوب» تلقی کند.
 
 ### مخاطبان هدف ثبت‌شده
 
@@ -412,3 +412,27 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 3. Do not mark the lifecycle, mission or commercial journey approved based on the owner's instruction to continue.
 4. Actual customer interviews/observations and provider access evidence must come from the owner/team or authorized participants; no such evidence is currently available in the repository.
 5. Keep PR #1 Draft/unmerged and main unchanged. No child-repository implementation before approved Discovery, product documents, design, execution/test pack, runbooks and explicit implementation authorization.
+
+
+## 22. Final Discovery audit, mission charter and exact-head CI — 2026-12-24
+
+- Refreshed baseline before this session's edits: branch `docs/ecosystem-foundation` and PR #1 head were `3f977e32e33f1be8a4603e0db0216bd64e11f6d9`; PR was Open/Draft/unmerged with 100 commits and 25 changed files; main unchanged at `6efc1a84b99da431571867fd41627f1e49dedf4d`.
+- Resolved the previously reported "CI Pending" state: exact-head check run `159137490805` (workflow run `51494315223`, `Validate OpenAPI and JSON Schema`) for `3f977e32...` completed **success** at 2026-12-24T02:46:04Z. This is schema/contract validation only; it is not runtime, customer, provider or cross-product E2E proof.
+- Final Discovery-cluster audit completed across `ECOSYSTEM_DISCOVERY_BRIEF_v0.2.md` (KEY-DISC-001), `FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md` (KEY-DISC-002), `DISCOVERY_EVIDENCE_REGISTER_v0.1.md` (KEY-DISC-003), `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md` (KEY-DISC-004), `OWNER_DIRECTION_AND_OPEN_DECISIONS_v0.1.md` (KEY-GOV-002) and `OWNER_DIRECTION_TRACEABILITY_MATRIX_v0.1.md` (KEY-GOV-003):
+  - Owner direction, proposed principles, assumptions and unknowns remain correctly separated; journeys A/B/C remain hypotheses, D stays available and implementation stays BLOCKED. The journey decision brief, evidence register and interview guide required no edits.
+  - Finding 1 (traceability): Discovery Brief §8 owner-direction bullets did not cite their OD register entries; OD-01…OD-09 cross-references and a KEY-GOV-004 pointer were added.
+  - Finding 2 (mission drift risk): the only mission text lived inside this living handoff; a dedicated charter was required so OD-10 ratification has a stable, reviewable target.
+  - Finding 3 (content honesty): the draft mission sentence does not explicitly name the three products, both target segments, or the OD-09 revenue direction; these are recorded as owner-facing flags in the charter rather than silently fixed.
+- Created `docs/PROJECT_CONTROL/ECOSYSTEM_MISSION_CHARTER_v0.1.md` (KEY-GOV-004): canonical Draft mission text (provenance: owner verbal direction 2026-12-23), element table E-1…E-6 mapped to OD-01…OD-09, ratification checklist, an intentionally empty ratification-record section, and the explicit statement that ratification grants no journey selection, scope or implementation authority.
+- Linked OD-10 to the charter in KEY-GOV-002 (§4 OD-10 row and §6 gate sequence item 1) and KEY-GOV-003 (§3 OD-10 row), each with a change-log entry.
+- Handoff §1 now points to the charter as the canonical mission text to prevent a second copy from drifting.
+- Commits in this pass: charter `acc794f602cbfcb719bfca3d73c5d1adef9a6403`; discovery/governance links `c2cf0cec63e332ae06312e4d1e58bad821b3846e`; README charter link `2a1b19df84488018dfc90dee1a555a18c62a63c7`; this handoff commit is the new head.
+- CI status at time of writing: run `51497790290` for `c2cf0cec...` completed **success**; run `51498025564` for `2a1b19df...` was **queued**. The head created by this handoff commit has no CI result yet; refresh it before any claim.
+- No Baaravar, Yadavar or Khabavar repository, product code, API, schema, migration, credential, deployment or runtime environment was changed. No interview, provider access or E2E evidence exists; none was fabricated.
+
+### Next exact action
+
+1. Refresh branch head, PR #1 and CI for the exact head created by this handoff commit; report only that exact-SHA result.
+2. Owner ratification gate OD-10: review KEY-GOV-004 (element table E-1…E-6 and the three flags), confirm or amend, and record the decision in its §5. Only then move the charter to v1.0 and tick the first Discovery Brief exit criterion with a reference to the ratified charter.
+3. Evidence collection remains the blocking external dependency for OD-11/OD-12: run `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md` with real operators in both segments and record results in `DISCOVERY_EVIDENCE_REGISTER_v0.1.md`. This requires owner/team action outside this repository; no evidence may be inferred from repository artifacts.
+4. Initial Product Brief preparation stays blocked until OD-10…OD-13 pass. Keep PR #1 Draft/unmerged and child repositories read-only.
