@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§37 — NFR-14 trace correlation: X-Trace-Id middleware + trace_id in error bodies/audit (khabavar 7ae7c3c); DISC §13, EXEC §2 NFR row; remaining owner-gated)
+- **آخرین ثبت:** 2026-12-24 (§38 — FR-A-06 stale pending proposal dropped when item unpriced/tombstone (khabavar a270dce, PR #18); NFR-13 compat test; DISC §12, EXEC §2.1; remaining owner-gated)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -552,4 +552,11 @@
 - **Gap found in ordered review:** Khabavar had `log.WithTrace/TraceFrom` helpers but no middleware attached a correlation id, so journey-A admin responses, error bodies and audit rows carried none.
 - **Fix — khabavar PR #17 → main `7ae7c3c`:** `internal/platform/log.TraceHeaders` (preserve valid inbound `X-Trace-Id` 8–64 printable, else UUID; store in ctx; echo header) wired outermost in `serve()`; catalog-import error bodies include `trace_id`; `partner.import.*` audit payloads carry `trace_id` via copy-on-write merge. Tests: `trace_http_test.go`, `TestWriteImportErrRateLimited`, `TestPG_AuditRowsCarryTraceID`; full PG suite + all audit gates green; CI green on PR #17.
 - **Keyavar docs this PR:** KEY-DISC-003 §13 addendum + change log; KEY-EXEC-001 §2 NFR traceability row; KEY-GOV-007 change log; handoff §37.
+- **Remaining (owner-gated):** acceptance #8 + next gate; independent env/second-operator walkthrough (#6); independent security review; D7; KEY-SPEC §6 exceptions; migration-renumber policy (Draft PR #5 still open).
+
+## 38. FR-A-06 stale-proposal fix + NFR-13 compat test — 2026-12-24
+
+- **Finding (ordered probe):** a `PENDING` proposal survived a snapshot where the source item became unpriced or a tombstone — approving it would have published a stale price (FR-A-06).
+- **Fix — khabavar PR #18 → main `a270dce`:** `CommitPage` drops the item's single `PENDING` proposal whenever the item is not active+priced; decided proposals and price records untouched; repricing opens a fresh proposal. `TestPG_UnpricedOrTombstoneDropsPendingProposal` red before / green after (priced → unpriced → repriced → tombstone). `TestPartnerPageIgnoresUnknownFields` covers NFR-13 additive fields (unknown ignored, unknown enum quarantined). Runbook + ADR updated. CI green on PR #18.
+- **Keyavar docs this PR:** KEY-DISC-003 §12 addendum + change log; KEY-EXEC-001 §2.1 FR-A-06 row and NFR traceability row; KEY-GOV-007 change log; handoff §38.
 - **Remaining (owner-gated):** acceptance #8 + next gate; independent env/second-operator walkthrough (#6); independent security review; D7; KEY-SPEC §6 exceptions; migration-renumber policy (Draft PR #5 still open).

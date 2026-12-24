@@ -61,7 +61,7 @@ This document is the execution/test document required by `DEVELOPMENT_LIFECYCLE_
 | FR-A-01…FR-A-16 | WA-04 contract matrix + WA-05 E2E + consumer tests (tombs, quarantine, replay) | validator output, test logs, operator walkthrough record — **WA-05 local E2E + live schema validation recorded in KEY-DISC-003 §11** |
 | FR-B-01…FR-B-10 | WB-02/WB-03 + WB-04 verification | provider docs, reconciliation record |
 | FR-C-01…FR-C-10 | WC-02/WC-03/WC-04 + WC-05 | delivery logs, consent record, publisher verification record |
-| NFR-01…NFR-15 | Offline/failure drills, security checklist (KEY-SEC-001 §7), failure matrix (KEY-FAIL-001 §6), NFR-09/10/12 local measurements, NFR-14 trace correlation tests (`trace_http_test.go`, `TestPG_AuditRowsCarryTraceID`) | drill records, benchmark results, KEY-DISC-003 §12/§13 |
+| NFR-01…NFR-15 | Offline/failure drills, security checklist (KEY-SEC-001 §7), failure matrix (KEY-FAIL-001 §6), NFR-09/10/12 local measurements, NFR-13 `TestPartnerPageIgnoresUnknownFields`, NFR-14 trace correlation tests (`trace_http_test.go`, `TestPG_AuditRowsCarryTraceID`) | drill records, benchmark results, KEY-DISC-003 §12/§13 |
 | KEY-SEC-001 controls | Security acceptance checklist per PR | review notes |
 | KEY-FAIL-001 matrices | Negative/fault-injection tests | test logs |
 
@@ -78,7 +78,7 @@ Tests cited run in the green CI of the named repository (`baaravar` main `d4c800
 | FR-A-03 | baaravar `TestSnapshotCreateHappyPathAndPagination` (ordering), `TestCursorBindingAndTampering`; khabavar `TestValidatePageHeader`; live 3 pages §11/§12 | Met |
 | FR-A-04 | baaravar `TestRequestValidation`, `TestSnapshotLimitExceeded`; keyavar validator negative page-size case; khabavar `TestValidatePageHeader` bounds; 100,000-item maximum capacity exercised locally (KEY-DISC-003 §13) | Met |
 | FR-A-05 | keyavar schema meta-validation; khabavar `TestValidateItemAcceptsValidVariants`, `TestValidateItemQuarantinesInvalid`; live pages schema-valid §11 | Met |
-| FR-A-06 | keyavar validator semantic cases (ratio, int64, IRR, validity); khabavar `TestValidateItemAcceptsValidVariants`/`QuarantinesInvalid`, `TestPG_ImportHappyPathWithMockPartner` (proposals only active+priced), `TestPG_ProposalReconcile` | Met |
+| FR-A-06 | keyavar validator semantic cases (ratio, int64, IRR, validity); khabavar `TestValidateItemAcceptsValidVariants`/`QuarantinesInvalid`, `TestPG_ImportHappyPathWithMockPartner` (proposals only active+priced), `TestPG_ProposalReconcile`, `TestPG_UnpricedOrTombstoneDropsPendingProposal` (stale pending dropped when item stops being priced) | Met |
 | FR-A-07 | khabavar `TestPG_OmittedItemIsNotATombstone` (`b131eba`), `TestPG_ImportHappyPathWithMockPartner` (tombstone count), drill A (failed page records no tombstone) | Met |
 | FR-A-08 | baaravar WA-01 identity tests T1–T9 + `TestIdentityFailClosed`; live `outcome=created/verified`; khabavar `TestValidatePageHeader` instance mismatch | Met |
 | FR-A-09 | baaravar `TestUnauthenticatedAndScope`, `TestCredentialLifecycle`; live negatives §11 (400/401/404); drill C revoke/rotate §12 | Met |
@@ -183,3 +183,4 @@ Rollback is executed and recorded in the proof environment before the final acce
 - 2026-12-24 — FR-A-10 row adds `TestPG_AuditGraphWithRealRecorder` (khabavar `77bf7a7`, PR #15): mapping persists across snapshots and the full audit graph is asserted.
 - 2026-12-24 — FR-A-12 row adds contract §8 retry tests and FR-A-04 notes the 100,000-item capacity run (khabavar `7f76c35`, PR #16).
 - 2026-12-24 — NFR traceability row points to KEY-DISC-003 §12/§13 measurements and NFR-14 trace tests (khabavar `7ae7c3c`, PR #17).
+- 2026-12-24 — FR-A-06 row adds `TestPG_UnpricedOrTombstoneDropsPendingProposal`; NFR row adds NFR-13 compat test (khabavar `a270dce`, PR #18).
