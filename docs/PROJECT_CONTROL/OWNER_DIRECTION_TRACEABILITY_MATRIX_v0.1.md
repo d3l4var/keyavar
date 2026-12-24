@@ -87,7 +87,7 @@ Open decisions are tracked as GitHub issues #2–#9 (label `owner-decision`); th
 1. KEY-GOV-001 approved by the owner on 2026-12-24 (OD-17 resolved; see its §10). KEY-GOV-002 is the factual owner-direction register and requires no separate approval; it remains the record of OD-01…OD-09.
 2. Continue bounded discovery using CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1 and record actual evidence in DISCOVERY_EVIDENCE_REGISTER_v0.1.
 3. Compare A/B/C only when their evidence is sufficiently comparable; otherwise retain D.
-4. Once OD-10 through OD-13 are explicitly resolved, prepare the Initial Product Brief for the selected scope.
+4. OD-10 and OD-17 were resolved on 2026-12-24; once OD-11…OD-13 are resolved, prepare the Initial Product Brief for the selected scope.
 5. Update this matrix whenever a decision or evidence item changes; keep the continuity handoff aligned with the actual branch SHA and CI result.
 
 ## 8. Change log
