@@ -18,20 +18,21 @@
 | Artifact | Document | Status |
 |---|---|---|
 | Lifecycle and document gates | `DEVELOPMENT_LIFECYCLE_AND_DOCUMENT_GATES_v1.0.md` (KEY-GOV-001) | **Approved** 2026-12-24 (OD-17) |
-| Owner direction and open decisions | `OWNER_DIRECTION_AND_OPEN_DECISIONS_v0.1.md` (KEY-GOV-002) | Living register; OD-10 and OD-17 resolved; OD-11…OD-16 open |
-| Traceability matrix | `OWNER_DIRECTION_TRACEABILITY_MATRIX_v0.1.md` (KEY-GOV-003) | Draft aid |
+| Owner direction and open decisions | `OWNER_DIRECTION_AND_OPEN_DECISIONS_v0.1.md` (KEY-GOV-002) | Living register; OD-10/17 + OD-11…13 resolved (§3.1); OD-14/15/16 open/deferred |
+| Traceability matrix | `OWNER_DIRECTION_TRACEABILITY_MATRIX_v0.1.md` (KEY-GOV-003) | Living; journey A selected, I-1.5 authorized |
 | Mission charter | `ECOSYSTEM_MISSION_CHARTER_v1.0.md` (KEY-GOV-004) | **Approved** 2026-12-24 (OD-10) |
 | Continuity handoff | `MASTER_STATE_AND_CONTINUITY_HANDOFF.md` | Living document (current state) |
 | Session log archive | `HANDOFF_SESSION_LOG_2026-12.md` (KEY-GOV-005) | Historical archive |
 | Document pack register | this document (KEY-GOV-006) | Draft |
+| Product repository standard adoption plan | `PRODUCT_REPOSITORY_STANDARD_ADOPTION_PLAN_v0.1.md` (KEY-GOV-007) | Draft — per-repo adoption checklist B1–B7 / K1–K6 / Y1–Y4 |
 
 ## 3. Discovery documents
 
 | Artifact | Document | Status |
 |---|---|---|
 | Discovery brief | `ECOSYSTEM_DISCOVERY_BRIEF_v0.2.md` (KEY-DISC-001) | Draft; mission exit criterion met 2026-12-24 |
-| Journey decision brief (A/B/C/D) | `FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md` (KEY-DISC-002) | Draft; OD-11 pending |
-| Evidence register | `DISCOVERY_EVIDENCE_REGISTER_v0.1.md` (KEY-DISC-003) | Draft; R-class evidence refreshed, C/O/P missing |
+| Journey decision brief (A/B/C/D) | `FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md` (KEY-DISC-002) | Draft; **OD-11 resolved: A** (2026-12-24) |
+| Evidence register | `DISCOVERY_EVIDENCE_REGISTER_v0.1.md` (KEY-DISC-003) | Draft; R-class evidence refreshed; C/P/O still missing (risk acceptance recorded) |
 | Interview guide | `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md` (KEY-DISC-004) | Draft protocol; §11 invitation message |
 | Interview record template | `DISCOVERY_INTERVIEW_RECORD_TEMPLATE_v0.1.md` (KEY-DISC-005) | Draft capture sheet; no interview recorded |
 
@@ -77,6 +78,7 @@
 | Development/design documents | Product-level test strategy per product | Product repositories own their test plans; Keyavar acceptance criteria are in KEY-EXEC-001 | — |
 | Execution/test documents | WBS, traceability, acceptance criteria, test matrix, environments, migration/rollout/rollback | **Approved v1.0 for journey A** — `EXECUTION_AND_TEST_PLAN_v1.0.md` (KEY-EXEC-001) | WA-01…WA-05 executed; evidence pending |
 | Runbook/operational readiness | Setup, deploy/upgrade, monitoring, recovery/support, credential rotation/revocation | **Approved v1.0 for journey A** — `RUNBOOK_OPERATIONAL_READINESS_v1.0.md` (KEY-RUN-001) | Operational owner d3l4var; dry-run pending |
+| Product repository adoption | Per-repository structures and development-plan entries for yadavar/baaravar/khabavar | **Draft 2026-12-24** — `PRODUCT_REPOSITORY_STANDARD_ADOPTION_PLAN_v0.1.md` (KEY-GOV-007) | Adoption PRs in product repositories (docs/structure only) |
 | Implementation/release | Implementation authorization (I-1.5 gate) and Definition of Ready | **Authorized 2026-12-24 for journey A WA-01…WA-05** (KEY-GOV-002 §3.1) | Each product PR references its spec/contract and tests; merge owner-approved |
 
 ## 7. Reading order for the path to development
