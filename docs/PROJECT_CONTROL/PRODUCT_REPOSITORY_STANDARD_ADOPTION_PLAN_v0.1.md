@@ -1,0 +1,85 @@
+# Product Repository Standard Adoption Plan — v0.1
+
+| Field | Value |
+|---|---|
+| Document ID | KEY-GOV-007 |
+| Version | 0.1 |
+| Status | Draft — cross-repository adoption plan; each product change lands in its own repository via PR |
+| Date | 2026-12-24 |
+| Scope | What `yadavar`, `baaravar` and `khabavar` must add or align in their own structure so they are ready to adopt Keyavar standards and carry journey A work (and be ready for future B/C) |
+| Implementation authority | Journey A WBS WA-01…WA-05 (I-1.5, KEY-GOV-002 §3.1) covers baaravar/khabavar code; everything else here is documentation/structure only |
+
+## 1. Purpose
+
+Keyavar holds the ecosystem standards: governance (KEY-GOV), architecture and boundaries (KEY-ARCH), the versioned catalog/price-snapshot contract (KEY-INT-001, contract v0.2), requirements (KEY-REQ-001), security (KEY-SEC-001), failure design (KEY-FAIL-001), execution/test plan (KEY-EXEC-001) and runbook (KEY-RUN-001). Those standards only matter once each product repository (a) carries the matching structures in its own tree and (b) lists the work in its own development plan. This document is that bridge; it changes no product runtime.
+
+## 2. Standards baseline (same checklist for every product repository)
+
+| # | Standard | What the repository must contain | Keyavar reference |
+|---|---|---|---|
+| S1 | Document register | Register with IDs, version, status; every new document registered | KEY-GOV-001 |
+| S2 | ADR practice | ADR for each decision touching data ownership, contracts, identity, credentials; references the Keyavar ID it implements | KEY-ARCH-001/003 |
+| S3 | Contract adoption | Pointer to the versioned contract (no copy of product DB); validator/schema checks wired in CI when an endpoint or consumer exists | KEY-INT-001, contract v0.2 |
+| S4 | CI gates | offline tests, race where applicable, gofmt/vet, contract/schema validation, secret scanning, docs/register hygiene | KEY-GOV-001 §6, KEY-SEC-001 |
+| S5 | Evidence & claim discipline | Status/changelog claims limited to tested/observed; evidence linked (class R/T/O) | KEY-DISC-003 |
+| S6 | Runbooks | Product runbooks cover its own install/upgrade/backup/restore and its integration procedures from KEY-RUN-001 (producer or consumer role) | KEY-RUN-001 |
+| S7 | Development plan | Roadmap/plan lists the Keyavar work packages it owns (WA-01…WA-05 for journey A; WB/WC conditional for future journeys) with gate dependencies | KEY-EXEC-001 |
+| S8 | Boundary | No direct database access to another product; data exchange only through the versioned contract; no secrets in repo/logs | KEY-ARCH-002, KEY-SEC-001 |
+| S9 | Design controls | Security controls (KEY-SEC-001 §7) and failure matrix (KEY-FAIL-001) mapped to product tests | KEY-SEC-001, KEY-FAIL-001 |
+| S10 | Traceability | Table mapping product tests/PRs to KEY-REQ FR-A-01…FR-A-16 (journey A) | KEY-REQ-001, KEY-EXEC-001 §2 |
+
+## 3. Current state and target per repository
+
+### 3.1 `baaravar` (producer for journey A)
+
+Existing (R-class, audited 2026-12-23): document register (DOC-REG-001), ADR-001…ADR-008, product/architecture/engineering/runbook/management docs, roadmap `docs/05-management/ROADMAP_AND_RISKS.md`, CI with go vet/gofmt/race tests, frontend build+E2E, desktop smoke, package job.
+
+| Action | Content | Where | Status |
+|---|---|---|---|
+| B1 | Installation identity migration + bootstrap + guard (WA-01 / spec PR-1) | `migrations/0045_installation_identity.sql`, `internal/identity`, settings guard, tests T1,T2,T5,T7,T8,T9 | **Implementing — PR #7 open** |
+| B2 | ADR for installation identity in the product repo | `docs/05-management/adr/ADR-009-installation-identity.md` referencing KEY-ADR-BAARAVAR-ID-001 / KEY-SPEC-BAARAVAR-ID-001 | To do in adoption PR |
+| B3 | Partner surface: snapshot export API, credential + scopes, audit (WA-02) | `internal/partner` + routes per contract v0.2 | After B1 merged; plan entry required |
+| B4 | Alignment document (S1–S10 checklist filled for Baaravar) | `docs/ecosystem/KEYAVAR_ALIGNMENT.md` | To do in adoption PR |
+| B5 | Roadmap entry: journey A ecosystem work | `docs/05-management/ROADMAP_AND_RISKS.md` | To do in adoption PR |
+| B6 | Runbook: partner credential issue/rotate/revoke + snapshot operation | `docs/04-runbook/` | With WA-02 |
+| B7 | CI: secret-scanning gate if missing | `.github/workflows/ci.yml` | Check and add in adoption PR |
+
+### 3.2 `khabavar` (consumer for journey A; future producer for B/C)
+
+Existing (R-class): `docs/INDEX.md`, `docs/STATUS.md`, `docs/ACTIVITY-LOG.md`, `docs/adr/ADR-ARCH-007…012`, specs (R-01…R-14 including `R-07-openapi-contract.yaml`), runbooks (deployment, backup/restore, monitoring, incident), source-material roadmap `docs/source-material/09-implementation-roadmap.md`. Known open issues: Draft PR #5 CI red (openapi-validate, security), local secret-scan gate skipped in audit.
+
+| Action | Content | Where | Status |
+|---|---|---|---|
+| K1 | Fix Draft PR #5 CI (openapi-validate, security) and enable a secret-scanning gate on main | `.github/workflows/` | Open — blocks clean CI baseline |
+| K2 | Consumer work for journey A (WA-03): provenance fields (`source_*`), staging/proposal tables, mapping by full tuple, quarantine, reconcile, publish-gate preservation | New migrations + modules per contract v0.2 | Plan entry required; after B1 |
+| K3 | ADR: import provenance and staging model (extends the proposed ADR-ARCH-012) | `docs/adr/` | With WA-03 design |
+| K4 | Alignment document + document register alignment (IDs for existing docs) | `docs/ecosystem/KEYAVAR_ALIGNMENT.md`, `docs/INDEX.md` | To do in adoption PR |
+| K5 | Roadmap entry: journey A consumer work + future B/C conditional entries | `docs/STATUS.md` and/or `docs/source-material/09-implementation-roadmap.md` | To do in adoption PR |
+| K6 | Runbook: snapshot import operation, quarantine handling, credential rotation/revocation (consumer side) | `docs/runbooks/` | With WA-03 |
+
+### 3.3 `yadavar` (future journey C; no runtime change now)
+
+Existing (R-class): numbered documentation tree (00…12), `11_RUNBOOK`, `12_IMPLEMENTATION` plans (P3.1 implementation plan, roadmaps), webhook/OAuth/discovery primitives in the NestJS/Prisma codebase (`webhook_subscriptions`, `webhook_deliveries`, `oauth_clients`, `events.source`).
+
+| Action | Content | Where | Status |
+|---|---|---|---|
+| Y1 | Alignment document: S1–S10 baseline + explicit "no journey C runtime work until OD-15/OD-C" boundary | `12_IMPLEMENTATION/KEYAVAR_ECOSYSTEM_ALIGNMENT_v0.1.md` | To do in adoption PR |
+| Y2 | Roadmap entry: conditional journey C work package placeholder (authoring/verification/provenance mapping, consent gating, signed delivery, dedup) tied to OD-15 and WC-01…WC-05 | `12_IMPLEMENTATION/` plan/roadmap doc | To do in adoption PR |
+| Y3 | Document register entry for the alignment document | `12_IMPLEMENTATION/README.md` or repository register | To do in adoption PR |
+| Y4 | No code, schema, migration or runtime changes for B until journey C is selected | — | Boundary |
+
+## 4. Sequencing
+
+1. **Now:** adoption PRs (documentation/structure only) in the three product repositories: add the alignment document, register it, add the roadmap/plan entries above.
+2. **Journey A code (authorized):** B1 (PR #7 open) → B3/B6 (WA-02) → K1 then K2/K3 (WA-03) → WA-04 contract test pack (Keyavar) → WA-05 staging proof.
+3. **After the proof:** close S1–S10 gaps found during execution; B/C entries in product plans stay conditional on OD-14/OD-15 and the next owner gate.
+
+## 5. What this plan does not do
+
+- It does not copy Keyavar documents into product repositories (single source of truth stays in Keyavar; product repositories reference the IDs).
+- It does not authorize B/C runtime work, does not change any product `main` outside a PR, and does not add any capability claim.
+- It does not decide the §6 exception list of KEY-SPEC-BAARAVAR-ID-001 (recorded as an open owner decision in the PR #7 description).
+
+## 6. Change log
+
+- 2026-12-24 — Created v0.1 adoption plan for the three product repositories; per-repo actions B1–B7, K1–K6, Y1–Y4; documentation only.

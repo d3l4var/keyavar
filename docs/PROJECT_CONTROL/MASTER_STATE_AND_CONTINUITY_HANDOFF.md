@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§22 — OD-11=A, OD-12=both, OD-13=A block; document set v1.0 approved; NFR targets approved; ops owner d3l4var; I-1.5 authorized for WA-01…WA-05; evidence-gate deviation recorded; issues #3/#4/#5 closed)
+- **آخرین ثبت:** 2026-12-24 (§23 — WA-01 implemented in baaravar PR #7 (CI race job pending; §6 deviation needs owner decision); KEY-GOV-007 product-repo adoption plan added; next: adoption PRs in 3 repos + merge decision)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -392,3 +392,17 @@
 1. **Start WA-01 (Baaravar installation identity):** branch in `d3l4var/baaravar`, migration `0045_installation_identity.sql` (number re-checked against Draft PR #5 which already carries 0045–0060), bootstrap provider, immutability triggers, settings guard, events table, tests T1–T9 of KEY-SPEC-BAARAVAR-ID-001; PR referencing the spec.
 2. Then WA-02 (Baaravar partner API per contract v0.2), WA-03 (Khabavar provenance/staging + consumer), WA-04 contract test pack, WA-05 staging E2E — each a PR with its acceptance tests.
 3. In parallel (D7): owner/team runs validation interviews with guide §11 / template KEY-DISC-005 and records findings in KEY-DISC-003.
+
+## 23. WA-01 implementation (Baaravar PR #7) and product-repo adoption plan (KEY-GOV-007) — 2026-12-24
+
+- **WA-01 (installation identity, spec PR-1) implemented** in `d3l4var/baaravar` branch `feat/wa-01-installation-identity`, PR #7 (open, merge awaiting owner approval): migration `0045_installation_identity.sql` (rekey control, append-only events, UPDATE/DELETE guard triggers), `internal/identity` Bootstrap (BEGIN IMMEDIATE, INSERT OR IGNORE + authoritative re-select, one `identity_created` event, diagnostics missing/malformed/unwritable/duplicate, fail-closed, no network, value never logged), settings guard (Set rejects identity key, List hides it), serve+desktop migrate-then-Bootstrap before HTTP, tests T1/T2/T5/T7/T8/T9 + malformed, write-path checklist DOC-C-003. Local: gofmt/vet clean, `go test ./...` exit 0 (2m19s). CI on PR head: 3/4 jobs green, race job was still running at handoff time.
+- **Deviation recorded (needs owner decision):** KEY-SPEC-BAARAVAR-ID-001 §6 says the guarded service must reject updates to ANY `is_system=1` row, but the existing product keeps several system settings user-editable (ui/calendar, ui/language, general/shop_name, backup/*, tax/*) and API-010 asserts PUT ui/calendar=200. Implemented key-specific guard for `general/installation_id` + triggers; spec §6 needs an exception list or a narrowed rule.
+- **Migration number:** main@1166fce1 has 0001–0044 so PR #7 uses 0045; Draft PR #5 branch carries 0045–0060 — if it merges first, renumber to 0061.
+- **KEY-GOV-007 (PRODUCT_REPOSITORY_STANDARD_ADOPTION_PLAN_v0.1.md)** added: S1–S10 standards baseline and per-repo actions (Baaravar B1–B7, Khabavar K1–K6, Yadavar Y1–Y4) so each product repository gets the structures and its own development-plan entries; documentation/structure only, no B/C runtime work.
+- Pending in child repos: adoption PRs (alignment doc + register + roadmap/plan entry) in baaravar, khabavar, yadavar; owner merge decision for Baaravar PR #7; CI baseline fix for Khabavar Draft PR #5.
+
+### Next exact action
+
+1. Merge (owner-approved) Baaravar PR #7 after race job green; then open adoption PRs in the three product repos per KEY-GOV-007 §3 (docs only): `docs/ecosystem/KEYAVAR_ALIGNMENT.md` (baaravar, khabavar), `12_IMPLEMENTATION/KEYAVAR_ECOSYSTEM_ALIGNMENT_v0.1.md` (yadavar), plus roadmap/plan entries B5/K5/Y2 and ADR-009 (B2).
+2. Decide the §6 exception list (or narrowed rule) for KEY-SPEC-BAARAVAR-ID-001 and record it in KEY-GOV-002 §3.1.
+3. Then WA-02 (Baaravar partner API), Khabavar K1 (CI red) + WA-03, WA-04 contract test pack, WA-05 staging proof.

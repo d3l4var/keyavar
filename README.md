@@ -47,6 +47,7 @@
 - [طراحی خطا و بازپخش v1.0 — تصویب‌شده برای مسیر A](docs/PROJECT_CONTROL/FAILURE_REPLAY_DESIGN_v1.0.md)
 - [طرح اجرا و آزمون v1.0 — تصویب‌شده برای مسیر A](docs/PROJECT_CONTROL/EXECUTION_AND_TEST_PLAN_v1.0.md)
 - [رانبوک و آمادگی عملیاتی v1.0 — تصویب‌شده برای مسیر A](docs/PROJECT_CONTROL/RUNBOOK_OPERATIONAL_READINESS_v1.0.md)
+- [طرح پذیرش استانداردها در مخازن محصول (yadavar/baaravar/khabavar) v0.1](docs/PROJECT_CONTROL/PRODUCT_REPOSITORY_STANDARD_ADOPTION_PLAN_v0.1.md)
 - [مرزبندی محصولات و Entitlements](docs/architecture/PRODUCT_BOUNDARIES_AND_ENTITLEMENTS_v1.0.md)
 - [قراردادهای یکپارچگی](docs/integration/PRODUCT_INTEGRATION_CONTRACTS_v1.0.md)
 - [قرارداد اولیه Catalog/Price Snapshot v0.1](docs/integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.1.md)
