@@ -129,6 +129,26 @@ def check_readme_coverage(files: list[Path]) -> list[str]:
     return errors
 
 
+def check_handoff_header() -> list[str]:
+    handoff = ROOT / "docs/PROJECT_CONTROL/MASTER_STATE_AND_CONTINUITY_HANDOFF.md"
+    if not handoff.is_file():
+        return []
+    text = handoff.read_text(encoding="utf-8")
+    numbers = [int(n) for n in HANDOFF_SECTION_RE.findall(text)]
+    if not numbers:
+        return []
+    header = next((line for line in text.splitlines() if line.startswith("- **آخرین ثبت:**")), "")
+    match = re.search(r"§(\d+)", header)
+    if not match:
+        return ["continuity handoff header has no «آخرین ثبت» line pointing at a §N section"]
+    if int(match.group(1)) != numbers[-1]:
+        return [
+            f"handoff header آخرین ثبت points at §{match.group(1)} "
+            f"but the latest section is §{numbers[-1]}"
+        ]
+    return []
+
+
 def check_handoff_sections() -> list[str]:
     handoff = ROOT / "docs/PROJECT_CONTROL/MASTER_STATE_AND_CONTINUITY_HANDOFF.md"
     if not handoff.is_file():
@@ -152,6 +172,7 @@ def main() -> int:
         ("OD references are defined and traced in the matrix", check_od_coverage(files)),
         ("every document is linked from README.md", check_readme_coverage(files)),
         ("continuity handoff sections are consecutive", check_handoff_sections()),
+        ("handoff header آخرین ثبت matches the latest section", check_handoff_header()),
     ]
     failed = False
     for label, errors in checks:

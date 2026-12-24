@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§15 — fill-in interview record template KEY-DISC-005 added, linked from README/guide/register and required-files gate; no interview claimed)
+- **آخرین ثبت:** 2026-12-24 (§16 — corrected candidate C evidence after deeper Yadavar audit: discovery_sources/suggested_events/connectors/service_tokens exist; new Docs Hygiene check for handoff header vs latest section; README duplicate link removed)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -295,3 +295,17 @@
 1. **Owner/team (D7):** use the guide §11 invitation to recruit 2–3 operators per segment, fill one KEY-DISC-005 record per session, then transfer findings to KEY-DISC-003 as C evidence.
 2. **Owner:** after evidence, resolve OD-11…OD-13 (issues #3–#5); verify provider access with a real seller account before OD-14.
 3. Documentation for discovery is complete at this SHA; next progress requires external evidence.
+
+## 16. Corrections from the deeper Yadavar audit and header-consistency gate — 2026-12-24
+
+- **Self-correction in KEY-DISC-003 (candidate C evidence):** the earlier §2.1/§5 line said Yadavar had "zero matches" for publisher/consent/opportunity models. A deeper read found an external-event discovery subsystem that the first search terms missed — `discovery_sources` (`source_id` unique, `source_type`, `connector_type`, `is_user_authorized`, `rate_limit_per_hour`), `suggested_events` (`source_id`+`source_event_id` unique, `event_type` enum, price/discount, `user_decision` PENDING/ACCEPTED/REJECTED/SAVED_FOR_LATER), `discovery_ingestion_logs`, `custom-http` + `eventbrite` connectors with an SSRF guard, and `service_tokens` (per-source scoped tokens with expiry/revoke). Webhooks use 5 attempts with 30/120/600/3600 s backoff, disable on failure and emit `webhook.delivery_failed`; `WEBHOOK_EVENTS` includes `event.suggested`/`event.confirmed`. Register §2.1 row, §5 bullets and the change log are corrected.
+- **Still absent (unchanged, so candidate C is not proven):** commercial publisher verification, campaign/offer lifecycle with update/cancel/expiry, paid-placement vs organic separation, a consent policy model, and any Khabavar integration. OD-11 and OD-15 remain open; the existing path is user-scoped event ingestion, not business campaign publishing.
+- **New Docs Hygiene invariant:** the handoff header «آخرین ثبت» must point at the highest numbered section — the drift we hit manually in §12–§15 is now enforced. Mutation-tested: pointing the header at §14 while §15 exists fails with an explicit message.
+- **Small hygiene:** removed the duplicated Discovery Brief link from README (it appeared in two sections); Docs Hygiene still requires every document linked at least once.
+- Read-only; delivered via branch `docs/yadavar-discovery-correction` + PR, checks green, merged to `main`. No owner decision, no child-repo change, no runtime test claimed.
+
+### Next exact action
+
+1. **Owner/team (D7):** recruit 2–3 operators per segment with guide §11, fill one KEY-DISC-005 record per interview, transfer to KEY-DISC-003.
+2. **Owner:** after evidence, resolve OD-11…OD-13 (issues #3–#5); verify marketplace access with a real seller account before OD-14.
+3. Repository evidence for A/B/C is now at its practical depth at the recorded SHAs; further progress needs external evidence.
