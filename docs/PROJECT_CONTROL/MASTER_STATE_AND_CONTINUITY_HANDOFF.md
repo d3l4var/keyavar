@@ -373,3 +373,20 @@ Keyavar در پی ایجاد اکوسیستمی برای توانمندسازی 
 3. Use OD-01…OD-09 as recorded planning direction; do not ask the owner to restate them. Gather the missing customer/operator/provider/operational evidence needed for OD-10…OD-17.
 4. After the owner confirms the mission and first journey, produce the Initial Product Brief for that journey. Follow the lifecycle in order; do not prepare implementation tasks or modify child repositories ahead of approval.
 5. Keep PR #1 Draft/unmerged and `main` unchanged.
+
+
+## 20. Traceability matrix and exact-head CI refresh — 2026-12-24
+
+- Refreshed GitHub state before continuing: branch `docs/ecosystem-foundation` and PR #1 both point to `777b8f02514960188bb3ad6434469b5258b85ab1`; PR #1 is Open/Draft/unmerged and reports `mergeable=true` / `mergeable_state=clean`. Main remains `6efc1a84b99da431571867fd41627f1e49dedf4d`. No merge or main write occurred.
+- Exact-head workflow run `51411471142` for `777b8f02514960188bb3ad6434469b5258b85ab1` is now **completed/success**. Job `Validate OpenAPI and JSON Schema` and all listed steps passed. This is contract/schema/fixture validation only; it is not runtime, customer, provider or cross-product E2E proof.
+- Created `docs/PROJECT_CONTROL/OWNER_DIRECTION_TRACEABILITY_MATRIX_v0.1.md` (KEY-GOV-003). It maps OD-01…OD-09 to canonical documents, evidence gaps and decisions; maps OD-10…OD-17 to required inputs and exit artifacts; compares A/B/C/D evidence; and aligns the lifecycle stages with KEY-GOV-001. It explicitly grants no implementation authority and does not approve any open decision.
+- The matrix confirms the current boundary: customer/operator interviews and workflow observations remain absent; marketplace provider access is unconfirmed; no commercial E2E journey is proven; A/B/C remain hypotheses and D remains a valid bounded-discovery option.
+- No Baaravar, Yadavar or Khabavar repositories, product code, APIs, schemas, migrations, credentials, deployments or runtime environments were changed.
+
+### Next exact action
+
+1. Refresh branch/PR and CI after the traceability-matrix and handoff commits; only report CI success for the exact latest branch SHA.
+2. Keep KEY-GOV-001, KEY-GOV-002 and KEY-GOV-003 in Draft until explicitly reviewed/approved by the owner; continuation is not approval.
+3. Collect actual, anonymized customer/operator workflow evidence across both intended segments using the existing interview guide and evidence register. Do not fabricate interview records or infer demand from repository artifacts.
+4. Retain A/B/C/D as open until comparable evidence supports a recommendation. Then obtain explicit owner decisions on mission, journey, segment and first-release boundary before producing the Initial Product Brief.
+5. Keep PR #1 Open/Draft/unmerged, main unchanged and child repositories read-only until their applicable gates and explicit authorization pass.
