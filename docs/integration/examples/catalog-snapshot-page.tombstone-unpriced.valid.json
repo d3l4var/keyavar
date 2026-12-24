@@ -1,0 +1,68 @@
+{
+  "contract_version": "1.0",
+  "snapshot_id": "snap_01JGF2Y7V8Q9M3N4P5R6S7T8U9",
+  "source_system": "baaravar",
+  "source_instance_id": "00000000-0000-4000-8000-000000000001",
+  "generated_at": "2026-12-23T12:00:00Z",
+  "expires_at": "2026-12-24T12:00:00Z",
+  "include_inactive": true,
+  "page_size": 200,
+  "items": [
+    {
+      "source_product_id": "product-2001",
+      "source_product_unit_id": "product-unit-2001-box",
+      "source_unit_id": "unit-box",
+      "sku": null,
+      "product_name": "Unpriced example product",
+      "unit_name": "Box",
+      "item_state": "active",
+      "factor_numerator": "24",
+      "factor_denominator": "1",
+      "price": {
+        "status": "unpriced",
+        "amount_rial": null,
+        "currency": "IRR",
+        "valid_from": null,
+        "valid_until": null
+      },
+      "source_updated_at": "2026-12-23T10:00:00Z",
+      "deactivated_at": null
+    },
+    {
+      "source_product_id": "product-2002",
+      "source_product_unit_id": "product-unit-2002-each",
+      "source_unit_id": "unit-each",
+      "sku": "SKU-2002",
+      "product_name": "Inactive tombstone without retained price",
+      "unit_name": "Each",
+      "item_state": "inactive",
+      "factor_numerator": "1",
+      "factor_denominator": "1",
+      "price": null,
+      "source_updated_at": "2026-12-22T09:30:00Z",
+      "deactivated_at": "2026-12-22T09:30:00Z"
+    },
+    {
+      "source_product_id": "product-2003",
+      "source_product_unit_id": "product-unit-2003-each",
+      "source_unit_id": "unit-each",
+      "sku": "SKU-2003",
+      "product_name": "Zero-price active item",
+      "unit_name": "Each",
+      "item_state": "active",
+      "factor_numerator": "1",
+      "factor_denominator": "1",
+      "price": {
+        "status": "priced",
+        "amount_rial": "0",
+        "currency": "IRR",
+        "valid_from": "2026-12-23T00:00:00Z",
+        "valid_until": "2026-12-31T00:00:00Z"
+      },
+      "source_updated_at": "2026-12-23T11:00:00Z",
+      "deactivated_at": null
+    }
+  ],
+  "has_more": false,
+  "next_cursor": null
+}
