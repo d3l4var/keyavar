@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§23 — WA-01 implemented in baaravar PR #7 (CI race job pending; §6 deviation needs owner decision); KEY-GOV-007 product-repo adoption plan added; next: adoption PRs in 3 repos + merge decision)
+- **آخرین ثبت:** 2026-12-24 (§24 — adoption PRs merged in baaravar (9d038dd), khabavar (4105131, 3777f5c), yadavar (e084d12); Baaravar PR #7 (WA-01) checks green, awaiting owner merge approval; §6 exception-list decision open)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -406,3 +406,21 @@
 1. Merge (owner-approved) Baaravar PR #7 after race job green; then open adoption PRs in the three product repos per KEY-GOV-007 §3 (docs only): `docs/ecosystem/KEYAVAR_ALIGNMENT.md` (baaravar, khabavar), `12_IMPLEMENTATION/KEYAVAR_ECOSYSTEM_ALIGNMENT_v0.1.md` (yadavar), plus roadmap/plan entries B5/K5/Y2 and ADR-009 (B2).
 2. Decide the §6 exception list (or narrowed rule) for KEY-SPEC-BAARAVAR-ID-001 and record it in KEY-GOV-002 §3.1.
 3. Then WA-02 (Baaravar partner API), Khabavar K1 (CI red) + WA-03, WA-04 contract test pack, WA-05 staging proof.
+
+## 24. Product-repository adoption executed (PRs in baaravar / khabavar / yadavar) — 2026-12-24
+
+- **`d3l4var/baaravar`**
+  - PR #7 (WA-01, implementation, **still open — owner merge approval required**): head `db381236`, all 4 PR checks green (Go vet+race tests, UI build+E2E, desktop Xvfb, package). Implements KEY-SPEC-BAARAVAR-ID-001 PR-1 (migration 0045, `internal/identity`, settings guard, tests T1/T2/T5/T7/T8/T9 + malformed, DOC-C-003 checklist). Open questions listed in its description: §6 `is_system=1` exception list; renumber 0045→0061 if Draft PR #5 merges first.
+  - PR #8 (adoption, docs) **merged → main `9d038dd`**: KEYAVAR_ALIGNMENT DOC-C-004, ADR-009, roadmap journey-A section, register rows, gitleaks secret-scan CI job (passed on PR and main). Main CI 5/5 green after re-running one flaky UI E2E test (`تسویه بدهی قبلی مشتری…`) that also failed on main once.
+- **`d3l4var/khabavar`**
+  - PR #7 (K1, CI baseline fix) **merged → main `4105131`**: defined missing global OpenAPI tag `admin-identity` (fixes spectral `operation-tag-defined` failure) and made the secret-assignment gate ignore comment lines (both hits were comments in `deploy/docker-compose.yml` and `scripts/pre-deploy-check.sh`). Verify the PR also confirms all 14 jobs are runnable green again (build/integration/unit etc. passed on the PR).
+  - PR #6 (K4/K5, docs) **merged → main `3777f5c`**: alignment doc KH-ECO-001, `docs/INDEX.md` row, `docs/STATUS.md` §9 journey-A consumer work plan K1–K6. Note: `main` check-runs were still finishing at handoff (11 success / 1 in progress).
+- **`d3l4var/yadavar`**
+  - PR #122 (Y1/Y2/Y3, docs) **merged → main `e084d12`**: `12_IMPLEMENTATION/KEYAVAR_ECOSYSTEM_ALIGNMENT_v0.1.md` (YAD-ECO-001), conditional journey C plan section in `12_IMPLEMENTATION/README.md`; main CI 4/4 green. No runtime/schema change; C stays blocked on OD-15.
+- Local clones now exist at `~/Projects/khabavar` and `~/Projects/yadavar` (shallow) in addition to `~/Projects/baaravar` and `~/Projects/keyavar`.
+- **Decisions still open (owner):** (a) KEY-SPEC-BAARAVAR-ID-001 §6 exception list (or narrowed rule) — currently the guard is key-specific for `general/installation_id`; (b) merge approval for Baaravar PR #7; (c) renumber 0045→0061 if `fix/p0-financial-integrity` (Draft PR #5) merges first; (d) D7 validation interviews.
+
+### Next exact action
+
+1. Owner: approve/merge Baaravar PR #7 (checks green) and record the §6 exception-list decision in KEY-GOV-002 §3.1.
+2. Then start WA-02 (Baaravar partner API: snapshot export, credential + scopes, audit, runbook B6) per contract v0.2; afterwards WA-03 in Khabavar (provenance/staging consumer), WA-04 contract test pack in Keyavar, WA-05 staging proof.
