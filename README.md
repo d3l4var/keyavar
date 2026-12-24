@@ -45,6 +45,8 @@
 - [مشخصات نیازمندی‌ها و NFR v0.1 (پیش‌نویس مشروط)](docs/PROJECT_CONTROL/REQUIREMENTS_AND_NFR_SPEC_v0.1.md)
 - [طراحی امنیت و حریم خصوصی v0.1 (پیش‌نویس)](docs/PROJECT_CONTROL/SECURITY_PRIVACY_DESIGN_v0.1.md)
 - [طراحی خطا و بازپخش v0.1 (پیش‌نویس)](docs/PROJECT_CONTROL/FAILURE_REPLAY_DESIGN_v0.1.md)
+- [طرح اجرا و آزمون v0.1 (پیش‌نویس مشروط)](docs/PROJECT_CONTROL/EXECUTION_AND_TEST_PLAN_v0.1.md)
+- [رانبوک و آمادگی عملیاتی v0.1 (پیش‌نویس)](docs/PROJECT_CONTROL/RUNBOOK_OPERATIONAL_READINESS_v0.1.md)
 - [مرزبندی محصولات و Entitlements](docs/architecture/PRODUCT_BOUNDARIES_AND_ENTITLEMENTS_v1.0.md)
 - [قراردادهای یکپارچگی](docs/integration/PRODUCT_INTEGRATION_CONTRACTS_v1.0.md)
 - [قرارداد اولیه Catalog/Price Snapshot v0.1](docs/integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.1.md)
