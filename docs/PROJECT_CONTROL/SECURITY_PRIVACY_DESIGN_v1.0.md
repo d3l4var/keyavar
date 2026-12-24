@@ -91,7 +91,24 @@ The legal/consent wording and retention periods are product-owner decisions reco
 5. Audit payload tests: required fields present; cursor/secret absent.
 6. Secret-scanning CI gate green in the touched repository (currently failing in Khabavar — to be investigated before any release claim).
 
+
+### 7.1 Journey A evidence evaluation — 2026-12-24
+
+Status of the six checklist items for the journey-A implementation (baaravar `d4c8000`, khabavar `82112f6`/`31f63bf`/`90ab0b1`/`76c640a`), based only on executed tests and gates; gaps are listed, not waived.
+
+| # | Item | Status | Evidence / gap |
+|---|---|---|---|
+| 1 | AuthZ tests: missing/expired/revoked credential, wrong scope, wrong installation, cross-installation ID | **Met** | Producer: `TestUnauthenticatedAndScope`, `TestCursorBindingAndTampering`, `TestIdentityFailClosed`, `TestCredentialLifecycle` (baaravar `internal/partner`). Consumer/operator surface: 401 without staff token, permission-mapped admin routes, live revoked-credential drill → `502 partner_auth_failed` (KEY-DISC-003 §12 drill C), page-header rejection when `source_instance_id` changes within a snapshot (unit test) |
+| 2 | Secret tests: response allow-list; log capture asserting the token/UUID value never appears | **Partially met** | Producer response allow-list asserted in `TestSnapshotCreateHappyPathAndPagination`; run-level audit payload leak assertion added in khabavar `76c640a` (`TestPG_ImportAuditRowsPersist` rejects cursor/`pcred_` in audit rows); live run printed no credentials. Gap: no dedicated log-capture test asserting the bearer token never appears in Baaravar/Khabavar logs (reviewed by inspection only) |
+| 3 | Input tests: malformed IDs, oversized payloads, negative/overflow numbers, invalid timestamps, unexpected fields | **Met** | Producer: `TestRequestValidation`, `TestSnapshotLimitExceeded`, `TestRateLimit` (413/400/429). Consumer: `TestValidateItemQuarantinesInvalid` (leading zeros, int64 overflow, negative, non-UTC timestamps, unknown enums, oversized factors, null/empty fields), `TestValidatePageHeader` (model/paging/contract mismatches); unknown JSON fields are ignored by the consumer decoder (lenient client) while the producer rejects unexpected fields per contract schema |
+| 4 | Outbound-fetch test where connectors exist: SSRF guard blocks private ranges | **N/A for journey A** | No third-party connector in this proof; the only outbound call is the operator-configured Baaravar base URL (`KH_BAARAVAR_BASE_URL`), not user-controlled input; gosec G704 annotated with that rationale |
+| 5 | Audit payload tests: required fields present; cursor/secret absent | **Met** | Producer: `TestAuditEventsCompleteAndClean` (event, actor/credential id, integration, installation, snapshot, contract version, outcome, trace id). Consumer: `TestPG_ImportAuditRowsPersist` (started/page_committed rows present with `entity_id` NULL + `snapshot_id`, exact counts, no cursor/credential in payloads) |
+| 6 | Secret-scanning CI gate green in the touched repository | **Met** | baaravar `gitleaks` CLI job green on `d4c8000`; khabavar `security` job green on `82112f6`, `31f63bf`, `90ab0b1`, `76c640a`; keyavar documentation checks green. The earlier Khabavar red gate mentioned in §7 was resolved before journey-A code merged |
+
+Remaining before any production claim: item 2 log-capture test, independent environment sign-off (KEY-EXEC-001 §3.1 #6), owner acceptance (#8).
+
 ## 8. Change log
 
 - 2026-12-24 — Created v0.1 security/privacy design addendum; no journey selected; no control claimed as implemented beyond cited repository facts.
 - 2026-12-24 — Approved v1.0 for journey A (OD-11/OD-12/OD-13 resolved): partner-credential, snapshot, allow-list and Baaravar/Khabavar controls normative; candidate C rows retained but not in the first release; file renamed from `SECURITY_PRIVACY_DESIGN_v0.1.md`.
+- 2026-12-24 — Added §7.1 journey-A evaluation of the security acceptance checklist (1/3/5/6 met; 2 partially met — log-capture test missing; 4 N/A) with evidence pointers and explicit gaps.

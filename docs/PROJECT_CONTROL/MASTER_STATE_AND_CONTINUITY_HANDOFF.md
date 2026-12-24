@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§28 — debug pass after WA-05: proposal reconciliation fixed (khabavar 90ab0b1) + acceptance criteria evaluation in KEY-EXEC-001 §3.1; remaining: acceptance #6 runbook dry-run, #8 owner acceptance, persistent staging host, D7)
+- **آخرین ثبت:** 2026-12-24 (§29 — runbook/failure drills A–E recorded in KEY-DISC-003 §12; khabavar 76c640a audit leak test; EXEC §3.1 #4 Met(local), #6 Partial; SEC §7.1 evaluation; remaining: log-capture test, independent env sign-off, owner acceptance, D7)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -479,3 +479,16 @@
 - **Keyavar docs this PR:** KEY-DISC-003 §11 addendum (corrected repeat-run behavior; live re-run not repeated, PG test is the evidence); KEY-EXEC-001 §3.1 acceptance-criteria evaluation (1/3/7 met; 2/4/5 partially met; 6/8 not met); KEY-GOV-007 §5 sequence corrected + change log; handoff §28.
 - **Next:** acceptance #6 (KEY-RUN-001 runbook dry-run + backup/restore/rollback demonstration on a separate target environment), #4 gaps (consumer downtime/retry exhaustion, crash/restart between commit points), #5 formal KEY-SEC-001 §7 sign-off, then #8 owner acceptance; D7 interviews; owner decisions (KEY-SPEC §6 exception list, migration renumber if baaravar Draft PR #5 merges).
 - **Housekeeping:** temp PostgreSQL cluster stopped after the pass; no secrets persisted.
+
+## 29. WA-05 runbook/failure drills + security checklist evaluation — 2026-12-24
+
+- **Drills executed on a fresh local staging DB (KEY-DISC-003 §12, 12/12 checks PASS):**
+  - A. Partner downtime + retry exhaustion: page-1 committed, Baaravar stopped, 3× continue → `502 partner_unavailable`, run IN_PROGRESS/cursor unchanged; restart → continue → COMPLETED (205 items, 1 tombstone).
+  - B. Consumer crash between commit points: SIGKILL after page 1 → restart → state IN_PROGRESS with cursor → continue → COMPLETED; source items stay 205, proposals 203 PENDING (no duplicates).
+  - C. Credential revoke → `502 partner_auth_failed`; rotate (new token) → restart → import COMPLETED.
+  - D. PostgreSQL `pg_dump`/restore counts identical (runs 3, items 205, proposals 203, audit 9); Baaravar SQLite backup + `migrate up` on restored copy → identity `outcome=verified` (no re-key).
+  - E. `KH_PARTNER_ADAPTER=mock` instance imports offline while the real instance stays ready (rollback by configuration).
+- **khabavar PR #11 → main `76c640a`**: `TestPG_ImportAuditRowsPersist` now asserts no `partner.import.*` audit row contains a cursor or `pcred_` credential (KEY-SEC-001 §7.5). CI green on PR and main.
+- **Keyavar docs this PR**: KEY-DISC-003 §12 + change log; KEY-EXEC-001 §3.1 (#4 → Met (local), #6 → Partially met); KEY-SEC-001 §7.1 evaluation (1/3/5/6 met; 2 partially — no log-capture test; 4 N/A); KEY-GOV-007 change log; handoff §29.
+- **Remaining gaps:** log-capture test for token absence (SEC §7.1 item 2); independent target environment/second-operator runbook sign-off (EXEC #6); owner acceptance (#8) + next gate; D7 interviews; owner decisions (KEY-SPEC §6 exceptions, migration renumber if baaravar Draft PR #5 merges).
+- **Housekeeping:** temp PostgreSQL cluster stopped after drills; temporary credential/staff-token files deleted; no secrets in docs.
