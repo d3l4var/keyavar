@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§29 — runbook/failure drills A–E recorded in KEY-DISC-003 §12; khabavar 76c640a audit leak test; EXEC §3.1 #4 Met(local), #6 Partial; SEC §7.1 evaluation; remaining: log-capture test, independent env sign-off, owner acceptance, D7)
+- **آخرین ثبت:** 2026-12-24 (§30 — log-capture tests on both sides close SEC §7.1 item 2 (baaravar 3569c25, khabavar 6cf7f29); SEC §7 checklist 1/2/3/5/6 met, 4 N/A; EXEC §3.1 #5 → Met(local); remaining: independent env/operator sign-off, independent security review, owner acceptance #8, D7)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -492,3 +492,11 @@
 - **Keyavar docs this PR**: KEY-DISC-003 §12 + change log; KEY-EXEC-001 §3.1 (#4 → Met (local), #6 → Partially met); KEY-SEC-001 §7.1 evaluation (1/3/5/6 met; 2 partially — no log-capture test; 4 N/A); KEY-GOV-007 change log; handoff §29.
 - **Remaining gaps:** log-capture test for token absence (SEC §7.1 item 2); independent target environment/second-operator runbook sign-off (EXEC #6); owner acceptance (#8) + next gate; D7 interviews; owner decisions (KEY-SPEC §6 exceptions, migration renumber if baaravar Draft PR #5 merges).
 - **Housekeeping:** temp PostgreSQL cluster stopped after drills; temporary credential/staff-token files deleted; no secrets in docs.
+
+## 30. Log-capture tests — SEC §7.1 checklist complete (locally) — 2026-12-24
+
+- **Producer** (`d3l4var/baaravar` PR #10 → main `3569c25`): `TestPartnerLogsNeverContainTokenOrCursor` mounts `/partner/v1` through `api.Server`, issues a real credential, requests a page with a cursor, captures `log` output while the request logger runs, and asserts: logger output present, path-only lines, and no bearer token / Authorization header / `pcred_` value / cursor / `cursor=` query.
+- **Consumer** (`d3l4var/khabavar` PR #12 → main `6cf7f29`): `TestPartnerClientErrorsNeverLeakTokenOrCursor` asserts `HTTPPartner` error strings and captured `slog` output never contain the token, the cursor or credential wording; Khabavar API logs only listen/startup events (no request-line logger).
+- **Keyavar docs this PR**: KEY-SEC-001 §7.1 item 2 → Met (remaining note narrowed to independent environment/operator sign-off, owner acceptance, independent security review); KEY-EXEC-001 §3.1 #5 → Met (local evidence); KEY-DISC-003 §12 log-capture paragraph + change log; KEY-GOV-007 change log; handoff §30.
+- **Current acceptance status (KEY-EXEC-001 §3.1):** 1 Met · 2 Partially met (no 1:1 FR→test map, NFR numbers unmeasured) · 3 Met · 4 Met (local) · 5 Met (local evidence) · 6 Partially met (independent environment/operator sign-off pending) · 7 Met · 8 Not met (owner acceptance).
+- **Next:** owner acceptance record (#8) after their review; independent environment + second operator runbook walkthrough (#6); FR→test traceability table + NFR measurement (#2); D7 interviews; owner decisions (KEY-SPEC §6 exception list, migration renumber if baaravar Draft PR #5 merges).
