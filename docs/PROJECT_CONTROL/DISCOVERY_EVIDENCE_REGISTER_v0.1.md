@@ -175,6 +175,8 @@ Do not collect passwords, live secrets, unnecessary customer records or unredact
 
 A, B or C may be recommended only when the corresponding minimum evidence set is available. The owner makes the selection. Technical convenience alone is not a selection criterion.
 
+**Recorded 2026-12-24:** the owner selected A before any C/P/O evidence existed (KEY-GOV-002 §3.1). This selection gate is therefore not satisfied; the gap is recorded as an explicit owner risk acceptance. Customer interviews collected during the first proof remain validation evidence and may still stop the journey; D stays the fallback if the proof fails.
+
 Before transition to initial product documents, the owner must explicitly approve:
 - the target customer/user and evidenced problem;
 - the first journey and proof boundary;
@@ -185,9 +187,9 @@ Before transition to initial product documents, the owner must explicitly approv
 
 ## 9. Current decision
 
-**No candidate selected.** A/B/C remain hypotheses with repository-level evidence but missing customer/operational/provider proof. D remains available if evidence collection cannot close those gaps.
+**Candidate A selected 2026-12-24** (OD-11; KEY-GOV-002 §3.1). B and C remain hypotheses; D remains the fallback if the first proof fails. Customer evidence (C), operational evidence (O) and provider evidence (P) are still absent for A — the selection was made with a recorded risk acceptance, and the interviews remain a validation task during the proof.
 
-**Implementation status: BLOCKED.** This register is a discovery instrument only.
+**Implementation status:** I-1.5 authorized 2026-12-24 for journey A work packages WA-01…WA-05 (KEY-GOV-002 §3.1). Execution follows KEY-EXEC-001 v1.0; no runtime capability is claimed until tests and evidence exist. This register remains a discovery instrument only.
 
 ## 10. Change log
 
@@ -196,3 +198,4 @@ Before transition to initial product documents, the owner must explicitly approv
 - 2026-12-24 — Provider public-documentation scan for candidate B (partial P evidence only): Basalam public developer docs/SDKs confirmed at `developers.basalam.com`; Digikala public seller API docs not confirmed. Eligibility, sandbox, fees and written access remain unverified; OD-14 stays open.
 - 2026-12-24 — Corrected the candidate C repository-evidence line: Yadavar does have an external-event discovery subsystem (`discovery_sources`, `suggested_events`, `discovery_ingestion_logs`, `custom-http`/`eventbrite` connectors, `service_tokens`) and retryable webhooks with `event.suggested`/`event.confirmed`; what is still absent is publisher verification, campaign/offer lifecycle, paid-placement separation and consent policy. No C/O/P evidence added; OD-11 and OD-15 stay open.
 - 2026-12-24 — Added candidate A publication-side repository facts for `khabavar@5078b1c064`: product review/publish lifecycle with an editorial publish gate, price approval and validity window, separate editorial/media tables; still absent are import provenance (`source_*`/`external_*`) fields and any staging/proposal tables. R-class only; no journey selected.
+- 2026-12-24 — Owner selected journey A (OD-11) with an explicit evidence-gate risk acceptance recorded (§8, KEY-GOV-002 §3.1); I-1.5 authorized for WA-01…WA-05 (§9). No C/O/P evidence added; validation interviews continue during the proof.

@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§21 — execution/test plan (KEY-EXEC-001) and runbook/operational readiness (KEY-RUN-001) drafted; draft exists for every lifecycle stage; activation needs OD-11…OD-13 + evidence + I-1.5 gate)
+- **آخرین ثبت:** 2026-12-24 (§22 — OD-11=A, OD-12=both, OD-13=A block; document set v1.0 approved; NFR targets approved; ops owner d3l4var; I-1.5 authorized for WA-01…WA-05; evidence-gate deviation recorded; issues #3/#4/#5 closed)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -378,3 +378,17 @@
 1. **Document pack status:** every KEY-GOV-001 artifact now has at least a Draft. To move from Draft to Approved: OD-11/OD-12/OD-13 (issues #3–#5), fill TBD NFR targets for the chosen scope, then owner approval of the document set.
 2. **Owner/team (D7):** real customer/operator interviews (guide §11 + KEY-DISC-005) and provider access evidence — the only input no document can supply.
 3. **Then:** I-1.5 implementation authorization record, and implementation PRs in the product repositories per KEY-EXEC-001 WBS.
+
+## 22. Journey A selected; document set v1.0 approved; I-1.5 authorized — 2026-12-24
+
+- **Owner decisions recorded (KEY-GOV-002 §3.1):** OD-11 = **A** (Baaravar → Khabavar catalog/base-price publication; issue #3 closed); OD-12 = **both target segments without sequencing** (#4 closed); OD-13 = **journey A scope block** of KEY-PROD-001 v1.0 §4.1 (#5 closed); OD-16 deferred (#8 open); OD-14/OD-15 not applicable to A and open for future B/C (#6/#7 open). Basis: the 10-item decision list of 2026-12-24 with recommendations + the owner's «ادامه بده» instruction; every record is amendable.
+- **Evidence-gate deviation recorded honestly:** A was selected before any customer/provider/operational evidence existed (KEY-DISC-003 §8, KEY-DISC-002 §7, KEY-GOV-002 §3.1). This is an explicit owner risk acceptance; validation interviews (KEY-DISC-004/005) continue during the first proof and D is the fallback if the proof fails.
+- **Document set approved v1.0 for journey A** (renamed `_v0.1.md` → `_v1.0.md`): SAD KEY-ARCH-003, Initial Product Brief KEY-PROD-001 (§4.1 ACTIVE; B/C/D NOT SELECTED), Requirements/NFR KEY-REQ-001 (FR-A set normative; NFR-09 snapshot create p95 ≤ 5 s/1k item, ≤ 30 s/10k; page p95 ≤ 1.5 s/200; import ≤ 60 s/10k; NFR-10 2 concurrent snapshots, 10k/60 s; NFR-11 local core always, partner surface best-effort no SLA; NFR-12 RPO ≤ 24 h, RTO ≤ 2 h; NFR-15 N/A), Security KEY-SEC-001, Failure KEY-FAIL-001, Execution/Test KEY-EXEC-001 (WA-01…WA-05 active), Runbook KEY-RUN-001 (operational/support owner **d3l4var**).
+- **I-1.5 implementation authorization recorded** for journey A work packages WA-01…WA-05 in `d3l4var/baaravar` and `d3l4var/khabavar`: each as a PR referencing its spec/contract and acceptance tests; merge remains owner-approved; no direct `main` push.
+- Deliverables: KEY-GOV-002/003, KEY-GOV-006, KEY-DISC-002/003, README and check_docs updated; delivered via branch `docs/journey-a-selection` + PR, both checks green, merged to `main`.
+
+### Next exact action
+
+1. **Start WA-01 (Baaravar installation identity):** branch in `d3l4var/baaravar`, migration `0045_installation_identity.sql` (number re-checked against Draft PR #5 which already carries 0045–0060), bootstrap provider, immutability triggers, settings guard, events table, tests T1–T9 of KEY-SPEC-BAARAVAR-ID-001; PR referencing the spec.
+2. Then WA-02 (Baaravar partner API per contract v0.2), WA-03 (Khabavar provenance/staging + consumer), WA-04 contract test pack, WA-05 staging E2E — each a PR with its acceptance tests.
+3. In parallel (D7): owner/team runs validation interviews with guide §11 / template KEY-DISC-005 and records findings in KEY-DISC-003.

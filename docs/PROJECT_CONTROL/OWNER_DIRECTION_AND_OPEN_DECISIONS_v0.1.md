@@ -45,6 +45,23 @@ These principles appear in architecture/governance drafts or are inferred as sen
 - Marketplace listing success is not treated as proof of order, payment, fulfillment, return or accounting flows.
 - Website Builder is extracted only after repeated, supportable commerce patterns are proven.
 
+## 3.1 Gate records after the original register (2026-12-24)
+
+The original register above listed OD-01…OD-17. The following gate records and later owner decisions are kept here so the register stays the single canonical record.
+
+| Record | Date | Decision | Basis |
+|---|---|---|---|
+| OD-10 | 2026-12-24 | Mission ratified as KEY-GOV-004 v1.0 with wording option b+c+d (names three products, both segments, embeds OD-09 revenue) | Ready-to-apply packet comment 8021857775; owner replied «ادامه بده» selecting the recommended option; amendable on request |
+| OD-17 | 2026-12-24 | KEY-GOV-001 lifecycle/document-gate policy approved | Same packet/comment, D6=yes |
+| OD-11 | 2026-12-24 | Journey A selected (Baaravar → Khabavar catalog/base-price publication) | Decision list of 2026-12-24 (§4 items 1–10, recommended A for parallel progress); owner replied «ادامه بده»; **explicit deviation:** customer/provider evidence (category C/P) was not collected before selection — recorded as an owner risk acceptance; interviews remain a validation task during the first proof and D stays the fallback if the proof fails |
+| OD-12 | 2026-12-24 | Both target segments without sequencing | Same decision list item 2 (recommended) |
+| OD-13 | 2026-12-24 | First-release boundary = KEY-PROD-001 v1.0 §4.1 (journey A block) | Same decision list item 3 (recommended) |
+| Document set | 2026-12-24 | KEY-ARCH-003, KEY-PROD-001, KEY-REQ-001, KEY-SEC-001, KEY-FAIL-001, KEY-EXEC-001, KEY-RUN-001 approved v1.0 for journey A; NFR-09…NFR-12 numeric targets approved | Same decision list items 4 and 9 |
+| Operational owner | 2026-12-24 | First-proof operational/support owner: d3l4var (owner) | Same decision list item 5 |
+| I-1.5 implementation authorization | 2026-12-24 | Authorized for journey A work packages WA-01…WA-05 in `d3l4var/baaravar` and `d3l4var/khabavar`, each as a PR referencing its spec/contract and acceptance tests; merge remains owner-approved; no `main` push outside a PR | Same decision list item 9; KEY-GOV-001 §7 Definition of Ready satisfied by the approved v1.0 document set |
+
+Open decisions after these records: OD-14 (#6, only if B), OD-15 (#7, only if C), OD-16 (#8, deferred). External evidence (D7) remains an obligation of the owner/team and is recorded in KEY-DISC-003.
+
 ## 4. Open owner decisions
 
 Each open decision is tracked as a GitHub issue labelled `owner-decision` on `d3l4var/keyavar`: OD-10 #2, OD-11 #3, OD-12 #4, OD-13 #5, OD-14 #6, OD-15 #7, OD-16 #8, OD-17 #9. The issues track status only; the register below remains the canonical record, and closing an issue requires recording the decision here.
@@ -52,12 +69,12 @@ Each open decision is tracked as a GitHub issue labelled `owner-decision` on `d3
 | ID | Decision needed | Why it matters | Required input |
 |---|---|---|---|
 | OD-10 | Approve one concise Keyavar mission and intended outcomes. | Becomes the authority for product briefs and prioritization. | **Resolved 2026-12-24** — mission ratified with option b+c+d in [KEY-GOV-004 v1.0 §5](ECOSYSTEM_MISSION_CHARTER_v1.0.md); issue #2 closed |
-| OD-11 | Choose the first commercial proof journey: A Baaravar→Khabavar catalog/price; B Khabavar→one marketplace; C Khabavar→Yadavar campaign; or D bounded discovery before selection. | Determines which workflow receives the first product brief and evidence effort. | Customer/operator and operational/provider evidence plus owner choice |
-| OD-12 | Select the initial priority segment or explicitly launch discovery across both without sequencing. | Determines onboarding, sales motion and first acceptance criteria. | Comparative customer evidence |
-| OD-13 | Define the first release boundary and explicit non-goals across the three products. | Prevents an unbounded ecosystem program. | Approved journey and scope |
-| OD-14 | Choose the first marketplace provider, if journey B is selected. | Provider API, account eligibility and sandbox constraints materially change the design. | Customer usage evidence and official provider confirmation |
-| OD-15 | Confirm what constitutes a Yadavar event versus an offer, advertisement, reminder or recommendation. | Changes consent, display, ranking, expiry and calendar behavior. | User/publisher research and product policy |
-| OD-16 | Define the commercial model for product plans, plugins and future website-builder delivery. | Determines entitlement, support, billing and operational ownership. | Value proposition, cost-to-serve and pricing research |
+| OD-11 | Choose the first commercial proof journey: A Baaravar→Khabavar catalog/price; B Khabavar→one marketplace; C Khabavar→Yadavar campaign; or D bounded discovery before selection. | Determines which workflow receives the first product brief and evidence effort. | **Resolved 2026-12-24: A (Baaravar → Khabavar catalog/base-price publication)** — §4.1; issue #3 closed |
+| OD-12 | Select the initial priority segment or explicitly launch discovery across both without sequencing. | Determines onboarding, sales motion and first acceptance criteria. | **Resolved 2026-12-24: both segments without sequencing** — §4.1; issue #4 closed |
+| OD-13 | Define the first release boundary and explicit non-goals across the three products. | Prevents an unbounded ecosystem program. | **Resolved 2026-12-24: journey A scope block** (KEY-PROD-001 v1.0 §4.1) — §4.1; issue #5 closed |
+| OD-14 | Choose the first marketplace provider, if journey B is selected. | Provider API, account eligibility and sandbox constraints materially change the design. | Not applicable to journey A; open for future B — issue #6 stays open |
+| OD-15 | Confirm what constitutes a Yadavar event versus an offer, advertisement, reminder or recommendation. | Changes consent, display, ranking, expiry and calendar behavior. | Not applicable to journey A; open for future C — issue #7 stays open |
+| OD-16 | Define the commercial model for product plans, plugins and future website-builder delivery. | Determines entitlement, support, billing and operational ownership. | **Deferred** 2026-12-24 — not a prerequisite for the first proof; issue #8 stays open |
 | OD-17 | Approve the formal development lifecycle/gate policy in KEY-GOV-001. | Establishes mandatory document and implementation gates across workstreams. | **Resolved 2026-12-24** — KEY-GOV-001 approved (its §10 approval record); issue #9 closed |
 
 ## 5. Evidence status at this revision
@@ -71,12 +88,12 @@ Each open decision is tracked as a GitHub issue labelled `owner-decision` on `d3
 ## 6. Gate sequence
 
 1. ~~Confirm or amend OD-01 through OD-09 and ratify the concise mission (OD-10; draft text in KEY-GOV-004).~~ **Done 2026-12-24:** mission ratified as KEY-GOV-004 v1.0 (wording b+c+d, §5); OD-01…OD-09 remain as recorded owner direction.
-2. Gather comparable customer/operator evidence across both intended segments.
-3. Compare A/B/C using customer urgency, commercial consequence, proof feasibility, failure containment and operational ownership; select D if evidence is insufficient.
-4. Owner selects the first journey (OD-11), initial segment and release boundary (OD-12/OD-13).
-5. Produce and approve the Initial Product Brief and journey-specific requirements.
-6. Only then produce development/design specifications, execution/test documents and runbooks in the lifecycle order defined by KEY-GOV-001.
-7. Implementation remains blocked until all applicable gates and the explicit implementation authorization pass.
+2. ~~Gather comparable customer/operator evidence across both intended segments.~~ **Not completed before OD-11:** owner selected A without C/P evidence and recorded the risk acceptance in §3.1; interviews using KEY-DISC-004/005 continue during the first proof as validation; D is the fallback if the proof fails.
+3. ~~Compare A/B/C using customer urgency, commercial consequence, proof feasibility, failure containment and operational ownership; select D if evidence is insufficient.~~ **Bypassed by owner decision 2026-12-24** (§3.1).
+4. ~~Owner selects the first journey (OD-11), initial segment and release boundary (OD-12/OD-13).~~ **Done 2026-12-24:** OD-11=A, OD-12=both segments, OD-13=KEY-PROD-001 §4.1 block (§3.1).
+5. ~~Produce and approve the Initial Product Brief and journey-specific requirements.~~ **Done 2026-12-24:** KEY-PROD-001 v1.0 and KEY-REQ-001 v1.0 approved for journey A.
+6. ~~Only then produce development/design specifications, execution/test documents and runbooks in the lifecycle order defined by KEY-GOV-001.~~ **Done 2026-12-24:** SAD KEY-ARCH-003 v1.0, security KEY-SEC-001 v1.0, failure KEY-FAIL-001 v1.0, execution/test KEY-EXEC-001 v1.0, runbook KEY-RUN-001 v1.0 approved for journey A.
+7. ~~Implementation remains blocked until all applicable gates and the explicit implementation authorization pass.~~ **I-1.5 authorized 2026-12-24 for journey A WA-01…WA-05** (§3.1): product-repository PRs may proceed under the approved specs; merges remain owner-approved; execution and evidence still required for acceptance.
 
 ## 7. Change log
 
@@ -85,3 +102,4 @@ Each open decision is tracked as a GitHub issue labelled `owner-decision` on `d3
 - 2026-12-24 — Open decisions OD-10…OD-17 linked to tracking issues #2–#9 (label `owner-decision`). No decision recorded; all eight remain open.
 - 2026-12-24 — OD-10 resolved: mission ratified as KEY-GOV-004 v1.0 (wording option b+c+d recorded in its §5); issue #2 closed. OD-11…OD-17 remain open.
 - 2026-12-24 — OD-17 resolved: KEY-GOV-001 approved (see its §10 approval record); issue #9 closed.
+- 2026-12-24 — §3.1 added: OD-11=A, OD-12=both segments, OD-13=A scope block, document set v1.0 approved, NFR targets approved, operational owner d3l4var, I-1.5 authorized for WA-01…WA-05; OD-14/OD-15 N/A for A (open for future B/C), OD-16 deferred; evidence-gate deviation recorded as owner risk acceptance; issues #3, #4, #5 closed.

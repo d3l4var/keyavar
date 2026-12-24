@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | KEY-EXEC-001 |
-| Version | 0.1 |
-| Status | Draft — execution/test document; work packages and tests are per candidate and become active only when OD-11/OD-12/OD-13 are resolved |
+| Version | 1.0 |
+| Status | **Approved for journey A** — 2026-12-24; WBS WA-01…WA-05 is active, WB/WC work packages retained for future releases |
 | Date | 2026-12-24 |
 | Scope | WBS, traceability, acceptance criteria, test matrix, environments, migration/rollout/rollback for the first commercial proof |
 | Implementation authority | None |
@@ -134,3 +134,4 @@ Rollback is executed and recorded in the proof environment before the final acce
 ## 8. Status and change log
 
 - 2026-12-24 — Created v0.1 execution/test plan; WBS/tests are scope-conditional; no journey selected; no implementation authorized.
+- 2026-12-24 — Approved v1.0 for journey A (OD-11/OD-12/OD-13 resolved): §1.1 and §1.2 (WA-01…WA-05) active; §1.3/§1.4 retained; file renamed from `EXECUTION_AND_TEST_PLAN_v0.1.md`. Implementation authorization recorded separately in KEY-GOV-002 §4.1 (I-1.5).

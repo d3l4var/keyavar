@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | KEY-ARCH-003 |
-| Version | 0.1 |
-| Status | Draft — software architecture baseline; scope-conditional sections stay provisional until OD-11/OD-12/OD-13 are resolved |
+| Version | 1.0 |
+| Status | **Approved architecture baseline for journey A** — 2026-12-24 (OD-11/OD-12/OD-13 resolved); B/C-conditional sections remain provisional |
 | Date | 2026-12-24 |
 | Scope | Target architecture for the Keyavar ecosystem (Yadavar, Baaravar, Khabavar) and the cross-product integration layer |
 | Implementation authority | None |
@@ -224,3 +224,4 @@ Target topology for the first proof will be fixed in the Initial Product Brief a
 ## 15. Change log
 
 - 2026-12-24 — Created v0.1 draft. Consolidates verified current-state architecture and proposed target architecture; does not select a journey or authorize implementation.
+- 2026-12-24 — Approved v1.0 baseline for journey A (OD-11/OD-12/OD-13 resolved); B/C-conditional sections remain provisional; file renamed from `SOFTWARE_ARCHITECTURE_DOCUMENT_v0.1.md`.

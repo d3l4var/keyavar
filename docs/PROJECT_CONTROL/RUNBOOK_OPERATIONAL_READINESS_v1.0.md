@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | KEY-RUN-001 |
-| Version | 0.1 |
-| Status | Draft — operational readiness document; integration procedures are per candidate and not executed yet |
+| Version | 1.0 |
+| Status | **Approved for journey A** — 2026-12-24; procedures are approved but unexecuted (dry-run required by KEY-EXEC-001 §3.6) |
 | Date | 2026-12-24 |
 | Scope | Setup, deploy/upgrade, monitoring, recovery/support, credential rotation/revocation and disable/rollback for the first commercial proof |
 | Implementation authority | None |
@@ -24,7 +24,7 @@ This document is the runbook/operational-readiness artifact required by `DEVELOP
 | Installation re-key (clone/repair) | Baaravar operator | KEY-SPEC-BAARAVAR-ID-001 §7 + Baaravar CLI runbook |
 | Incident handling for integration | Named operational owner (TBD by owner in brief) | This document §7 |
 
-**Open item:** no named operational/support owner exists yet for the first proof. The Initial Product Brief requires one; assign before acceptance.
+**Open item:** the operational/support owner for the first proof is **d3l4var (owner)**, recorded 2026-12-24 in KEY-GOV-002 §4.1. Product-internal runbooks remain owned by each product repository.
 
 ## 2. Prerequisites for enabling any integration
 
@@ -104,7 +104,7 @@ Incident flow (draft): detect → contain (revoke credential/disable integration
 
 ## 9. Operational readiness checklist (before acceptance)
 
-- [ ] Named operational owner and support contact recorded.
+- [x] Named operational owner and support contact recorded — d3l4var (owner), 2026-12-24.
 - [ ] Product-internal runbooks exist for the touched repositories (install/upgrade/backup/restore).
 - [ ] Integration runbook procedures S-1…S-7, R-1…R-5 executed once in the target environment and recorded.
 - [ ] Credential issue/rotate/revoke demonstrated; no secret in repo/log/output.
@@ -116,3 +116,4 @@ Incident flow (draft): detect → contain (revoke credential/disable integration
 ## 10. Change log
 
 - 2026-12-24 — Created v0.1 runbook/operational readiness draft; procedures unexecuted; no journey selected; no implementation authorized.
+- 2026-12-24 — Approved v1.0 for journey A (OD-11/OD-12/OD-13 resolved): candidate A procedures (setup, snapshot flow, credential rotation/revocation, disable/rollback) normative; operational owner recorded; procedures remain unexecuted until the dry-run; file renamed from `RUNBOOK_OPERATIONAL_READINESS_v0.1.md`.
