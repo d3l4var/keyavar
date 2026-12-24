@@ -16,6 +16,8 @@ The comparison is qualitative. No numerical score is assigned because the relati
 
 ## 2. Candidate journeys
 
+Repository-evidence pointer (2026-12-24): verified per-repository facts — schema, lifecycle gates, discovery subsystem and missing pieces — are recorded in KEY-DISC-003 §2.1; the hypotheses and comparison below are unchanged and no candidate is prioritized.
+
 ### A — Baaravar → Khabavar: publish selected catalog and base prices
 
 **Customer problem hypothesis:** A shop that already maintains products and prices in its local shop/accounting system may need to publish selected items online without re-entering the same data and introducing avoidable inconsistencies.
@@ -147,5 +149,9 @@ Please select one first proof journey, or state that none is ready and discovery
 **Why this matters now:** This choice determines which user problem, evidence set and first-release boundary the team should validate. It does not authorize implementation.
 
 ## 8. Status and change control
+
+Change log:
+- 2026-12-23 — Created as the candidate comparison and owner decision brief.
+- 2026-12-24 — Repository-evidence pointer added in §2 (KEY-DISC-003 §2.1 refresh). No candidate comparison, recommendation or decision changed.
 
 This document is Draft. It records a comparison, not an owner decision. Do not convert the provisional technical exploration for Catalog/Price Snapshot into an implementation task merely because candidate A is listed here. Do not create or modify product-repository code, schemas, APIs, migrations, plugins, credentials or deployments until Discovery and all downstream gates are explicitly approved.

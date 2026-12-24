@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§16 — corrected candidate C evidence after deeper Yadavar audit: discovery_sources/suggested_events/connectors/service_tokens exist; new Docs Hygiene check for handoff header vs latest section; README duplicate link removed)
+- **آخرین ثبت:** 2026-12-24 (§17 — candidate A publication-side evidence recorded: Khabavar review gate DRAFT→DATA_REVIEW→APPROVED→PUBLISHED with editorial publish gate; no import provenance/staging tables yet; journey brief evidence pointer added)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -309,3 +309,16 @@
 1. **Owner/team (D7):** recruit 2–3 operators per segment with guide §11, fill one KEY-DISC-005 record per interview, transfer to KEY-DISC-003.
 2. **Owner:** after evidence, resolve OD-11…OD-13 (issues #3–#5); verify marketplace access with a real seller account before OD-14.
 3. Repository evidence for A/B/C is now at its practical depth at the recorded SHAs; further progress needs external evidence.
+
+## 17. Candidate A publication-side evidence (Khabavar review gate) — 2026-12-24
+
+- **Read-only verification at `khabavar@5078b1c064` (R-class):** the product lifecycle already contains a review gate — `DRAFT` → `DATA_REVIEW` → `APPROVED` → `PUBLISHED` (plus `PAUSED`, `DISCONTINUED`); variants `DRAFT/ACTIVE/INACTIVE/DISCONTINUED`; only `PUBLISHED` products are publicly visible; publishing is refused unless editorial fields exist (`ErrPublishGateMissing` names `sleep_relevance`, `spec_source`, `spec_last_reviewed_at`). Price records carry `approved_by` and a validity window; editorial content sits in separate `topics`/`articles` tables and media in `media_assets`/`product_media`.
+- **Missing for candidate A:** no `source_*` / `external_*` / provenance columns exist in the catalog or pricing migrations and no staging/proposal tables exist (zero matches for staging/proposal in migrations and internal code). Import attribution and a non-publishing staging surface would have to be added.
+- Recorded in KEY-DISC-003 candidate A bullets + change log; the journey decision brief gained a pointer to KEY-DISC-003 §2.1 in §2 and a change log in §8 (no comparison or decision changed). Delivered via `docs/evidence-khabavar-a` + PR, checks green, merged to `main`.
+- No owner decision recorded, no child-repository change, no runtime test claimed; OD-11…OD-16 remain open.
+
+### Next exact action
+
+1. **Owner/team (D7):** real customer/operator interviews using guide §11 and template KEY-DISC-005 — nothing in the repositories can replace it.
+2. **Owner:** after evidence, resolve OD-11…OD-13 (issues #3–#5); confirm marketplace access with a real seller account before OD-14.
+3. Repository evidence now covers all three candidates at the recorded SHAs (A: Baaravar+ Khabavar publication gate; B: no adapter + Basalam/Digikala docs scan; C: Yadavar discovery subsystem). Further internal audit would add diminishing value.
