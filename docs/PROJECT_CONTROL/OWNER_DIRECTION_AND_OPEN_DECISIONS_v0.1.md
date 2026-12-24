@@ -51,14 +51,14 @@ Each open decision is tracked as a GitHub issue labelled `owner-decision` on `d3
 
 | ID | Decision needed | Why it matters | Required input |
 |---|---|---|---|
-| OD-10 | Approve one concise Keyavar mission and intended outcomes. | Becomes the authority for product briefs and prioritization. | Owner ratification of mission charter KEY-GOV-004 and approval of Discovery brief |
+| OD-10 | Approve one concise Keyavar mission and intended outcomes. | Becomes the authority for product briefs and prioritization. | **Resolved 2026-12-24** — mission ratified with option b+c+d in [KEY-GOV-004 v1.0 §5](ECOSYSTEM_MISSION_CHARTER_v1.0.md); issue #2 closed |
 | OD-11 | Choose the first commercial proof journey: A Baaravar→Khabavar catalog/price; B Khabavar→one marketplace; C Khabavar→Yadavar campaign; or D bounded discovery before selection. | Determines which workflow receives the first product brief and evidence effort. | Customer/operator and operational/provider evidence plus owner choice |
 | OD-12 | Select the initial priority segment or explicitly launch discovery across both without sequencing. | Determines onboarding, sales motion and first acceptance criteria. | Comparative customer evidence |
 | OD-13 | Define the first release boundary and explicit non-goals across the three products. | Prevents an unbounded ecosystem program. | Approved journey and scope |
 | OD-14 | Choose the first marketplace provider, if journey B is selected. | Provider API, account eligibility and sandbox constraints materially change the design. | Customer usage evidence and official provider confirmation |
 | OD-15 | Confirm what constitutes a Yadavar event versus an offer, advertisement, reminder or recommendation. | Changes consent, display, ranking, expiry and calendar behavior. | User/publisher research and product policy |
 | OD-16 | Define the commercial model for product plans, plugins and future website-builder delivery. | Determines entitlement, support, billing and operational ownership. | Value proposition, cost-to-serve and pricing research |
-| OD-17 | Approve the formal development lifecycle/gate policy in KEY-GOV-001. | Establishes mandatory document and implementation gates across workstreams. | Explicit owner approval |
+| OD-17 | Approve the formal development lifecycle/gate policy in KEY-GOV-001. | Establishes mandatory document and implementation gates across workstreams. | **Resolved 2026-12-24** — KEY-GOV-001 approved (its §10 approval record); issue #9 closed |
 
 ## 5. Evidence status at this revision
 
@@ -70,7 +70,7 @@ Each open decision is tracked as a GitHub issue labelled `owner-decision` on `d3
 
 ## 6. Gate sequence
 
-1. Confirm or amend OD-01 through OD-09 and ratify the concise mission (OD-10; draft text in KEY-GOV-004).
+1. ~~Confirm or amend OD-01 through OD-09 and ratify the concise mission (OD-10; draft text in KEY-GOV-004).~~ **Done 2026-12-24:** mission ratified as KEY-GOV-004 v1.0 (wording b+c+d, §5); OD-01…OD-09 remain as recorded owner direction.
 2. Gather comparable customer/operator evidence across both intended segments.
 3. Compare A/B/C using customer urgency, commercial consequence, proof feasibility, failure containment and operational ownership; select D if evidence is insufficient.
 4. Owner selects the first journey (OD-11), initial segment and release boundary (OD-12/OD-13).
@@ -83,3 +83,5 @@ Each open decision is tracked as a GitHub issue labelled `owner-decision` on `d3
 - 2026-12-23 — Initial capture of owner direction and open decisions. No implementation authority granted.
 - 2026-12-24 — OD-10 ratification target linked to mission charter KEY-GOV-004 (ECOSYSTEM_MISSION_CHARTER_v0.1). No new owner decision recorded.
 - 2026-12-24 — Open decisions OD-10…OD-17 linked to tracking issues #2–#9 (label `owner-decision`). No decision recorded; all eight remain open.
+- 2026-12-24 — OD-10 resolved: mission ratified as KEY-GOV-004 v1.0 (wording option b+c+d recorded in its §5); issue #2 closed. OD-11…OD-17 remain open.
+- 2026-12-24 — OD-17 resolved: KEY-GOV-001 approved (see its §10 approval record); issue #9 closed.

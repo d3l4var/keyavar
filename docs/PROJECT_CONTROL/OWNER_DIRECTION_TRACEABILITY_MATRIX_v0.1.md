@@ -27,7 +27,7 @@ A document existing in GitHub is not equivalent to the capability it describes b
 
 | Owner direction | Canonical record(s) | Current traceability | Evidence still required / unresolved | Decision or gate |
 |---|---|---|---|---|
-| OD-01 — Keyavar coordinates Baaravar, Yadavar and Khabavar | README; ECOSYSTEM_DISCOVERY_BRIEF_v0.2; ECOSYSTEM_ARCHITECTURE_v1.0; PRODUCT_BOUNDARIES_AND_ENTITLEMENTS_v1.0 | Ecosystem and product roles are documented (R + owner direction) | Concise approved mission and intended outcomes | OD-10; Gate 1 |
+| OD-01 — Keyavar coordinates Baaravar, Yadavar and Khabavar | README; ECOSYSTEM_DISCOVERY_BRIEF_v0.2; ECOSYSTEM_ARCHITECTURE_v1.0; PRODUCT_BOUNDARIES_AND_ENTITLEMENTS_v1.0 | Ecosystem and product roles are documented (R + owner direction); mission ratified 2026-12-24 (KEY-GOV-004 v1.0) | Concise approved mission and intended outcomes — done; next: external evidence (OD-11/OD-12) | OD-10 resolved; Gate 1 |
 | OD-02 — Both physical/traditional retailers and digital-first businesses are target segments | ECOSYSTEM_DISCOVERY_BRIEF_v0.2; CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1; DISCOVERY_EVIDENCE_REGISTER_v0.1 | Both segments are in discovery scope; no comparative customer evidence is recorded | Interviews/observations, workflow frequency, pain, consequence, willingness and operational constraints for both segments | OD-12; discovery exit |
 | OD-03 — Start with the three existing products and evolve their own repositories | REPOSITORY_BASELINE_AUDIT_2026-12-23; MASTER_STATE_AND_CONTINUITY_HANDOFF; PRODUCT_BOUNDARIES_AND_ENTITLEMENTS_v1.0 | Repository baselines and independent product boundaries are documented (R) | Current per-repository capability evidence must be refreshed when a specific journey is selected; no child-repository write is authorized here | OD-13; workstream gates |
 | OD-04 — Baaravar can extend shop operations to online shops and Iranian marketplaces | ECOSYSTEM_DISCOVERY_BRIEF_v0.2; PRODUCT_INTEGRATION_CONTRACTS_v1.0; FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1; DISCOVERY_EVIDENCE_REGISTER_v0.1 | Strategic use case and provisional integration concepts documented (R) | Real shop/operator need, actual environment access, provider evidence if marketplace is in scope, safe repeatable workflow | OD-11; candidate A or B |
@@ -43,14 +43,14 @@ Open decisions are tracked as GitHub issues #2–#9 (label `owner-decision`); th
 
 | Decision | Required input | Current state | Exit artifact |
 |---|---|---|---|
-| OD-10 — Approve Keyavar mission/outcomes | Owner ratification of mission charter KEY-GOV-004 (element table and flags) plus Discovery Brief review | Pending; canonical draft mission text stabilized in KEY-GOV-004 v0.1; no approval inferred | KEY-GOV-004 ratified to v1.0 with approved outcome set |
+| OD-10 — Approve Keyavar mission/outcomes | Owner ratification of mission charter KEY-GOV-004 (element table and flags) plus Discovery Brief review | **Resolved 2026-12-24** — ratified as KEY-GOV-004 v1.0 with wording option b+c+d (its §5); issue #2 closed | KEY-GOV-004 ratified to v1.0 with approved outcome set |
 | OD-11 — Select A/B/C or D | Comparable C/P/O evidence, risk/feasibility assessment and owner choice | Pending; no journey selected | Signed decision record in journey brief |
 | OD-12 — Select initial segment or sequence both | Comparative customer evidence | Pending | Segment and sequencing decision |
 | OD-13 — Set first-release scope and non-goals | Selected journey, product boundaries and operational ownership | Pending | Initial Product Brief scope/boundary |
 | OD-14 — Select marketplace if B | Customer usage evidence plus official provider access/API/sandbox evidence | Not applicable until B is selected; provider unconfirmed | Provider selection and access evidence |
 | OD-15 — Define Yadavar event semantics | User/publisher research and product policy | Open; required if C or event distribution is in scope | Event taxonomy and lifecycle policy |
 | OD-16 — Define commercial model | Value proposition, cost-to-serve and pricing research | Pending; not a prerequisite to invent a pricing model now | Commercial model decision |
-| OD-17 — Approve lifecycle/gate policy KEY-GOV-001 | Explicit owner approval | Pending | Approval record; no approval inferred from continuation |
+| OD-17 — Approve lifecycle/gate policy KEY-GOV-001 | Explicit owner approval | **Resolved 2026-12-24** — KEY-GOV-001 approved (its §10); issue #9 closed | Approval record; no approval inferred from continuation |
 
 ## 4. Proof-journey evidence matrix
 
@@ -84,7 +84,7 @@ Open decisions are tracked as GitHub issues #2–#9 (label `owner-decision`); th
 
 ## 7. Immediate next actions
 
-1. Owner review of KEY-GOV-001 and KEY-GOV-002 remains the formal governance gate; this matrix does not mark either Approved.
+1. KEY-GOV-001 approved by the owner on 2026-12-24 (OD-17 resolved; see its §10). KEY-GOV-002 is the factual owner-direction register and requires no separate approval; it remains the record of OD-01…OD-09.
 2. Continue bounded discovery using CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1 and record actual evidence in DISCOVERY_EVIDENCE_REGISTER_v0.1.
 3. Compare A/B/C only when their evidence is sufficiently comparable; otherwise retain D.
 4. Once OD-10 through OD-13 are explicitly resolved, prepare the Initial Product Brief for the selected scope.
@@ -95,3 +95,4 @@ Open decisions are tracked as GitHub issues #2–#9 (label `owner-decision`); th
 - 2026-12-24 — Created initial traceability across owner directions, open decisions, proof journeys and lifecycle gates. No owner decision or implementation authority added.
 - 2026-12-24 — OD-10 exit artifact linked to mission charter KEY-GOV-004; no approval inferred.
 - 2026-12-24 — Open decisions linked to tracking issues #2–#9 (label `owner-decision`); no status changed.
+- 2026-12-24 — OD-10 and OD-17 resolved (mission charter v1.0, KEY-GOV-001 approved); issues #2 and #9 closed. OD-11…OD-16 remain open.

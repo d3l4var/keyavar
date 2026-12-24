@@ -116,7 +116,7 @@ These are proposed constraints for owner confirmation, not permission to impleme
 - Khabavar is the first specialist online shop developed by the owner and the intended initial reference commerce/test environment (OD-06).
 - Baaravar may connect to online shops and Iranian marketplaces (OD-04); Yadavar may display relevant business events (OD-05); plugins and a later website-builder are future opportunities, not approved implementation scope (OD-07, OD-08).
 - Keyavar may create additional revenue through product improvements and optional capabilities (OD-09).
-- The working draft mission text is maintained canonically in KEY-GOV-004 (ECOSYSTEM_MISSION_CHARTER_v0.1); its ratification is open decision OD-10, and until ratified it must be cited as a draft, not an approved mission.
+- The working draft mission text was maintained canonically in KEY-GOV-004; it was **ratified on 2026-12-24** as `ECOSYSTEM_MISSION_CHARTER_v1.0.md` (OD-10 resolved, wording option b+c+d; see its §5). The mission may now be cited as approved; it still grants no journey, scope or implementation authority.
 
 ### Proposed principles requiring owner confirmation (not recorded as approved owner decisions)
 
@@ -164,7 +164,7 @@ Code search alone is not evidence of user need. A proposed architecture is not e
 
 Discovery is complete only when:
 
-- [ ] The ecosystem mission is stated in one concise, owner-approved paragraph.
+- [x] The ecosystem mission is stated in one concise, owner-approved paragraph. — ratified 2026-12-24 in [KEY-GOV-004 v1.0 §5](ECOSYSTEM_MISSION_CHARTER_v1.0.md) (OD-10 resolved).
 - [ ] Target users and first priority segment are identified.
 - [ ] The top problems are evidenced and ranked.
 - [ ] Desired outcomes and measurable success indicators are defined.
@@ -177,7 +177,7 @@ Discovery is complete only when:
 
 No decisions are pre-filled here. The owner review should explicitly confirm, reject or amend:
 
-- ecosystem mission and target users (ratification target: mission charter KEY-GOV-004);
+- ~~ecosystem mission and target users (ratification target: mission charter KEY-GOV-004)~~ — **mission ratified 2026-12-24** (KEY-GOV-004 v1.0, OD-10 resolved); target users named in the ratified text, first priority segment still OD-12;
 - first priority problem and journey;
 - role of Khabavar as reference commerce;
 - product boundaries and autonomy principles;
