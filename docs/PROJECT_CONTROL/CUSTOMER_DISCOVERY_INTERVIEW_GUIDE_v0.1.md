@@ -200,3 +200,11 @@ These criteria are a proposed research gate and require owner review. They do no
 No customer interviews, participant recruitment, operational observations or provider access confirmations are claimed by this document. It is a protocol for gathering evidence. Candidate A/B/C selection remains with the owner; D remains valid if the evidence is insufficient.
 
 **Implementation status: BLOCKED.**
+
+## 11. Invitation message (neutral Persian draft — 2026-12-24)
+
+Reusable outreach text for recruiting participants; it names no candidate journey, makes no product claim and offers nothing. Replace `[نوع فعالیت]` with the segment wording.
+
+> سلام، وقتتان بخیر. ما در حال بررسی این هستیم که کسب‌وکارهای [نوع فعالیت] امروز چطور فروش، محصولات و کمپین‌هایشان را اداره می‌کنند و کجا وقت یا فرصت از دست می‌رود. یک گفت‌وگوی ۳۵ تا ۵۰ دقیقه‌ای می‌خواهیم که دربارهٔ روند واقعی کار شماست، نه معرفی محصول؛ هیچ فروش یا درخواست همکاری در آن نیست و اطلاعات حساس ثبت نمی‌شود. خلاصهٔ بی‌نام گفت‌وگو فقط برای اولویت‌بندی کارها استفاده می‌شود. اگر مایل باشید، زمان مناسبی پیشنهاد بدهید.
+
+If a participant asks what will be built: answer that no product decision has been made and the interview exists to compare real workflows; do not pitch A/B/C/D.
