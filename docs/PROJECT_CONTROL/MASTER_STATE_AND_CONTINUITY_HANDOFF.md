@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§31 — FR-A traceability matrix (EXEC §2.1), local NFR-09/10 measurement (DISC §13) within targets, khabavar b131eba FR-A-07 test; EXEC §3.1 #2 → Met(local); remaining: #6 independent env/operator, #8 owner acceptance, NFR-12 at scale, independent security review, D7)
+- **آخرین ثبت:** 2026-12-24 (§32 — NFR-12 backup/restore measured locally at 10k scale (DISC §13 addendum); baaravar Draft PR #5 still open (renumber risk); remaining: owner acceptance #8, independent env/operator #6, independent security review, D7, §6 exceptions)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -508,3 +508,10 @@
 - **Keyavar docs this PR:** KEY-EXEC-001 §2.1 + §3.1 (#2 → Met (local)); KEY-DISC-003 §13; KEY-GOV-007 change log; handoff §31.
 - **Acceptance status now (KEY-EXEC-001 §3.1):** 1 Met · 2 Met (local) · 3 Met · 4 Met (local) · 5 Met (local evidence) · 6 Partially met (independent environment/operator sign-off) · 7 Met · 8 Not met (owner acceptance).
 - **Next:** owner acceptance (#8) and next gate (KEY-GOV-002/003); independent target-environment walkthrough by a second operator (#6); NFR-12 RTO/RPO timing at scale; independent security-reviewer sign-off; D7 interviews; owner decisions (KEY-SPEC §6 exception list, migration renumber if baaravar Draft PR #5 merges).
+
+## 32. NFR-12 backup/restore at 10k scale (local) — 2026-12-24
+
+- **Measured on the §13 benchmark databases** (KEY-DISC-003 §13 addendum; classification O, local loopback): PostgreSQL `pg_dump` 0.322 s (6.2 MB), restore into fresh DB 1.743 s, row counts identical before/after (1 run, 10,000 items, 10,000 proposals, 51 partner audit rows, 101 audit rows total); Baaravar SQLite online backup 0.171 s (19.8 MB / 10,000 products), `baravar migrate up` on the restored copy 0.434 s with `outcome=verified` and identical installation identity. Both well inside RTO ≤ 2 h on local data; restore verified at data layer only; RPO is a backup-schedule commitment.
+- **Repo state check:** `d3l4var/baaravar` Draft PR #5 (P0 financial integrity, migrations 0045–0060) is still open/draft — migration-renumber risk for WA-01/WA-02 unchanged and still an owner decision.
+- **Keyavar docs this PR:** KEY-DISC-003 §13 addendum + change log; KEY-GOV-007 change log; handoff §32.
+- **Owner actions outstanding (for #8 and open decisions):** record WA-05 acceptance and next gate in KEY-GOV-002/003; decide migration renumber policy if Draft PR #5 merges; KEY-SPEC §6 identity-exception list; D7 interviews; assign a second operator/target environment for #6 and an independent security reviewer.
