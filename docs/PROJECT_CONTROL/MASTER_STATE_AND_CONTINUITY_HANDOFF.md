@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (final Discovery audit, mission charter KEY-GOV-004 and exact-head CI results recorded)
+- **آخرین ثبت:** 2026-12-24 (verification session: full PROJECT_CONTROL re-read from the live branch, exact-head CI `51498618159` success, no control document edited)
 - **وضعیت:** Living document — در هر تغییر معماری، قرارداد، وضعیت PR یا گیت پذیرش به‌روزرسانی شود.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `docs/ecosystem-foundation`
@@ -13,7 +13,7 @@
 
 ### مأموریت کاری (Draft — گیت تصویب: OD-10)
 
-متن مأموریت کاری به‌عنوان سند اختصاصی تثبیت شد: [ECOSYSTEM_MISSION_CHARTER_v0.1.md](ECOSYSTEM_MISSION_CHARTER_v0.1.md) — کلید `KEY-GOV-004`. آن سند، متن Draft مأموریت (بازتاب جهت‌گیری شفاهی مالک در 2026-12-23)، ردیابی عنصر‌به‌عنصر به OD-01…OD-09، پرچم‌های تصمیم برای مالک و چک‌لیست تصویب را نگه می‌دارد.
+متن مأموریت کاری به‌عنوان سند اختصاصی تثبیت شد: [ECOSYSTEM_MISSION_CHARTER_v0.1.md](ECOSYSTEM_MISSION_CHARTER_v0.1.md) — کلید `KEY-GOV-004`. آن سند، متن Draft مأموریت (بازتاب جهت‌گیری شفاهی مالک در 2026-12-23)، ردیابی عنصر‌به‌عنوان به OD-01…OD-09، پرچم‌های تصمیم برای مالک و چک‌لیست تصویب را نگه می‌دارد.
 
 از این پس منشور مأموریت مرجع canonical متن مأموریت است؛ اگر با متن قدیمی این بخش تفاوت داشته باشد، متن منشور حاکم است. هیچ سند پایین‌دستی نباید تا تصویب صریح مالک (OD-10)، مأموریت را «مصوب» تلقی کند.
 
@@ -436,3 +436,19 @@
 2. Owner ratification gate OD-10: review KEY-GOV-004 (element table E-1…E-6 and the three flags), confirm or amend, and record the decision in its §5. Only then move the charter to v1.0 and tick the first Discovery Brief exit criterion with a reference to the ratified charter.
 3. Evidence collection remains the blocking external dependency for OD-11/OD-12: run `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md` with real operators in both segments and record results in `DISCOVERY_EVIDENCE_REGISTER_v0.1.md`. This requires owner/team action outside this repository; no evidence may be inferred from repository artifacts.
 4. Initial Product Brief preparation stays blocked until OD-10…OD-13 pass. Keep PR #1 Draft/unmerged and child repositories read-only.
+
+
+## 23. Verification session — full PROJECT_CONTROL re-read and exact-head CI confirmation — 2026-12-24
+
+- Refreshed live GitHub state at session start: branch `docs/ecosystem-foundation` and PR #1 head were both `587e1673d4f0f306ac9c5e462a218657b61c51d3`; PR #1 was Open/Draft/unmerged with `mergeable_state=clean`, 104 commits and 26 changed files; main remained `6efc1a84b99da431571867fd41627f1e49dedf4d`. No merge or main write occurred.
+- The previously queued exact-head CI is now resolved: PR check run `159151484847` (workflow run `51498618159`, `Validate OpenAPI and JSON Schema`) for exactly `587e1673...` completed **success** at 2026-12-24T03:15:02Z. This validates OpenAPI/JSON Schema fixtures only; it is not runtime, customer, provider or cross-product E2E proof.
+- A full verification pass re-read all nine `docs/PROJECT_CONTROL` documents from the live branch (not from session memory): KEY-GOV-001 lifecycle, KEY-GOV-002 owner-direction register, KEY-GOV-003 traceability matrix, KEY-GOV-004 mission charter, KEY-DISC-001 discovery brief v0.2, KEY-DISC-002 journey decision brief, KEY-DISC-003 evidence register, KEY-DISC-004 interview guide and this handoff.
+- Cross-link integrity verified in live content: KEY-GOV-002 §4 OD-10 row and §6 gate item 1 point to KEY-GOV-004; KEY-GOV-003 §3 OD-10 row points to KEY-GOV-004; KEY-DISC-001 §8 and §11 point to KEY-GOV-004 as the ratification target; README links the charter labeled «پیش‌نویس؛ گیت تصویب OD-10»; handoff §1 defers to the charter as canonical mission text. Charter §5 ratification record remains empty.
+- Status/authority audit result: all nine documents remain Draft/Proposed; journeys A/B/C remain hypotheses with D available; the interview guide and evidence register claim no real participants or evidence; implementation stays BLOCKED everywhere; OD-17 (lifecycle policy approval) remains open. No inconsistency requiring an edit was found in this pass; no control document was modified in this session beyond this handoff registration.
+- Blockers unchanged: OD-10 requires explicit owner ratification of KEY-GOV-004 (record in its §5); OD-11/OD-12 require real customer/operator evidence gathered outside this repository; Initial Product Brief stays blocked until OD-10…OD-13.
+
+### Next exact action
+
+1. Owner ratification gate OD-10 (unchanged): review KEY-GOV-004 elements E-1…E-6 and the three owner-facing flags; record the decision in its §5; only then promote the charter to v1.0 and tick the first Discovery Brief exit criterion with a reference to the ratified charter.
+2. Evidence collection (unchanged): run `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md` with real operators in both segments and record results in `DISCOVERY_EVIDENCE_REGISTER_v0.1.md`. This requires owner/team action outside the repository; no evidence may be inferred from repository artifacts.
+3. Keep PR #1 Draft/unmerged, main unchanged and child repositories read-only; Initial Product Brief stays blocked until OD-10…OD-13 pass.
