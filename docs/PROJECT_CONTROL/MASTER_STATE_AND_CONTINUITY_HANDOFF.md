@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§33 — concurrent continue guard fixed (khabavar 37fc89d, 409 run_conflict, PG race test); DISC §12 addendum; EXEC §2.1 FR-A-11; remaining: owner acceptance #8, independent env/operator #6, independent security review, D7, §6 exceptions, renumber policy)
+- **آخرین ثبت:** 2026-12-24 (§34 — functional restore check on restored 10k copies (khabavar readyz+reads, baaravar partner 201) closes NFR-12 stack-boot gap; open-PR sweep clean for journey A; remaining: owner acceptance #8, independent env/operator #6, independent security review, D7, §6 exceptions)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -522,3 +522,10 @@
 - **Fix — khabavar PR #14 → main `37fc89d`:** `PageCommit.ExpectedPages` + run update `WHERE snapshot_id=$1 AND pages_committed=$9`; losing tx rolls back and returns `ErrRunConflict` → `409 run_conflict`. New `TestPG_ConcurrentContinueDoesNotInflate` (goroutines gated inside partner fetch): exactly one success + one conflict, pages 2, items 2, exactly 2 page audits, 2 staged items. ADR-ARCH-013, runbook and OpenAPI updated. CI green on PR #14 and main (13 success / 2 scheduled skips).
 - **Keyavar docs this PR:** KEY-DISC-003 §12 addendum + change log; KEY-EXEC-001 §2.1 FR-A-11 row; KEY-GOV-007 change log; handoff §33.
 - **Unchanged open items:** owner acceptance + next gate (#8); independent environment/second-operator walkthrough (#6); independent security-reviewer sign-off; D7 interviews; KEY-SPEC §6 exception list; migration-renumber policy if Baaravar Draft PR #5 merges.
+
+## 34. Functional restore check + open-PR sweep — 2026-12-24
+
+- **Functional restore check (KEY-DISC-003 §13 addendum, 6/6 PASS):** Khabavar main `37fc89d` booted against the restored `khabavar_restore_big` DB (`/readyz` 200): GET restored run → COMPLETED, 50 pages, 10,000 items; `source-items` total 10,000; `proposals?status=PENDING` total 10,000. Baaravar booted against the restored 10,000-product SQLite copy (health 200); credential issued on the restored copy; `POST /partner/v1/catalog/snapshots` → 201, 200 items, `has_more=true`. Temporary admin row/session added to the restored copy for the read check; restored copies discarded.
+- **Open-PR sweep (all four repos):** journey A has no open PRs; only pre-existing draft documentation/integrity PRs remain: baaravar #5 (P0 financial integrity, migrations 0045–0060) and #6, khabavar #5, yadavar #108 and #111. No action taken on them (outside journey A authority).
+- **Keyavar docs this PR:** KEY-DISC-003 §13 addendum + change log; KEY-GOV-007 change log; handoff §34.
+- **Remaining (all owner-gated):** WA-05 acceptance + next gate (#8); independent environment/second-operator runbook walkthrough (#6); independent security-reviewer sign-off; D7 interviews; KEY-SPEC §6 identity-exception list; migration-renumber policy if baaravar Draft PR #5 merges.
