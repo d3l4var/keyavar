@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§19 — Initial Product Brief v0.1 (KEY-PROD-001) drafted as scope-conditional document with per-candidate scope blocks; OD-11…OD-16 still open; no implementation authorization)
+- **آخرین ثبت:** 2026-12-24 (§20 — development/design drafts added: KEY-REQ-001 requirements & NFR, KEY-SEC-001 security & privacy, KEY-FAIL-001 failure & replay; execution/test docs and runbooks remain; no journey selected)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -349,3 +349,19 @@
 1. **Next drafting step:** development/design documents (requirements and NFR spec for the selected journey, security/privacy addendum, failure/replay addendum) — scope-conditional until OD-11; then execution/test documents; then runbooks.
 2. **Owner:** resolve OD-11…OD-13 (issues #3–#5) to activate one candidate block; D7 evidence still needed for a justified choice.
 3. Implementation stays behind the I-1.5 authorization gate.
+
+## 20. Development/design documents drafted — 2026-12-24
+
+- Added three scope-conditional development/design documents per KEY-GOV-001 and the document-pack register:
+  - `REQUIREMENTS_AND_NFR_SPEC_v0.1.md` (KEY-REQ-001): global requirements GR-01…GR-10; candidate A requirements FR-A-01…FR-A-16 mapped to contract v0.2 sections; candidate B FR-B-01…FR-B-10; candidate C FR-C-01…FR-C-10; NFR-01…NFR-15 with measurable targets (performance/capacity/RPO blocked on scope and marked TBD); traceability mapping to brief/contract/SAD/evidence gaps.
+  - `SECURITY_PRIVACY_DESIGN_v0.1.md` (KEY-SEC-001): assets and trust boundaries, threat table with controls (citing Yadavar existing SSRF guard, hashed secrets, webhook signing; others proposed), authN/Z model (partner credential, OAuth, service tokens), credential lifecycle, privacy/consent rules, logging/audit/monitoring, per-PR security checklist (including investigating Khabavar's failing secret-scanning gate).
+  - `FAILURE_REPLAY_DESIGN_v0.1.md` (KEY-FAIL-001): design rules, failure matrices per candidate (A snapshot failures/tombstones/crash-between-page-and-cursor, B marketplace failures, C delivery retries/expiry/consent), recovery/reconciliation/rollback, failure test matrix.
+- KEY-GOV-006 §4/§6 and change log updated; README and required-files gate updated; handoff header bumped.
+- Delivered via branch `docs/dev-design-docs` + PR; both checks green; merged to `main`. No journey selected; performance targets and per-journey acceptance remain TBD until OD-11/OD-13; no implementation authorized.
+- **Remaining document pack items:** execution/test documents (WBS, traceability, acceptance criteria, test matrix, environments, migration/rollout/rollback), runbooks (setup, deploy/upgrade, monitoring, recovery/support, credential rotation/revocation), and the I-1.5 implementation authorization gate.
+
+### Next exact action
+
+1. **Next drafting step:** execution/test documents framework, then runbook framework — both scope-conditional until OD-11…OD-13.
+2. **Owner:** resolve OD-11…OD-13 (issues #3–#5); D7 evidence still needed for a justified journey choice.
+3. Implementation stays behind the I-1.5 gate in KEY-GOV-001.

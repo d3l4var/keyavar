@@ -42,6 +42,9 @@
 ## اسناد مرجع
 - [معماری کلان اکوسیستم](docs/architecture/ECOSYSTEM_ARCHITECTURE_v1.0.md)
 - [سند معماری نرم‌افزار — SAD v0.1 (پیش‌نویس)](docs/architecture/SOFTWARE_ARCHITECTURE_DOCUMENT_v0.1.md)
+- [مشخصات نیازمندی‌ها و NFR v0.1 (پیش‌نویس مشروط)](docs/PROJECT_CONTROL/REQUIREMENTS_AND_NFR_SPEC_v0.1.md)
+- [طراحی امنیت و حریم خصوصی v0.1 (پیش‌نویس)](docs/PROJECT_CONTROL/SECURITY_PRIVACY_DESIGN_v0.1.md)
+- [طراحی خطا و بازپخش v0.1 (پیش‌نویس)](docs/PROJECT_CONTROL/FAILURE_REPLAY_DESIGN_v0.1.md)
 - [مرزبندی محصولات و Entitlements](docs/architecture/PRODUCT_BOUNDARIES_AND_ENTITLEMENTS_v1.0.md)
 - [قراردادهای یکپارچگی](docs/integration/PRODUCT_INTEGRATION_CONTRACTS_v1.0.md)
 - [قرارداد اولیه Catalog/Price Snapshot v0.1](docs/integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.1.md)
