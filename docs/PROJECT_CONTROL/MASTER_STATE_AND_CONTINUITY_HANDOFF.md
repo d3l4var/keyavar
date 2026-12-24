@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§26 — WA-03 merged: khabavar 82112f6 (catalog import consumer + ADR-013 + runbook); WA-01..WA-04 merged; next: WA-05 staging E2E proof + acceptance evidence)
+- **آخرین ثبت:** 2026-12-24 (§27 — WA-05 local staging E2E proof recorded in KEY-DISC-003 §11; audit drop fixed in khabavar 31f63bf; WA-01..WA-05 locally complete; remaining: persistent staging host, runbook dry-run, D7 interviews, owner decisions)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -458,3 +458,13 @@
 1. WA-05: run Baaravar (`serve`, real migration) + Khabavar with `KH_PARTNER_ADAPTER=baaravar` against a staging environment: issue partner credential, start import, continue to terminal page, verify staging items/proposals/audit, map one item to a variant, approve a proposal, confirm the price record is PENDING (not published) until pricing approval; record evidence with environment identity, operator, sanitized output in KEY-DISC-003.
 2. Optional WA-04 close-out: fetch one live page from the staging run and validate it against the Keyavar JSON Schema (python validator) to prove wire compatibility end-to-end.
 3. Acceptance records + runbook dry-run (KEY-RUN-001 §9) + owner decisions (§24).
+
+## 27. WA-05 local staging E2E proof + audit fix — 2026-12-24
+
+- **Executed the journey-A proof end-to-end on this host** (details and classifications in `DISCOVERY_EVIDENCE_REGISTER_v0.1.md` §11): Baaravar `d4c8000` (`serve`, real SQLite staging DB, 205 seeded products incl. unpriced/tombstone/empty-SKU, real partner credential) + Khabavar (`KH_PARTNER_ADAPTER=baaravar`, staging PostgreSQL 16) — 17/17 checks passed: 2-page import → COMPLETED (205 items, 1 tombstone, 0 quarantine), staging listing, explicit mapping, 203 pending proposals, approve → price record **PENDING** (`approved_by` NULL, storefront still 404), pricing approve → storefront 100001, audit trail complete (started 1 + page_committed 2 + item_mapped 1 + proposal_decided 1).
+- **Repeat run converges**: second snapshot run kept 205 staged items and 203 PENDING / 1 APPROVED proposals (no duplicates).
+- **Bug found and fixed during the proof**: run-level audit rows were silently dropped because `audit_logs.entity_id` is UUID while `snapshot_id` is text and audit errors were ignored. Fixed in `d3l4var/khabavar` PR #9 → **main `31f63bf`** (entity_id NULL + snapshot_id in `new_values`; audit errors propagated; PG regression test with real audit.Recorder). CI green on PR #9 and main.
+- **WA-04 close-out**: 3 live pages from the running Baaravar partner API validated against the Keyavar JSON Schema + semantic checks (`.github/scripts/validate_contracts.py`) — all valid; `source_instance_id` equals the installation identity; negatives: missing Idempotency-Key 400, no token 401, unknown snapshot 404 (all `application/problem+json`).
+- **Keyavar docs updated** this PR: KEY-DISC-003 §11, KEY-EXEC-001 WA-05 row/change log, KEY-GOV-007 (B1 status corrected to merged, K2 + audit fix, change log), handoff §27.
+- **Remaining (honest gaps)**: not on a persistent staging/production host; NFR numbers not measured; runbook dry-run (KEY-RUN-001 §9) pending; D7 customer interviews not yet collected; owner decisions (KEY-SPEC §6 exceptions, migration renumber if baaravar Draft PR #5 merges).
+- **Housekeeping**: temporary local Baaravar/Khabavar processes and the temp PostgreSQL cluster were stopped; temporary credential/staff-token files deleted; no secrets recorded in docs.

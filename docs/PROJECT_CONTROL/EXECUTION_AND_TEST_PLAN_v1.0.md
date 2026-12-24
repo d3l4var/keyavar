@@ -32,7 +32,7 @@ This document is the execution/test document required by `DEVELOPMENT_LIFECYCLE_
 | WA-02 | Baaravar partner API PR: snapshot materialization from one consistent read, paging/cursor, partner credential + scopes, error mapping, audit events | producer PR | contract v0.2 |
 | WA-03 | Khabavar consumer PR: import provenance fields (`source_*`), staging/proposal tables, mapping by full tuple, quarantine, reconcile job, operator approval flow that cannot bypass publish gate | consumer PR | gap found in evidence audit |
 | WA-04 | Contract test pack: validator cases + fixture matrix (valid/invalid pages, tombstone, unpriced, expired cursor) | test PR | Contract Validation workflow extended |
-| WA-05 | End-to-end proof in staging env: select items → snapshot → staging review → approve → test storefront visible; repeat run converges | evidence record (O) | named operator |
+| WA-05 | End-to-end proof in staging env: select items → snapshot → staging review → approve → test storefront visible; repeat run converges | **Done locally 2026-12-24 — KEY-DISC-003 §11 (17/17 checks, repeat-run convergence, live contract validation); persistent staging host + runbook dry-run pending** | named operator |
 
 ### 1.3 Candidate B — one marketplace channel
 
@@ -58,7 +58,7 @@ This document is the execution/test document required by `DEVELOPMENT_LIFECYCLE_
 | Requirement set | Test coverage (this plan + contract validator) | Evidence output |
 |---|---|---|
 | GR-01…GR-10 | Common negative tests (offline, idempotency, rial/unit, timestamps, secrets, audit, claim classification, gate check) | test report + CI logs |
-| FR-A-01…FR-A-16 | WA-04 contract matrix + WA-05 E2E + consumer tests (tombs, quarantine, replay) | validator output, test logs, operator walkthrough record |
+| FR-A-01…FR-A-16 | WA-04 contract matrix + WA-05 E2E + consumer tests (tombs, quarantine, replay) | validator output, test logs, operator walkthrough record — **WA-05 local E2E + live schema validation recorded in KEY-DISC-003 §11** |
 | FR-B-01…FR-B-10 | WB-02/WB-03 + WB-04 verification | provider docs, reconciliation record |
 | FR-C-01…FR-C-10 | WC-02/WC-03/WC-04 + WC-05 | delivery logs, consent record, publisher verification record |
 | NFR-01…NFR-15 | Offline/failure drills, security checklist (KEY-SEC-001 §7), failure matrix (KEY-FAIL-001 §6), benchmarks for TBD targets | drill records, benchmark results |
@@ -135,3 +135,4 @@ Rollback is executed and recorded in the proof environment before the final acce
 
 - 2026-12-24 — Created v0.1 execution/test plan; WBS/tests are scope-conditional; no journey selected; no implementation authorized.
 - 2026-12-24 — Approved v1.0 for journey A (OD-11/OD-12/OD-13 resolved): §1.1 and §1.2 (WA-01…WA-05) active; §1.3/§1.4 retained; file renamed from `EXECUTION_AND_TEST_PLAN_v0.1.md`. Implementation authorization recorded separately in KEY-GOV-002 §4.1 (I-1.5).
+- 2026-12-24 — WA-05 local staging proof recorded (KEY-DISC-003 §11): full import → staging review → mapping → proposal approve (PENDING price record) → pricing approve → storefront visible, repeat-run convergence, live schema validation; run-level audit drop found and fixed (khabavar `31f63bf`).

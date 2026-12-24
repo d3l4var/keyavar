@@ -36,7 +36,7 @@ Existing (R-class, audited 2026-12-23): document register (DOC-REG-001), ADR-001
 
 | Action | Content | Where | Status |
 |---|---|---|---|
-| B1 | Installation identity migration + bootstrap + guard (WA-01 / spec PR-1) | `migrations/0045_installation_identity.sql`, `internal/identity`, settings guard, tests T1,T2,T5,T7,T8,T9 | **PR #7 open — 4/4 checks green, awaiting owner merge approval** |
+| B1 | Installation identity migration + bootstrap + guard (WA-01 / spec PR-1) | `migrations/0045_installation_identity.sql`, `internal/identity`, settings guard, tests T1,T2,T5,T7,T8,T9 | **Done — baaravar main `67f3194` (PR #7)** |
 | B2 | ADR for installation identity in the product repo | `docs/05-management/adr/ADR-009-installation-identity.md` referencing KEY-ADR-BAARAVAR-ID-001 / KEY-SPEC-BAARAVAR-ID-001 | **Done — baaravar main `9d038dd` (PR #8)** |
 | B3 | Partner surface: snapshot export API, credential + scopes, audit (WA-02) | `internal/partner` + `/partner/v1` per contract v0.2 | **Done — baaravar main `d4c8000` (PR #9)** |
 | B4 | Alignment document (S1–S10 checklist filled for Baaravar) | `docs/ecosystem/KEYAVAR_ALIGNMENT.md` | **Done — baaravar main `9d038dd` (PR #8)** |
@@ -51,7 +51,7 @@ Existing (R-class): `docs/INDEX.md`, `docs/STATUS.md`, `docs/ACTIVITY-LOG.md`, `
 | Action | Content | Where | Status |
 |---|---|---|---|
 | K1 | Fix Draft PR #5 CI (openapi-validate, security) and enable a secret-scanning gate on main | `.github/workflows/` | **Done — khabavar main `4105131` (PR #7)** |
-| K2 | Consumer work for journey A (WA-03): provenance fields (`source_*`), staging/proposal tables, mapping by full tuple, quarantine, reconcile, publish-gate preservation | Migration 000017 + `internal/modules/catalogimport` per contract v0.2 | **Done — khabavar main `82112f6` (PR #8)** |
+| K2 | Consumer work for journey A (WA-03): provenance fields (`source_*`), staging/proposal tables, mapping by full tuple, quarantine, reconcile, publish-gate preservation | Migration 000017 + `internal/modules/catalogimport` per contract v0.2 | **Done — khabavar main `82112f6` (PR #8) + run-level audit fix `31f63bf` (PR #9)** |
 | K3 | ADR: import provenance and staging model | `docs/adr/ADR-ARCH-013-partner-catalog-import.md` | **Done — khabavar main `82112f6`** |
 | K4 | Alignment document + document register alignment (IDs for existing docs) | `docs/ecosystem/KEYAVAR_ALIGNMENT.md`, `docs/INDEX.md` | **Done — khabavar main `3777f5c` (PR #6)** |
 | K5 | Roadmap entry: journey A consumer work + future B/C conditional entries | `docs/STATUS.md` and/or `docs/source-material/09-implementation-roadmap.md` | **Done — khabavar main `3777f5c` (PR #6)** |
@@ -89,3 +89,4 @@ Existing (R-class): numbered documentation tree (00…12), `11_RUNBOOK`, `12_IMP
 - 2026-12-24 — Baaravar B3/B6 merged (main `d4c8000`, PR #9: partner snapshot API + DOC-D-003 runbook); WA-04 fixture matrix merged in Keyavar (main `4a0e3d3`); next Khabavar K2 (WA-03).
 
 - 2026-12-24 — Khabavar K2/K3/K6 merged (main `82112f6`, PR #8: catalog import consumer, ADR-ARCH-013, runbook); WA-01..WA-04 merged in product repos/Keyavar; WA-05 staging proof remains.
+- 2026-12-24 — WA-05 local staging proof recorded in KEY-DISC-003 §11 (17/17 checks, repeat-run convergence, live schema/semantic validation of 3 real pages, negative problem responses); khabavar PR #9 fixed run-level audit persistence found by the proof (main `31f63bf`); remaining: persistent staging host, runbook dry-run, D7 interviews.
