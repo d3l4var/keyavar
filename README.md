@@ -33,6 +33,7 @@
 
 ## حاکمیت چرخه توسعه
 - [ثبت جهت‌گیری مالک و تصمیم‌های باز اکوسیستم](docs/PROJECT_CONTROL/OWNER_DIRECTION_AND_OPEN_DECISIONS_v0.1.md)
+- [ماتریس ردیابی جهت‌گیری مالک، شواهد و گیت‌ها](docs/PROJECT_CONTROL/OWNER_DIRECTION_TRACEABILITY_MATRIX_v0.1.md)
 - [چرخه عمر توسعه و گیت‌های مستندسازی](docs/PROJECT_CONTROL/DEVELOPMENT_LIFECYCLE_AND_DOCUMENT_GATES_v1.0.md)
 - [پیش‌نویس کشف و تعریف مسئله اکوسیستم](docs/PROJECT_CONTROL/ECOSYSTEM_DISCOVERY_BRIEF_v0.2.md)
 - [ممیزی فقط‌خواندنی وضعیت چهار مخزن](docs/audits/REPOSITORY_BASELINE_AUDIT_2026-12-23.md)
