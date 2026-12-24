@@ -35,6 +35,12 @@
 | Interview guide | `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md` (KEY-DISC-004) | Draft protocol; §11 invitation message |
 | Interview record template | `DISCOVERY_INTERVIEW_RECORD_TEMPLATE_v0.1.md` (KEY-DISC-005) | Draft capture sheet; no interview recorded |
 
+### 3.1 Initial product documents
+
+| Artifact | Document | Status |
+|---|---|---|
+| Initial Product Brief (scope-conditional) | `INITIAL_PRODUCT_BRIEF_v0.1.md` (KEY-PROD-001) | **Draft 2026-12-24** — sections per candidate A/B/C; cannot be approved before OD-11…OD-13 |
+
 ## 4. Architecture and design documents
 
 | Artifact | Document | Status |
@@ -59,7 +65,7 @@
 
 | Lifecycle stage (KEY-GOV-001) | Required artifact | Status | Blocker |
 |---|---|---|---|
-| Initial product documents | Initial Product Brief (actors, journeys, scope, rules, constraints, non-goals) | **Missing** | OD-11, OD-12, OD-13 (journey, segment, first-release boundary) — a skeleton can be drafted with placeholders |
+| Initial product documents | Initial Product Brief (actors, journeys, scope, rules, constraints, non-goals) | **Draft 2026-12-24** — `INITIAL_PRODUCT_BRIEF_v0.1.md` (KEY-PROD-001), scope-conditional | Approval blocked on OD-11, OD-12, OD-13; one candidate block becomes active when the journey is chosen |
 | Development/design documents | Requirements and NFR specification for the selected journey | **Missing** | OD-11/OD-13; SAD §6 has a baseline only |
 | Development/design documents | Per-journey security/privacy design addendum | **Missing** | OD-11; SAD §8 is the baseline |
 | Development/design documents | Per-journey failure/replay design addendum | **Missing** | OD-11; SAD §7 is the baseline; contract §6/§10 covers A |
@@ -87,3 +93,4 @@ The owner's stated direction (2026-12-24) is: complete the SAD, initial document
 ## 9. Change log
 
 - 2026-12-24 — Created v0.1 as the document-pack coverage map; SAD v0.1 (KEY-ARCH-003) added and listed.
+- 2026-12-24 — Initial Product Brief v0.1 (KEY-PROD-001) drafted as a scope-conditional document; §3.1 and the gap table updated.

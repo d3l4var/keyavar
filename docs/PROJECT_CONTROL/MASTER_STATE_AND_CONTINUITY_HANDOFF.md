@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§18 — SAD v0.1 (KEY-ARCH-003) and Document Pack Register (KEY-GOV-006) drafted per owner's document-pack sequence; scope-dependent docs still need OD-11…OD-13; no implementation authorization)
+- **آخرین ثبت:** 2026-12-24 (§19 — Initial Product Brief v0.1 (KEY-PROD-001) drafted as scope-conditional document with per-candidate scope blocks; OD-11…OD-16 still open; no implementation authorization)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -336,3 +336,16 @@
 1. **Next drafting step (can proceed with placeholders):** Initial Product Brief skeleton, requirements/NFR spec, execution/test document framework and runbook framework — each section tagged where OD-11…OD-13 must be filled in.
 2. **Owner:** resolve OD-11…OD-13 (issues #3–#5) after or alongside drafting; D7 external evidence still required for the journey choice.
 3. Keep documents going through branch + PR; `main` remains protected with both checks.
+
+## 19. Initial Product Brief v0.1 drafted — 2026-12-24
+
+- Added `INITIAL_PRODUCT_BRIEF_v0.1.md` (KEY-PROD-001), scope-conditional: honest problem statement with evidence status, actors, value hypothesis and smallest measurable outcome per candidate, one scope block per candidate A/B/C/D (in-scope/out-of-scope/prerequisite), rules and constraints, success/acceptance framework, common non-goals, assumptions/risks, and the OD-11…OD-16 decisions required before approval. It explicitly states no journey, segment or scope is selected and that no implementation is authorized.
+- Linked from README and the Docs Hygiene required-files list; DOCUMENT_PACK_REGISTER gained §3.1 (initial product documents) and the gap table now shows the brief as a Draft instead of Missing.
+- Gap notes captured in the brief: Khabavar has no import-provenance/staging fields (A); marketplace eligibility/sandbox unverified (B); publisher verification, campaign lifecycle and consent policy absent (C); installation identity specified but not implemented (A).
+- Delivered via branch `docs/initial-product-brief` + PR, both checks green, merged to `main`. No owner decision recorded, no child-repo change.
+
+### Next exact action
+
+1. **Next drafting step:** development/design documents (requirements and NFR spec for the selected journey, security/privacy addendum, failure/replay addendum) — scope-conditional until OD-11; then execution/test documents; then runbooks.
+2. **Owner:** resolve OD-11…OD-13 (issues #3–#5) to activate one candidate block; D7 evidence still needed for a justified choice.
+3. Implementation stays behind the I-1.5 authorization gate.
