@@ -61,6 +61,7 @@
 - [آرشیو تاریخچهٔ نشست‌ها — Handoff §8–§26 (تاریخی)](docs/PROJECT_CONTROL/HANDOFF_SESSION_LOG_2026-12.md)
 - [پیش‌نویس کشف مسئله و تعریف هدف اکوسیستم](docs/PROJECT_CONTROL/ECOSYSTEM_DISCOVERY_BRIEF_v0.2.md)
 - [تصمیم‌نامهٔ انتخاب اولین مسیر اثبات تجاری A/B/C/D](docs/PROJECT_CONTROL/FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md)
+- [سند اولیهٔ محصول — Initial Product Brief v0.1 (پیش‌نویس مشروط به OD-11…13)](docs/PROJECT_CONTROL/INITIAL_PRODUCT_BRIEF_v0.1.md)
 - [ثبت شواهد کشف — تفکیک شواهد مخزن/عملیاتی/مشتری/provider/تأیید مالک](docs/PROJECT_CONTROL/DISCOVERY_EVIDENCE_REGISTER_v0.1.md)
 - [پروتکل مصاحبه و مشاهدهٔ مشتری](docs/PROJECT_CONTROL/CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md)
 - [قالب ثبت هر مصاحبهٔ کشف — قابل پرکردن](docs/PROJECT_CONTROL/DISCOVERY_INTERVIEW_RECORD_TEMPLATE_v0.1.md)
