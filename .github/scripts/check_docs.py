@@ -17,6 +17,7 @@ REQUIRED_FILES = [
     "docs/PROJECT_CONTROL/FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md",
     "docs/PROJECT_CONTROL/DISCOVERY_EVIDENCE_REGISTER_v0.1.md",
     "docs/PROJECT_CONTROL/CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md",
+    "docs/PROJECT_CONTROL/DISCOVERY_INTERVIEW_RECORD_TEMPLATE_v0.1.md",
     "docs/integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.2.md",
     "docs/integration/openapi/catalog-price-snapshot.v1.yaml",
     "docs/integration/schemas/catalog-price-snapshot-page.v1.schema.json",

@@ -151,6 +151,8 @@ D exit criteria: comparable evidence exists for A/B/C; customer urgency, commerc
 
 ## 7. Common interview and evidence capture template
 
+The per-interview fill-in sheet is `DISCOVERY_INTERVIEW_RECORD_TEMPLATE_v0.1.md` (KEY-DISC-005); the canonical field list is CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1 §6.
+
 For every interview or observed workflow, record:
 
 - Date, participant role and business type (avoid unnecessary personal data).

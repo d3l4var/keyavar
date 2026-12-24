@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§14 — provider public-docs scan recorded for Basalam/Digikala as partial P evidence in KEY-DISC-003 §4; neutral Persian outreach message added to the interview guide §11; OD-14 open)
+- **آخرین ثبت:** 2026-12-24 (§15 — fill-in interview record template KEY-DISC-005 added, linked from README/guide/register and required-files gate; no interview claimed)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -283,3 +283,15 @@
 1. **Owner/team (D7):** send the §11 invitation to a few real operators in both segments and run `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1` §4; record each in the §6 template and transfer results to `DISCOVERY_EVIDENCE_REGISTER_v0.1`.
 2. **Owner:** after customer evidence, decide whether marketplace (B) is in scope; if yes, verify provider access with a real seller account before OD-14.
 3. Repository and documentation work for discovery is exhausted at these SHAs; next progress needs external evidence.
+
+## 15. Fill-in interview record template — 2026-12-24
+
+- Added `DISCOVERY_INTERVIEW_RECORD_TEMPLATE_v0.1.md` (KEY-DISC-005): a per-interview fill-in sheet with a pseudonymous recruitment tracker, the guide §6 record fields, a facts/reports/interpretations/open-questions block, a consent-and-handling block, and a transfer checklist into `DISCOVERY_EVIDENCE_REGISTER_v0.1`. The guide §6 remains the canonical field list and governs on any difference (stated in the template and linked from the guide §6 and register §7).
+- Linked from README and added to the Docs Hygiene required-files list. No interview is claimed; the template selects no journey and authorizes nothing.
+- Delivered via branch `docs/interview-template` + PR, both checks green, merged to `main`. No owner decision, no child-repo change.
+
+### Next exact action
+
+1. **Owner/team (D7):** use the guide §11 invitation to recruit 2–3 operators per segment, fill one KEY-DISC-005 record per session, then transfer findings to KEY-DISC-003 as C evidence.
+2. **Owner:** after evidence, resolve OD-11…OD-13 (issues #3–#5); verify provider access with a real seller account before OD-14.
+3. Documentation for discovery is complete at this SHA; next progress requires external evidence.
