@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§24 — adoption PRs merged in baaravar (9d038dd), khabavar (4105131, 3777f5c), yadavar (e084d12); Baaravar PR #7 (WA-01) checks green, awaiting owner merge approval; §6 exception-list decision open)
+- **آخرین ثبت:** 2026-12-24 (§25 — WA-01 merged (baaravar 67f3194), WA-02 partner API merged (baaravar d4c8000), WA-04 fixture matrix merged (keyavar 4a0e3d3); next: WA-03 Khabavar consumer, WA-05 staging proof)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -424,3 +424,20 @@
 
 1. Owner: approve/merge Baaravar PR #7 (checks green) and record the §6 exception-list decision in KEY-GOV-002 §3.1.
 2. Then start WA-02 (Baaravar partner API: snapshot export, credential + scopes, audit, runbook B6) per contract v0.2; afterwards WA-03 in Khabavar (provenance/staging consumer), WA-04 contract test pack in Keyavar, WA-05 staging proof.
+
+## 25. WA-01 merged, WA-02 partner API implemented and merged, WA-04 contract fixture matrix — 2026-12-24
+
+- **`d3l4var/baaravar`**
+  - PR #7 (WA-01, installation identity) **merged → main `67f3194`** after resolving a docs register merge conflict vs PR #8 and green 5/5 checks (Go vet + race tests, UI build+E2E, desktop Xvfb, package, gitleaks). `baravar migrate up` now also bootstraps the identity so a fresh install can issue partner credentials immediately.
+  - PR #9 (WA-02, partner snapshot API per contract v0.2) **merged → main `d4c8000`**: Migration 0046 (`partner_credentials` hash-only bound to installation+integration, immutable `partner_snapshots` + materialized `partner_snapshot_items` with guard triggers, `partner_idempotency`, `partner_audit_events`); `internal/partner` (consistent-tx materialization, `(product,unit)` order, HMAC-signed cursor bound to snapshot/installation/integration/scopes/version/page size/position/expiry, idempotency 201/200/409/410, limits page_size 1–500 & 100k items & 16KiB body, per-credential rate limit 429, RFC 9457 problem codes, allow-list payload incl. sku null, unpriced, tombstone with deactivated_at, canonical integer strings); CLI `baravar partner-credential issue|rotate|revoke` (token shown once, sha256 stored); identity gate fail-closed 503; mounted at `/partner/v1` with method-scoped patterns under the existing server without disturbing `/api` token auth; tests: happy/pagination/replay, immutability, cursor tamper/binding/cross-integration, expiry, validation matrix, limit 422, rate limit, identity fail-closed, credential lifecycle, audit completeness/no secrets, API mount.
+  - CI: the newly added gitleaks job initially failed (action-runner issue, not findings — local gitleaks 8.30.1 scan of the tree was clean) and was switched to a pinned gitleaks CLI step (`detect --no-git --redact --exit-code 1`); test fixture tokens are derived at runtime. PR #9 checks 5/5 green; main CI check runs on `d4c8000` were still completing at handoff.
+  - Runbook DOC-D-003 (`docs/04-runbook/PARTNER_SNAPSHOT_INTEGRATION.md`), register, alignment doc and roadmap updated (B3/B6 done).
+- **`d3l4var/keyavar`**
+  - PR #23 (WA-04) **merged → main `4a0e3d3`**: fixture matrix (`examples/catalog-snapshot-page.tombstone-unpriced.valid.json`) — all `examples/*.valid.json` validated against schema + semantics; 12 additional negative schema cases (unpriced-with-amount, priced-null, active-with-deactivated_at, unknown enum, leading-zero factor/amount, terminal cursor, long sku, unknown cost field, short snapshot_id, empty unit_name, uppercase identity). `validate_contracts.py` passes locally; both checks green.
+- **Open items:** Khabavar WA-03 (provenance/staging consumer) next; WA-05 staging proof needs both sides; WA-04 schema validation of actual Baaravar HTTP output (optional follow-up: run producer output through the Keyavar schema validator); owner decisions from §24 still open (§6 exception list, D7 interviews). Migration numbering: 0045/0046 now used on main; Draft PR #5's 0045–0060 will need renumbering when it lands.
+
+### Next exact action
+
+1. WA-03 in `d3l4var/khabavar`: consume a snapshot via partner credential, staging/proposal tables, provenance fields, mapping by full tuple, quarantine, reconcile job, publish-gate preservation tests (per contract v0.2 §6, KEY-EXEC-001 WA-03, FR-A-10/11/16).
+2. Optional WA-04 follow-up: capture one real producer page from a running Baaravar test instance and validate it with the Keyavar JSON Schema validator (end-to-end contract check).
+3. Then WA-05 staging E2E (Baaravar + Khabavar), runbook dry-run, acceptance evidence entries in KEY-DISC-003, and the owner decisions listed in §24.
