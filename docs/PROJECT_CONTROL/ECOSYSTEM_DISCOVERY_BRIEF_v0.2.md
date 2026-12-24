@@ -110,12 +110,16 @@ These are proposed constraints for owner confirmation, not permission to impleme
 ## 8. Existing decisions, assumptions and unknowns
 
 ### Owner direction already recorded (see KEY-GOV-002; full Discovery approval still pending)
-- The initial execution focus is the three existing products: Baaravar, Yadavar and Khabavar, evolved in their own repositories according to their existing architectures.
-- Both traditional/physical retailers moving online and businesses seeking a digital presence from the outset are target segments; initial sequencing is open.
-- Khabavar is the first specialist online shop developed by the owner and the intended initial reference commerce/test environment.
-- Baaravar may connect to online shops and Iranian marketplaces; Yadavar may display relevant business events; plugins and a later website-builder are future opportunities, not approved implementation scope.
+
+- Keyavar coordinates the product family without replacing it with one unified application (OD-01); the initial execution focus is the three existing products: Baaravar, Yadavar and Khabavar, evolved in their own repositories according to their existing architectures (OD-03).
+- Both traditional/physical retailers moving online and businesses seeking a digital presence from the outset are target segments; initial sequencing is open (OD-02).
+- Khabavar is the first specialist online shop developed by the owner and the intended initial reference commerce/test environment (OD-06).
+- Baaravar may connect to online shops and Iranian marketplaces (OD-04); Yadavar may display relevant business events (OD-05); plugins and a later website-builder are future opportunities, not approved implementation scope (OD-07, OD-08).
+- Keyavar may create additional revenue through product improvements and optional capabilities (OD-09).
+- The working draft mission text is maintained canonically in KEY-GOV-004 (ECOSYSTEM_MISSION_CHARTER_v0.1); its ratification is open decision OD-10, and until ratified it must be cited as a draft, not an approved mission.
 
 ### Proposed principles requiring owner confirmation (not recorded as approved owner decisions)
+
 - Product autonomy and Baaravar local-first operation.
 - Organic and sponsored opportunities must be distinguishable; payment must not falsify relevance.
 - Cross-product data access should use explicit contracts rather than direct database sharing.
@@ -123,11 +127,13 @@ These are proposed constraints for owner confirmation, not permission to impleme
 - Yadavar client/platform scope and the precise boundary of any shared Keyavar platform capabilities require confirmation against current product repositories and owner intent.
 
 ### Assumptions requiring evidence
+
 - The first commercially valuable workflow may be Baaravar → Khabavar catalog/price publication; this is one candidate only and is not a selected priority.
 - Khabavar is sufficiently representative to validate marketplace and Yadavar event flows.
 - The same identity, organization and authorization abstractions can serve all products without harming their existing architectures.
 
 ### Unknowns
+
 - Both traditional retailers moving online and businesses starting with a digital presence are target segments. Which segment or journey should be the first commercial entry point, and why?
 - What is the first ecosystem release boundary, what must explicitly wait, and which of the three existing products anchors that first release?
 - Which end-to-end journey has the highest value and lowest validation cost?
@@ -143,6 +149,7 @@ These are proposed constraints for owner confirmation, not permission to impleme
 ## 9. Evidence required during discovery
 
 For each prioritized problem:
+
 - Interview notes or direct owner/user evidence;
 - current workflow and system map;
 - representative sample data with sensitive data removed;
@@ -156,6 +163,7 @@ Code search alone is not evidence of user need. A proposed architecture is not e
 ## 10. Discovery exit criteria
 
 Discovery is complete only when:
+
 - [ ] The ecosystem mission is stated in one concise, owner-approved paragraph.
 - [ ] Target users and first priority segment are identified.
 - [ ] The top problems are evidenced and ranked.
@@ -168,7 +176,8 @@ Discovery is complete only when:
 ## 11. Owner decision record
 
 No decisions are pre-filled here. The owner review should explicitly confirm, reject or amend:
-- ecosystem mission and target users;
+
+- ecosystem mission and target users (ratification target: mission charter KEY-GOV-004);
 - first priority problem and journey;
 - role of Khabavar as reference commerce;
 - product boundaries and autonomy principles;

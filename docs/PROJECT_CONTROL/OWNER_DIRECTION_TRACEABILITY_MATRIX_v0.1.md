@@ -14,6 +14,7 @@
 This matrix connects recorded owner direction to the current canonical documents, evidence class, unresolved gap and the next decision/gate. It is a navigation and control artifact; it does not approve the mission, select a journey, validate a customer problem, approve an architecture principle or authorize implementation.
 
 Evidence classes follow KEY-DISC-003:
+
 - **R** — repository evidence; establishes artifacts or code at a reviewed revision only.
 - **O** — operational evidence from a repeatable running workflow.
 - **C** — customer/operator evidence from direct interview or observation.
@@ -40,7 +41,7 @@ A document existing in GitHub is not equivalent to the capability it describes b
 
 | Decision | Required input | Current state | Exit artifact |
 |---|---|---|---|
-| OD-10 — Approve Keyavar mission/outcomes | Owner review of Discovery Brief and recorded direction | Pending; no approval inferred | Approved mission statement and outcome set |
+| OD-10 — Approve Keyavar mission/outcomes | Owner ratification of mission charter KEY-GOV-004 (element table and flags) plus Discovery Brief review | Pending; canonical draft mission text stabilized in KEY-GOV-004 v0.1; no approval inferred | KEY-GOV-004 ratified to v1.0 with approved outcome set |
 | OD-11 — Select A/B/C or D | Comparable C/P/O evidence, risk/feasibility assessment and owner choice | Pending; no journey selected | Signed decision record in journey brief |
 | OD-12 — Select initial segment or sequence both | Comparative customer evidence | Pending | Segment and sequencing decision |
 | OD-13 — Set first-release scope and non-goals | Selected journey, product boundaries and operational ownership | Pending | Initial Product Brief scope/boundary |
@@ -90,3 +91,4 @@ A document existing in GitHub is not equivalent to the capability it describes b
 ## 8. Change log
 
 - 2026-12-24 — Created initial traceability across owner directions, open decisions, proof journeys and lifecycle gates. No owner decision or implementation authority added.
+- 2026-12-24 — OD-10 exit artifact linked to mission charter KEY-GOV-004; no approval inferred.

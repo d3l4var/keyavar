@@ -14,6 +14,7 @@
 This register prevents repeated discovery of decisions the owner has already communicated, while keeping assumptions and unresolved choices visible. It is a record of owner statements in project conversations, not a substitute for explicit approval of the final mission, first release, commercial journey or technical design.
 
 Status vocabulary:
+
 - **Owner direction recorded:** explicitly stated by the owner; usable as a planning constraint, but not necessarily a complete approved product requirement.
 - **Open decision:** the owner has not selected or confirmed a final answer.
 - **Evidence required:** cannot be resolved responsibly by architecture review alone.
@@ -48,7 +49,7 @@ These principles appear in architecture/governance drafts or are inferred as sen
 
 | ID | Decision needed | Why it matters | Required input |
 |---|---|---|---|
-| OD-10 | Approve one concise Keyavar mission and intended outcomes. | Becomes the authority for product briefs and prioritization. | Owner approval of Discovery brief |
+| OD-10 | Approve one concise Keyavar mission and intended outcomes. | Becomes the authority for product briefs and prioritization. | Owner ratification of mission charter KEY-GOV-004 and approval of Discovery brief |
 | OD-11 | Choose the first commercial proof journey: A Baaravar→Khabavar catalog/price; B Khabavar→one marketplace; C Khabavar→Yadavar campaign; or D bounded discovery before selection. | Determines which workflow receives the first product brief and evidence effort. | Customer/operator and operational/provider evidence plus owner choice |
 | OD-12 | Select the initial priority segment or explicitly launch discovery across both without sequencing. | Determines onboarding, sales motion and first acceptance criteria. | Comparative customer evidence |
 | OD-13 | Define the first release boundary and explicit non-goals across the three products. | Prevents an unbounded ecosystem program. | Approved journey and scope |
@@ -67,7 +68,7 @@ These principles appear in architecture/governance drafts or are inferred as sen
 
 ## 6. Gate sequence
 
-1. Confirm or amend OD-01 through OD-09 and approve the concise mission (OD-10).
+1. Confirm or amend OD-01 through OD-09 and ratify the concise mission (OD-10; draft text in KEY-GOV-004).
 2. Gather comparable customer/operator evidence across both intended segments.
 3. Compare A/B/C using customer urgency, commercial consequence, proof feasibility, failure containment and operational ownership; select D if evidence is insufficient.
 4. Owner selects the first journey (OD-11), initial segment and release boundary (OD-12/OD-13).
@@ -78,3 +79,4 @@ These principles appear in architecture/governance drafts or are inferred as sen
 ## 7. Change log
 
 - 2026-12-23 — Initial capture of owner direction and open decisions. No implementation authority granted.
+- 2026-12-24 — OD-10 ratification target linked to mission charter KEY-GOV-004 (ECOSYSTEM_MISSION_CHARTER_v0.1). No new owner decision recorded.
