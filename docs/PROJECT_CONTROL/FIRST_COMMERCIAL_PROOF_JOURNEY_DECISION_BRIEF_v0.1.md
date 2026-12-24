@@ -137,21 +137,22 @@ Only after those product documents are approved may development/design documents
 
 ## 7. Owner decision record
 
-**Decision:** Pending.
+**Decision (2026-12-24): A — Baaravar → Khabavar catalog and base-price publication.** Recorded in KEY-GOV-002 §3.1 together with OD-12 (both segments) and OD-13 (scope block A of KEY-PROD-001 v1.0). The owner selected A before customer/provider evidence existed; this deviation from the evidence-gate rule is recorded as an explicit owner risk acceptance. Customer interviews (KEY-DISC-004/005) continue during the first proof as validation; D remains the fallback if the proof fails. Issue #3 closed.
 
-Please select one first proof journey, or state that none is ready and discovery should first gather more customer/provider evidence:
+Original options (kept for history):
 
 - A — Baaravar → Khabavar: selected catalog and base-price publication.
 - B — Khabavar → one Iranian marketplace: external channel proof.
 - C — Khabavar → Yadavar: verified campaign event lifecycle.
 - D — Defer selection: conduct targeted customer/provider discovery first.
 
-**Why this matters now:** This choice determines which user problem, evidence set and first-release boundary the team should validate. It does not authorize implementation.
+**Why this matters now:** This choice determines which user problem, evidence set and first-release boundary the team validates. It does not by itself authorize implementation; implementation follows the I-1.5 gate recorded in KEY-GOV-002 §3.1.
 
 ## 8. Status and change control
 
 Change log:
 - 2026-12-23 — Created as the candidate comparison and owner decision brief.
 - 2026-12-24 — Repository-evidence pointer added in §2 (KEY-DISC-003 §2.1 refresh). No candidate comparison, recommendation or decision changed.
+- 2026-12-24 — §7 decision recorded: journey A selected (OD-11), with the evidence-gate deviation and owner risk acceptance noted.
 
 This document is Draft. It records a comparison, not an owner decision. Do not convert the provisional technical exploration for Catalog/Price Snapshot into an implementation task merely because candidate A is listed here. Do not create or modify product-repository code, schemas, APIs, migrations, plugins, credentials or deployments until Discovery and all downstream gates are explicitly approved.

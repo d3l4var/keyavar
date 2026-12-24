@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | KEY-PROD-001 |
-| Version | 0.1 |
-| Status | Draft — scope-conditional; cannot be approved before OD-11 (journey), OD-12 (segment) and OD-13 (first-release boundary) are resolved |
+| Version | 1.0 |
+| Status | **Approved for journey A** — 2026-12-24 (OD-11=A, OD-12=both segments, OD-13=A scope block; recorded in KEY-GOV-002 §4.1) |
 | Date | 2026-12-24 |
 | Scope | First commercial proof for the Keyavar ecosystem; one journey, one bounded scope |
 | Implementation authority | None |
@@ -26,7 +26,8 @@ This is the Initial Product Brief required by `DEVELOPMENT_LIFECYCLE_AND_DOCUMEN
 | Online-shop operator | Reviews staged items, owns storefront approval and publication | Khabavar-side actor |
 | End user (calendar user) | Decides on suggested events, opts in/out of delivery | Only relevant if C is selected |
 | Marketplace seller account (provider side) | Lists approved items on one external marketplace | Only relevant if B is selected |
-| Keyavar owner | Gate approvals: journey, segment, scope, implementation authorization | Approves OD-11…OD-13 and I-1.5 |
+| Owner | Gate approvals: journey, segment, scope, implementation authorization | Approves OD-11…OD-13 and I-1.5 |
+| Operational/support owner (first proof) | Executes the runbook, owns incidents and evidence records | **d3l4var (owner)** — recorded 2026-12-24 |
 | Implementer / reviewer | Builds and reviews product-repository PRs after the I-1.5 gate | No runtime access to customer data without consent |
 
 ## 3. Value hypothesis and measurable outcome
@@ -39,27 +40,29 @@ This is the Initial Product Brief required by `DEVELOPMENT_LIFECYCLE_AND_DOCUMEN
 
 Success measures are fixed per candidate in §6 and the execution/test documents once OD-11 is chosen.
 
-## 4. Scope of the first release (one block becomes active when OD-11 is resolved)
+## 4. Scope of the first release — journey A selected 2026-12-24 (B, C and D blocks retained but not selected)
 
-### 4.1 If A is selected — Baaravar catalog/base-price publication
+Selection record: OD-11 = A (issue #3), OD-12 = both segments without sequencing (issue #4), OD-13 = the §4.1 scope block (issue #5), recorded in KEY-GOV-002 §4.1. Blocks §4.2, §4.3 and §4.4 are not part of this release; they stay in the document for future journeys.
+
+### 4.1 ACTIVE — A: Baaravar catalog/base-price publication
 
 - **In scope:** read-only projection of selected products, sellable units and base sale prices from a Baaravar installation to Khabavar; source identity (`source_instance_id`, product, product-unit); immutable snapshot with paging; consumer-side mapping/staging; operator review and explicit publish; repeatability and tombstone handling. Contract reference: `CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.2.md` (conditional design candidate).
 - **Out of scope:** stock availability or reservation, orders, accounting entries, marketplace publishing, Yadavar events, automatic public price publication, purchase cost/margin/contact/customer data.
 - **Prerequisite:** Baaravar installation identity implemented and verified (I-1.5 PR) — today only specified.
 
-### 4.2 If B is selected — one marketplace channel
+### 4.2 NOT SELECTED — B: one marketplace channel
 
 - **In scope:** one provider chosen by the owner (OD-14), one controlled seller account, a small approved listing set, mapping of listing fields and categories, reconciliation of the listing result.
 - **Out of scope:** multi-vendor marketplace operation, order/fulfillment/return/accounting automation unless separately evidenced and approved, multiple providers, paid promotion inside the marketplace.
 - **Prerequisite:** official provider access and sandbox eligibility evidence (P) — currently only public docs scanned for Basalam; Digikala unknown.
 
-### 4.3 If C is selected — verified campaign event
+### 4.3 NOT SELECTED — C: verified campaign event
 
 - **In scope:** one verified publisher, one time-bounded campaign with explicit start/end and update/cancel, one opted-in test cohort, delivery to Yadavar as an attributable event with lifecycle handling; event taxonomy decided in OD-15.
 - **Out of scope:** broad publisher onboarding, paid placement or ranking effects, private calendar/task/note disclosure, general-purpose notification platform.
 - **Prerequisite:** publisher verification and consent policy design (OD-15) and a product-level decision on event semantics.
 
-### 4.4 If D is selected — bounded discovery
+### 4.4 NOT SELECTED — D: bounded discovery
 
 No product scope is opened; the deliverables are completed interviews and evidence entries per KEY-DISC-003, then a re-review of this brief.
 
@@ -106,16 +109,18 @@ Website builder, plugin marketplace/third-party extensions, paid ranking/adverti
 | Stale product docs vs code | Risk | Always cite SHA; refresh evidence before use |
 | Scope creep into website builder/plugins | Risk | Deferred by OD-07/OD-08; out of scope here |
 
-## 9. Open decisions required before this brief can be approved
+## 9. Open decisions — status at v1.0 approval (2026-12-24)
 
-| Decision | Needed for | Issue |
+Resolved by the owner on 2026-12-24 (recorded in KEY-GOV-002 §4.1): **OD-11 = A** (journey), **OD-12 = both segments without sequencing**, **OD-13 = the §4.1 scope block**. **OD-16** is deferred (not a prerequisite for the first proof). **OD-14** and **OD-15** are not applicable to journey A and remain open for future B/C work. Customer/provider evidence (D7) was not collected before the selection; this is recorded as an explicit owner risk acceptance and the interviews remain a validation task during the first proof.
+
+| Decision | Status | Issue |
 |---|---|---|
-| OD-11 — journey A/B/C/D | Activates one scope block; everything downstream | #3 |
-| OD-12 — first segment | Actor focus, onboarding, acceptance criteria | #4 |
-| OD-13 — first-release boundary & non-goals | Freezes §4/§7 for the selected journey | #5 |
-| OD-14 — marketplace provider (if B) | Provider-specific design and access evidence | #6 |
-| OD-15 — Yadavar event semantics (if C) | Event/offer/reminder/ad taxonomy and consent rules | #7 |
-| OD-16 — commercial model | Entitlement enforcement; not a prerequisite for the first proof | #8 |
+| OD-11 — journey A/B/C/D | **Resolved: A** | #3 closed |
+| OD-12 — first segment | **Resolved: both segments without sequencing** | #4 closed |
+| OD-13 — first-release boundary & non-goals | **Resolved: §4.1 block** | #5 closed |
+| OD-14 — marketplace provider | N/A for journey A; open for future B | #6 open |
+| OD-15 — Yadavar event semantics | N/A for journey A; open for future C | #7 open |
+| OD-16 — commercial model | Deferred — not a prerequisite for the first proof | #8 open |
 
 ## 10. Traceability
 
@@ -127,3 +132,4 @@ Website builder, plugin marketplace/third-party extensions, paid ranking/adverti
 ## 11. Change log
 
 - 2026-12-24 — Created v0.1 scope-conditional Initial Product Brief per owner's document-pack direction; no journey, segment or scope selected; no implementation authorization.
+- 2026-12-24 — Approved v1.0 for journey A: OD-11=A, OD-12=both segments, OD-13=§4.1 block; §4.1 marked ACTIVE, §4.2–§4.4 NOT SELECTED; operational owner recorded; file renamed from `INITIAL_PRODUCT_BRIEF_v0.1.md`.

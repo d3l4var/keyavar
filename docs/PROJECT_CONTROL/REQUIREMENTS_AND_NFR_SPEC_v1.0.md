@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | KEY-REQ-001 |
-| Version | 0.1 |
-| Status | Draft — scope-conditional; requirement sets per candidate become active only when OD-11/OD-12/OD-13 are resolved |
+| Version | 1.0 |
+| Status | **Approved for journey A** — 2026-12-24; requirement set A (FR-A-01…FR-A-16) is normative for the first release, B/C sets retained for future releases |
 | Date | 2026-12-24 |
 | Scope | Requirements and non-functional targets for the first commercial proof of the selected journey |
 | Implementation authority | None |
@@ -93,13 +93,13 @@ Normative contract: `CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.2.md` (KEY-INT-I1) with 
 | NFR-06 | Auditability | Every accepted mutation and delivery has an audit/outbox record with correlation ID; retention per product policy. | Always | Audit payload tests |
 | NFR-07 | Operability | Setup/upgrade/backup/restore/rollback executed from the runbook by a named operator. | Always | Dry-run record |
 | NFR-08 | Capacity (A) | Snapshot ≤ 100,000 items; page 200 default (1–500); cursor/snapshot expiry ≥ 24 h. | Contract defaults | Boundary tests |
-| NFR-09 | Latency (per journey) | p95 for page retrieval and staging import; first-page creation time. | **TBD** in execution docs after scope selection | Benchmark on target environment |
-| NFR-10 | Throughput (per journey) | Items per import run; concurrent partner requests; marketplace calls per minute per provider limit. | **TBD** per provider/scope | Load test |
-| NFR-11 | Availability | Partner surface availability target; local core unaffected by integration downtime. | **TBD**; local core = always | Failure drill |
-| NFR-12 | RPO/RTO | Backup/restore targets for each product store. | **TBD** by owner in brief | Restore drill |
+| NFR-09 | Latency (journey A) | Snapshot creation p95; page retrieval p95; staging import time. | **Snapshot create p95 ≤ 5 s (1,000 items) / ≤ 30 s (10,000 items); page fetch p95 ≤ 1.5 s (200 items); staging import ≤ 60 s per 10,000 items** — approved 2026-12-24 (journey A) | Benchmark on staging |
+| NFR-10 | Throughput (journey A) | Concurrent snapshot creations; import throughput. | **2 concurrent snapshot creations per installation; 10,000 items per 60 s import** — approved 2026-12-24 (journey A) | Load/benchmark test |
+| NFR-11 | Availability | Partner surface availability; local core unaffected by integration downtime. | **Local core = always (offline); partner surface best-effort in the first proof (no SLA)** — approved 2026-12-24 | Failure drill |
+| NFR-12 | RPO/RTO | Backup/restore targets for each product store. | **RPO ≤ 24 h (plus manual backup before any migration); RTO ≤ 2 h** — approved 2026-12-24 | Restore drill |
 | NFR-13 | Compatibility | Additive optional fields allowed; breaking change requires major contract version; unknown fields ignored, unknown enums quarantined. | Always | Schema tests |
 | NFR-14 | Observability | Correlation/trace ID on every request; no sensitive payloads in logs. | Always | Log inspection test |
-| NFR-15 | Accessibility/UX (C) | User-facing suggested/campaign event display follows Yadavar's existing UI conventions and consent model. | **TBD** UI review | UI review/e2e |
+| NFR-15 | Accessibility/UX (C) | User-facing suggested/campaign event display follows Yadavar's existing UI conventions and consent model. | **N/A — journey C not selected**; retained for future use | UI review/e2e |
 
 ## 6. Traceability and acceptance mapping
 
@@ -116,3 +116,4 @@ Each requirement maps to at least one test case in the execution/test documents 
 ## 7. Change log
 
 - 2026-12-24 — Created v0.1 scope-conditional requirements and NFR specification; no journey selected; implementation not authorized.
+- 2026-12-24 — Approved v1.0 for journey A (OD-11/OD-12/OD-13 resolved): §2 FR-A set normative; NFR-09…NFR-12 numeric targets filled; NFR-15 marked N/A (C not selected); file renamed from `REQUIREMENTS_AND_NFR_SPEC_v0.1.md`.

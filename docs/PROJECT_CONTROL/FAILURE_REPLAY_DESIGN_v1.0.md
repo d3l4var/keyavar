@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | KEY-FAIL-001 |
-| Version | 0.1 |
-| Status | Draft — failure/replay design addendum; per-journey sections await OD-11 |
+| Version | 1.0 |
+| Status | **Approved for journey A** — 2026-12-24; candidate A failure matrix is normative, B/C matrices retained for future releases |
 | Date | 2026-12-24 |
 | Scope | Failure taxonomy, consistency, retry/replay and recovery design for the first commercial proof |
 | Implementation authority | None |
@@ -87,3 +87,4 @@ This addendum expands SAD §7 (`SOFTWARE_ARCHITECTURE_DOCUMENT_v0.1.md`) and req
 ## 7. Change log
 
 - 2026-12-24 — Created v0.1 failure/replay design addendum; no journey selected; behaviour described only for the conditional candidate blocks.
+- 2026-12-24 — Approved v1.0 for journey A (OD-11/OD-12/OD-13 resolved): §2 snapshot failure matrix normative; §3/§4 retained for future releases; file renamed from `FAILURE_REPLAY_DESIGN_v0.1.md`.

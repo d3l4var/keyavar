@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Document ID | KEY-SEC-001 |
-| Version | 0.1 |
-| Status | Draft — security/privacy design addendum; per-journey sections await OD-11 |
+| Version | 1.0 |
+| Status | **Approved for journey A** — 2026-12-24; candidate C controls are not in the first release and are retained for future use |
 | Date | 2026-12-24 |
 | Scope | Threat model, trust boundaries, authentication/authorization, secrets, privacy/consent and audit for the first commercial proof |
 | Implementation authority | None |
@@ -94,3 +94,4 @@ The legal/consent wording and retention periods are product-owner decisions reco
 ## 8. Change log
 
 - 2026-12-24 — Created v0.1 security/privacy design addendum; no journey selected; no control claimed as implemented beyond cited repository facts.
+- 2026-12-24 — Approved v1.0 for journey A (OD-11/OD-12/OD-13 resolved): partner-credential, snapshot, allow-list and Baaravar/Khabavar controls normative; candidate C rows retained but not in the first release; file renamed from `SECURITY_PRIVACY_DESIGN_v0.1.md`.
