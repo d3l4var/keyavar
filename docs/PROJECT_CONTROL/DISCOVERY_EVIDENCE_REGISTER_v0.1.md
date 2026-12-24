@@ -239,3 +239,31 @@ Before transition to initial product documents, the owner must explicitly approv
 
 **Follow-up (same-day debug pass on repeat-run evidence).** Re-checking the repeat-run result exposed two proposal-reconciliation defects in the WA-03 consumer: (a) a price change while a PENDING proposal existed was silently dropped (the pending-unique index swallowed the new row), and (b) an identical price already APPROVED/REJECTED was re-proposed on every new snapshot (this explains the earlier repeat-run count of 203 PENDING + 1 APPROVED). Fixed in `d3l4var/khabavar` PR #10 → main `90ab0b1`: proposals now reconcile across snapshots (pending follows changed amount/validity/snapshot; identical decided prices are never re-proposed; a revert to a decided price drops the stale pending row). Regression evidence: `TestPG_ProposalReconcile` (7 snapshots: change → approve → replay → new price → reject → revert → new price) red before, green after; the live staging re-run was not repeated and the expected repeat-run counts after the fix are 202 PENDING + 1 APPROVED for the same catalog.
 - 2026-12-24 — Post-WA-05 debug pass: proposal-reconciliation defects found (pending price change dropped; decided price re-proposed) and fixed in khabavar `90ab0b1` (PR #10) with `TestPG_ProposalReconcile`; §11 addendum records corrected repeat-run behavior. Acceptance criteria evaluation added to KEY-EXEC-001 §3.
+
+## 12. WA-05 runbook/failure drills (downtime, crash, credentials, backup/restore, rollback) — 2026-12-24
+
+**Classification:** O — observed in a local staging-equivalent environment; operator `d3l4var`. Fresh staging PostgreSQL DB; Baaravar `d4c8000` staging SQLite (205 seeded products, same catalog as §11); Khabavar built from main `76c640a` (base `90ab0b1`); partner credential re-issued for the drills (revoked credential id suffix `176f`, rotated credential suffix `281d` — full values not recorded).
+
+**Drill A — partner downtime, retry exhaustion and resume (adjacent FAIL-A cases)**
+- Start import → 201, page 1 committed (200 items, cursor durable, state IN_PROGRESS).
+- Baaravar stopped; `continue` attempted 3 times → `502 partner_unavailable` each time; `GET import` still IN_PROGRESS with `pages_committed=1` and the committed cursor present (retries exhausted, no state corruption, no partial page).
+- Baaravar restarted → `continue` → 200 COMPLETED (2 pages, 205 items, 1 tombstone).
+
+**Drill B — consumer crash between commit points**
+- Start import (new snapshot) → page 1 committed; Khabavar killed with SIGKILL.
+- Khabavar restarted → `GET import` reports IN_PROGRESS, `pages_committed=1`, cursor present (state survives crash; not in memory).
+- `continue` → 200 COMPLETED. Totals after: runs 2 (both COMPLETED), `catalog_source_items` 205 (no duplicates), proposals 203 PENDING (cross-snapshot reconciliation held), quarantine 0, partner audit rows 6.
+
+**Drill C — credential revocation and rotation (runbook §1/§6)**
+- `baravar partner-credential revoke --id <cred>` → next import start returns `502 partner_auth_failed`.
+- `baravar partner-credential issue` (new token) → Khabavar restarted with the new token → import 201 IN_PROGRESS → `continue` 200 COMPLETED.
+
+**Drill D — backup and restore**
+- `pg_dump` of the staging DB restored into a fresh `khabavar_restore` database: counts identical before/after (runs 3/COMPLETED 3, source items 205, proposals 203 PENDING, quarantine 0, `partner.import.*` audit rows 9).
+- Baaravar SQLite backup (sqlite3 backup API): products 205; installation identity value identical in original, backup and after running `baravar migrate up` on the restored copy — bootstrap outcome `verified`, i.e. restore does **not** re-key (matches WA-01 spec).
+
+**Drill E — rollback/disable partner adapter (runbook §6)**
+- A second Khabavar instance started with `KH_PARTNER_ADAPTER=mock` (no Baaravar URL/token) served an import (201, `snap-mock-…` snapshot) while the real instance stayed ready — partner integration is disabled by configuration alone; storefront/product data untouched.
+
+**Limits:** executed on the same local host by the same operator; no independent target environment sign-off; temporary credential/staff-token files were deleted after the drills and the temp PostgreSQL cluster was stopped. Backup restoration was verified at the data layer (counts/identity), not by booting a full stack against the restored database.
+- 2026-12-24 — WA-05 runbook/failure drills recorded in §12 (partner downtime + retry exhaustion, consumer SIGKILL crash/restart, credential revoke/rotate, PostgreSQL + SQLite backup/restore, adapter-mock rollback); khabavar `76c640a` (PR #11) adds the audit-payload leak assertion (no cursor/credential in `partner.import.*` audit rows).
