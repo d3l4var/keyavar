@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§27 — WA-05 local staging E2E proof recorded in KEY-DISC-003 §11; audit drop fixed in khabavar 31f63bf; WA-01..WA-05 locally complete; remaining: persistent staging host, runbook dry-run, D7 interviews, owner decisions)
+- **آخرین ثبت:** 2026-12-24 (§28 — debug pass after WA-05: proposal reconciliation fixed (khabavar 90ab0b1) + acceptance criteria evaluation in KEY-EXEC-001 §3.1; remaining: acceptance #6 runbook dry-run, #8 owner acceptance, persistent staging host, D7)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -468,3 +468,14 @@
 - **Keyavar docs updated** this PR: KEY-DISC-003 §11, KEY-EXEC-001 WA-05 row/change log, KEY-GOV-007 (B1 status corrected to merged, K2 + audit fix, change log), handoff §27.
 - **Remaining (honest gaps)**: not on a persistent staging/production host; NFR numbers not measured; runbook dry-run (KEY-RUN-001 §9) pending; D7 customer interviews not yet collected; owner decisions (KEY-SPEC §6 exceptions, migration renumber if baaravar Draft PR #5 merges).
 - **Housekeeping**: temporary local Baaravar/Khabavar processes and the temp PostgreSQL cluster were stopped; temporary credential/staff-token files deleted; no secrets recorded in docs.
+
+## 28. Debug pass after WA-05 — proposal reconciliation fix + acceptance evaluation — 2026-12-24
+
+- **Fresh review pass on current mains** (before this increment): khabavar `31f63bf` gofmt/vet clean, `go test ./...` with real PG16 green, all audit gates green (pg-coverage 99.1%); baaravar `d4c8000` vet clean + identity/partner/settings tests green; keyavar docs/contract gates green.
+- **Defects found in the WA-03 consumer (from re-reading the repeat-run evidence):**
+  1. Price change while a PENDING proposal existed was silently dropped (partial pending-unique index + `ON CONFLICT DO NOTHING`), so the operator never saw the new price.
+  2. An identical price already APPROVED/REJECTED was re-proposed on every new snapshot (explains the §11 repeat-run count 203 PENDING + 1 APPROVED).
+- **Fix — khabavar PR #10 → main `90ab0b1`**: `reconcilePriceProposal` inside the atomic page commit — skip creation when identical (amount, valid_from) was already decided; upsert the single PENDING proposal to the latest amount/validity/snapshot; drop a stale PENDING row when the source reverts to an already-decided price. New `TestPG_ProposalReconcile` (red before, green after) covers change → approve → replay → new price → reject → revert → new price; ADR-ARCH-013 + runbook updated. CI green on PR #10 and main (13 success / 2 scheduled skips).
+- **Keyavar docs this PR:** KEY-DISC-003 §11 addendum (corrected repeat-run behavior; live re-run not repeated, PG test is the evidence); KEY-EXEC-001 §3.1 acceptance-criteria evaluation (1/3/7 met; 2/4/5 partially met; 6/8 not met); KEY-GOV-007 §5 sequence corrected + change log; handoff §28.
+- **Next:** acceptance #6 (KEY-RUN-001 runbook dry-run + backup/restore/rollback demonstration on a separate target environment), #4 gaps (consumer downtime/retry exhaustion, crash/restart between commit points), #5 formal KEY-SEC-001 §7 sign-off, then #8 owner acceptance; D7 interviews; owner decisions (KEY-SPEC §6 exception list, migration renumber if baaravar Draft PR #5 merges).
+- **Housekeeping:** temp PostgreSQL cluster stopped after the pass; no secrets persisted.

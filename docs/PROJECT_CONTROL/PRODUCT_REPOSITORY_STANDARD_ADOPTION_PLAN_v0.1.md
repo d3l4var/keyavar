@@ -71,7 +71,7 @@ Existing (R-class): numbered documentation tree (00…12), `11_RUNBOOK`, `12_IMP
 ## 4. Sequencing
 
 1. **Now:** adoption PRs (documentation/structure only) in the three product repositories: add the alignment document, register it, add the roadmap/plan entries above.
-2. **Journey A code (authorized):** B1 (PR #7 open) → B3/B6 (WA-02) → K1 then K2/K3 (WA-03) → WA-04 contract test pack (Keyavar) → WA-05 staging proof.
+2. **Journey A code (authorized, all locally complete):** B1 (baaravar `67f3194`) → B3/B6 (baaravar `d4c8000`) → K1/K2/K3/K6 (khabavar `82112f6`, audit fix `31f63bf`, proposal reconcile `90ab0b1`) → WA-04 contract test pack (keyavar `4a0e3d3`) → WA-05 local staging proof (KEY-DISC-003 §11). Remaining: persistent staging host, runbook dry-run, acceptance criteria 6/8 in KEY-EXEC-001 §3.1.
 3. **After the proof:** close S1–S10 gaps found during execution; B/C entries in product plans stay conditional on OD-14/OD-15 and the next owner gate.
 
 ## 5. What this plan does not do
@@ -90,3 +90,4 @@ Existing (R-class): numbered documentation tree (00…12), `11_RUNBOOK`, `12_IMP
 
 - 2026-12-24 — Khabavar K2/K3/K6 merged (main `82112f6`, PR #8: catalog import consumer, ADR-ARCH-013, runbook); WA-01..WA-04 merged in product repos/Keyavar; WA-05 staging proof remains.
 - 2026-12-24 — WA-05 local staging proof recorded in KEY-DISC-003 §11 (17/17 checks, repeat-run convergence, live schema/semantic validation of 3 real pages, negative problem responses); khabavar PR #9 fixed run-level audit persistence found by the proof (main `31f63bf`); remaining: persistent staging host, runbook dry-run, D7 interviews.
+- 2026-12-24 — Post-WA-05 debug pass: proposal-reconciliation defects fixed (khabavar PR #10 → main `90ab0b1`, `TestPG_ProposalReconcile`); acceptance-criteria evaluation recorded in KEY-EXEC-001 §3.1 (1/3/7 met, 2/4/5 partial, 6/8 not met); §5 sequence corrected to reflect merged SHAs.
