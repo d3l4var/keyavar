@@ -51,11 +51,11 @@ Existing (R-class): `docs/INDEX.md`, `docs/STATUS.md`, `docs/ACTIVITY-LOG.md`, `
 | Action | Content | Where | Status |
 |---|---|---|---|
 | K1 | Fix Draft PR #5 CI (openapi-validate, security) and enable a secret-scanning gate on main | `.github/workflows/` | **Done — khabavar main `4105131` (PR #7)** |
-| K2 | Consumer work for journey A (WA-03): provenance fields (`source_*`), staging/proposal tables, mapping by full tuple, quarantine, reconcile, publish-gate preservation | New migrations + modules per contract v0.2 | **Next — producer side merged (baaravar `d4c8000`)** |
-| K3 | ADR: import provenance and staging model (extends the proposed ADR-ARCH-012) | `docs/adr/` | With WA-03 design |
+| K2 | Consumer work for journey A (WA-03): provenance fields (`source_*`), staging/proposal tables, mapping by full tuple, quarantine, reconcile, publish-gate preservation | Migration 000017 + `internal/modules/catalogimport` per contract v0.2 | **Done — khabavar main `82112f6` (PR #8)** |
+| K3 | ADR: import provenance and staging model | `docs/adr/ADR-ARCH-013-partner-catalog-import.md` | **Done — khabavar main `82112f6`** |
 | K4 | Alignment document + document register alignment (IDs for existing docs) | `docs/ecosystem/KEYAVAR_ALIGNMENT.md`, `docs/INDEX.md` | **Done — khabavar main `3777f5c` (PR #6)** |
 | K5 | Roadmap entry: journey A consumer work + future B/C conditional entries | `docs/STATUS.md` and/or `docs/source-material/09-implementation-roadmap.md` | **Done — khabavar main `3777f5c` (PR #6)** |
-| K6 | Runbook: snapshot import operation, quarantine handling, credential rotation/revocation (consumer side) | `docs/runbooks/` | With WA-03 |
+| K6 | Runbook: snapshot import operation, quarantine handling, credential rotation/revocation (consumer side) | `docs/runbooks/PARTNER_CATALOG_IMPORT.md` | **Done (dry-run pending) — khabavar main `82112f6`** |
 
 ### 3.3 `yadavar` (future journey C; no runtime change now)
 
@@ -87,3 +87,5 @@ Existing (R-class): numbered documentation tree (00…12), `11_RUNBOOK`, `12_IMP
 - 2026-12-24 — Adoption executed: Baaravar PR #8 (main `9d038dd`), Khabavar PR #7 (main `4105131`) and PR #6 (main `3777f5c`), Yadavar PR #122 (main `e084d12`) merged; Baaravar PR #7 (WA-01) checks green and awaiting owner merge approval.
 
 - 2026-12-24 — Baaravar B3/B6 merged (main `d4c8000`, PR #9: partner snapshot API + DOC-D-003 runbook); WA-04 fixture matrix merged in Keyavar (main `4a0e3d3`); next Khabavar K2 (WA-03).
+
+- 2026-12-24 — Khabavar K2/K3/K6 merged (main `82112f6`, PR #8: catalog import consumer, ADR-ARCH-013, runbook); WA-01..WA-04 merged in product repos/Keyavar; WA-05 staging proof remains.
