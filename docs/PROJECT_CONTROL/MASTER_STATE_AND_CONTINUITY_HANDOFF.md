@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§40 — admin mutation bodies capped 16 KiB → 413 (khabavar 2e33512); approval crash-window residual risk documented; DISC §12, SEC §7.1.3; remaining owner-gated)
+- **آخرین ثبت:** 2026-12-24 (§41 — proposed journey-A acceptance packet added to KEY-GOV-002 §3.2 awaiting owner signature; no decision recorded; open owner decisions listed in order)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -574,3 +574,9 @@
 - **Documented residual risk:** a crash exactly between the pricing boundary call (pending price record created) and finalizing the approval decision can leave an unlinked `PENDING` price record — never auto-published, visible and rejectable in the pricing pending list (runbook §4, ADR-ARCH-013).
 - **Keyavar docs this PR:** KEY-DISC-003 §12 addendum + change log; KEY-SEC-001 §7.1 item 3; KEY-GOV-007 change log; handoff §40.
 - **Remaining (owner-gated):** acceptance #8 + next gate; independent env/second-operator walkthrough (#6); independent security review; D7; KEY-SPEC §6 exceptions; migration-renumber policy (Draft PR #5 still open).
+
+## 41. Proposed acceptance packet — 2026-12-24
+
+- **KEY-GOV-002 §3.2 added (proposal only, no acceptance recorded):** criteria summary (KEY-EXEC-001 §3.1), implementation SHAs covered (`baaravar d4c8000`/`3569c25`, `khabavar 82112f6`…`2e33512` with migrations to `000018`), known gaps (persistent staging host, criterion 6 second operator, independent security review, D7, renumber policy), optional acceptance wording for the owner to edit, and the five open owner decisions in dependency order.
+- **No code or product-repo change this PR.**
+- **For the owner:** deciding item 1 (accept/amend/reject) closes criterion 8; items 2–5 unblock the remaining partially-met criterion and risk items.
