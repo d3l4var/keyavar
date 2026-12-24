@@ -40,11 +40,14 @@
     "generated_at": {
       "type": "string",
       "format": "date-time",
-      "description": "UTC RFC 3339 timestamp ending in Z."
+      "pattern": "Z$",
+      "description": "UTC RFC 3339 timestamp ending in Z. Enforced by the contract (§2)."
     },
     "expires_at": {
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "UTC RFC 3339 timestamp ending in Z; at least 24 hours after generated_at (§4.3)."
     },
     "include_inactive": {
       "type": "boolean",
@@ -179,11 +182,13 @@
         },
         "source_updated_at": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "pattern": "Z$"
         },
         "deactivated_at": {
           "type": ["string", "null"],
-          "format": "date-time"
+          "format": "date-time",
+          "pattern": "Z$"
         }
       },
       "allOf": [
@@ -200,7 +205,8 @@
             "properties": {
               "deactivated_at": {
                 "type": "string",
-                "format": "date-time"
+                "format": "date-time",
+                "pattern": "Z$"
               }
             }
           },
@@ -239,11 +245,13 @@
         },
         "valid_from": {
           "type": ["string", "null"],
-          "format": "date-time"
+          "format": "date-time",
+          "pattern": "Z$"
         },
         "valid_until": {
           "type": ["string", "null"],
-          "format": "date-time"
+          "format": "date-time",
+          "pattern": "Z$"
         }
       }
     },

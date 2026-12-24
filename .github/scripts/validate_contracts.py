@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+from datetime import datetime, timedelta
 from math import gcd
 from pathlib import Path
 
@@ -17,6 +18,13 @@ EXTERNAL_SCHEMA_REF = "../schemas/catalog-price-snapshot-page.v1.schema.json"
 INTERNAL_SCHEMA_REF = "#/components/schemas/CatalogPriceSnapshotPage"
 EXPECTED_SCHEMA_REF_COUNT = 3
 INT64_MAX = 9_223_372_036_854_775_807
+MIN_SNAPSHOT_LIFETIME = timedelta(hours=24)
+
+
+def parse_utc_z(value: str) -> datetime:
+    if not value.endswith("Z"):
+        raise ValueError(f"timestamp is not UTC Z: {value!r}")
+    return datetime.fromisoformat(value[:-1] + "+00:00")
 
 
 def main() -> None:
@@ -66,6 +74,18 @@ def main() -> None:
     invalid_tombstone["items"][1]["deactivated_at"] = None
     assert_rejected(validator, invalid_tombstone, "inactive item without deactivation timestamp")
 
+    invalid_offset_tz = copy.deepcopy(fixture)
+    invalid_offset_tz["generated_at"] = "2026-12-23T15:30:00+03:30"
+    assert_rejected(validator, invalid_offset_tz, "timestamp with a numeric UTC offset")
+
+    invalid_lifetime = copy.deepcopy(fixture)
+    invalid_lifetime["expires_at"] = "2026-12-23T13:00:00Z"
+    assert_semantic_rejection(invalid_lifetime, "snapshot lifetime shorter than 24 hours")
+
+    invalid_short_life = copy.deepcopy(fixture)
+    invalid_short_life["expires_at"] = "2026-12-23T11:00:00Z"
+    assert_semantic_rejection(invalid_short_life, "snapshot expiring before it is generated")
+
     assert openapi.get("openapi") == "3.1.0", "OpenAPI document must use 3.1.0"
     openapi_for_validation = copy.deepcopy(openapi)
     schema_ref_count = replace_external_schema_refs(openapi_for_validation)
@@ -87,7 +107,7 @@ def main() -> None:
 
     print("PASS: JSON Schema meta-validation")
     print("PASS: valid snapshot fixture")
-    print("PASS: page-size, unique-identity, reduced-ratio, and int64 semantic checks")
+    print("PASS: page-size, unique-identity, reduced-ratio, int64, and snapshot-lifetime semantic checks")
     print("PASS: JSON Schema negative cases")
     print("PASS: OpenAPI 3.1 validation with locally bundled external schema")
     print("PASS: OpenAPI external schema reference path and count")
@@ -126,6 +146,11 @@ def rewrite_schema_internal_refs(value: object) -> None:
 def assert_snapshot_semantics(instance: dict) -> None:
     if len(instance["items"]) > instance["page_size"]:
         raise ValueError("items exceeds page_size")
+
+    generated_at = parse_utc_z(instance["generated_at"])
+    expires_at = parse_utc_z(instance["expires_at"])
+    if expires_at - generated_at < MIN_SNAPSHOT_LIFETIME:
+        raise ValueError("snapshot lifetime is shorter than the 24 hour minimum")
 
     seen: set[tuple[str, str]] = set()
     for item in instance["items"]:
