@@ -96,3 +96,4 @@ Existing (R-class): numbered documentation tree (00…12), `11_RUNBOOK`, `12_IMP
 - 2026-12-24 — FR-A-01…FR-A-16 traceability matrix (KEY-EXEC-001 §2.1), khabavar `b131eba` FR-A-07 omission test, local NFR-09/10 measurement (KEY-DISC-003 §13) within approved targets; EXEC §3.1 #2 → Met (local).
 - 2026-12-24 — NFR-12 backup/restore measured at 10,000-item scale locally (KEY-DISC-003 §13 addendum); baaravar Draft PR #5 (migration 0045–0060) still open → migration-renumber risk unchanged.
 - 2026-12-24 — Concurrency probe fixed in khabavar PR #14 → main `37fc89d` (optimistic `pages_committed` guard, `409 run_conflict`, `TestPG_ConcurrentContinueDoesNotInflate`); KEY-DISC-003 §12 addendum; EXEC §2.1 FR-A-11 updated.
+- 2026-12-24 — Functional restore check recorded (KEY-DISC-003 §13 addendum): restored Khabavar/Baaravar copies boot and serve; open-PR sweep shows only pre-existing drafts (baaravar #5/#6, khabavar #5, yadavar #108/#111), none journey-A.
