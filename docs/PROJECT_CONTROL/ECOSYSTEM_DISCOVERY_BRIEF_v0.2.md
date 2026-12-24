@@ -109,18 +109,23 @@ These are proposed constraints for owner confirmation, not permission to impleme
 
 ## 8. Existing decisions, assumptions and unknowns
 
-### Recorded direction (verify against owner intent)
+### Owner direction already recorded (see KEY-GOV-002; full Discovery approval still pending)
+- The initial execution focus is the three existing products: Baaravar, Yadavar and Khabavar, evolved in their own repositories according to their existing architectures.
+- Both traditional/physical retailers moving online and businesses seeking a digital presence from the outset are target segments; initial sequencing is open.
+- Khabavar is the first specialist online shop developed by the owner and the intended initial reference commerce/test environment.
+- Baaravar may connect to online shops and Iranian marketplaces; Yadavar may display relevant business events; plugins and a later website-builder are future opportunities, not approved implementation scope.
+
+### Proposed principles requiring owner confirmation (not recorded as approved owner decisions)
 - Product autonomy and Baaravar local-first operation.
-- Yadavar is intended to have Android Native and Responsive Web clients.
-- Khabavar is intended as the first reference commerce implementation.
 - Organic and sponsored opportunities must be distinguishable; payment must not falsify relevance.
-- Cross-product data access must be mediated by explicit contracts rather than direct database sharing.
+- Cross-product data access should use explicit contracts rather than direct database sharing.
+- Any shared identity, organization or authorization abstraction must not harm product autonomy or local-first behavior.
+- Yadavar client/platform scope and the precise boundary of any shared Keyavar platform capabilities require confirmation against current product repositories and owner intent.
 
 ### Assumptions requiring evidence
-- The four named product/platform areas are the correct ecosystem boundaries.
-- The first commercially valuable workflow should be Baaravar → Khabavar catalog/price publication.
+- The first commercially valuable workflow may be Baaravar → Khabavar catalog/price publication; this is one candidate only and is not a selected priority.
 - Khabavar is sufficiently representative to validate marketplace and Yadavar event flows.
-- The same identity, organization and authorization abstractions can serve all products without harming local-first behavior.
+- The same identity, organization and authorization abstractions can serve all products without harming their existing architectures.
 
 ### Unknowns
 - Both traditional retailers moving online and businesses starting with a digital presence are target segments. Which segment or journey should be the first commercial entry point, and why?
