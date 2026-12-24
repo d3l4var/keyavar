@@ -67,6 +67,30 @@ This document is the execution/test document required by `DEVELOPMENT_LIFECYCLE_
 
 Every requirement must have at least one test case; a requirement without a test blocks the I-1.5 readiness review.
 
+### 2.1 FR-A traceability to tests and CI evidence — 2026-12-24
+
+Tests cited run in the green CI of the named repository (`baaravar` main `d4c8000`/`3569c25`, `khabavar` main `82112f6`…`b131eba`) or are the validator/live checks in KEY-DISC-003 §11. Status reflects the local proof only.
+
+| FR | Test / evidence (file or test name) | Status |
+|---|---|---|
+| FR-A-01 | baaravar `TestSnapshotCreateHappyPathAndPagination`; keyavar `validate_contracts.py` (OpenAPI + schema); live E2E §11 steps 1–3 | Met |
+| FR-A-02 | baaravar `TestSnapshotImmutableAndConsistentRead` | Met |
+| FR-A-03 | baaravar `TestSnapshotCreateHappyPathAndPagination` (ordering), `TestCursorBindingAndTampering`; khabavar `TestValidatePageHeader`; live 3 pages §11/§12 | Met |
+| FR-A-04 | baaravar `TestRequestValidation`, `TestSnapshotLimitExceeded`; keyavar validator negative page-size case; khabavar `TestValidatePageHeader` bounds | Met |
+| FR-A-05 | keyavar schema meta-validation; khabavar `TestValidateItemAcceptsValidVariants`, `TestValidateItemQuarantinesInvalid`; live pages schema-valid §11 | Met |
+| FR-A-06 | keyavar validator semantic cases (ratio, int64, IRR, validity); khabavar `TestValidateItemAcceptsValidVariants`/`QuarantinesInvalid`, `TestPG_ImportHappyPathWithMockPartner` (proposals only active+priced), `TestPG_ProposalReconcile` | Met |
+| FR-A-07 | khabavar `TestPG_OmittedItemIsNotATombstone` (`b131eba`), `TestPG_ImportHappyPathWithMockPartner` (tombstone count), drill A (failed page records no tombstone) | Met |
+| FR-A-08 | baaravar WA-01 identity tests T1–T9 + `TestIdentityFailClosed`; live `outcome=created/verified`; khabavar `TestValidatePageHeader` instance mismatch | Met |
+| FR-A-09 | baaravar `TestUnauthenticatedAndScope`, `TestCredentialLifecycle`; live negatives §11 (400/401/404); drill C revoke/rotate §12 | Met |
+| FR-A-10 | khabavar `TestPG_MappingAndProposalDecision` (explicit mapping, no auto-mapping), `TestPG_ImportHappyPathWithMockPartner` (staging/provenance); ADR-ARCH-013; import writes only `catalog_*` tables | Met |
+| FR-A-11 | khabavar `TestPG_ImportQuarantineAndReplay`, `TestPG_ProposalReconcile`; drills A/B §12 (atomic page + durable cursor) | Met |
+| FR-A-12 | baaravar `TestUnauthenticatedAndScope`, `TestRequestValidation`, `TestSnapshotAndCursorExpiry` (problem+json codes); khabavar `TestPG_AdminHandlers` code mapping; live negatives §11 | Met |
+| FR-A-13 | baaravar `TestSnapshotAndCursorExpiry`; khabavar `TestPG_ImportExpiredSnapshotMarksFailed` | Met |
+| FR-A-14 | baaravar allow-list assertions in `TestSnapshotCreateHappyPathAndPagination` and `TestAuditEventsCompleteAndClean`; schema `additionalProperties: false` on live pages | Met |
+| FR-A-15 | baaravar `TestSnapshotAndCursorExpiry`; keyavar validator lifetime check (≥24 h) | Met |
+| FR-A-16 | khabavar `TestPG_MappingAndProposalDecision` (PENDING price record, `approved_by` NULL), live §11 steps 7–10 (storefront 404 before pricing approval, visible after) | Met |
+
+
 ## 3. Acceptance criteria (exit criteria for the first proof)
 
 A journey proof is accepted only when all of the following hold:
@@ -87,7 +111,7 @@ Status is recorded honestly against what was actually executed (details in KEY-D
 | # | Criterion | Status | Basis / gap |
 |---|---|---|---|
 | 1 | Candidate block frozen/approved, performance targets filled | **Met** | Brief/REQ/SEC/FAIL/SAD approved v1.0 for A (KEY-GOV-002 §3.1); NFR targets approved (not yet measured — see #2) |
-| 2 | Requirements have passing tests on named CI runs on exact SHAs | **Partially met** | FR-A-01…FR-A-16 covered by contract matrix, consumer unit/PG tests and the local E2E; CI green on baaravar `d4c8000`, khabavar `82112f6`/`31f63bf`/`90ab0b1`; no one-to-one FR→acceptance-test map produced yet; NFR numbers unmeasured |
+| 2 | Requirements have passing tests on named CI runs on exact SHAs | **Met (local)** | §2.1 maps FR-A-01…FR-A-16 to named tests/validator/live evidence on CI-green SHAs; NFR-09/10 measured locally within approved targets (KEY-DISC-003 §13; local loopback only, not staging infrastructure); remaining: NFR-12 RTO/RPO not measured at scale and no staging-host benchmark |
 | 3 | Contract validator passes on implemented payloads incl. negatives; schema/OpenAPI/implementation agree | **Met** | 3 live pages schema+semantic valid against running baaravar; negatives 400/401/404 problem+json; `validate_contracts.py`, Spectral and `audit-contract-conformance` green (KEY-DISC-003 §11) |
 | 4 | Negative/failure matrix executed (auth/scope/installation, idempotent replay, expiry, malformed input, consumer downtime/retry exhaustion, crash/restart between commit points) | **Met (local)** | auth/scope/installation (WA-02 tests + live 401/400/404), idempotent replay (`TestPG_ImportQuarantineAndReplay`, `TestPG_ProposalReconcile`), expiry (`TestPG_ImportExpiredSnapshotMarksFailed` + 410 logic), malformed input (validator tests + 422), consumer downtime/retry exhaustion and crash/restart between commit points (KEY-DISC-003 §12 drills A/B — local host only) |
 | 5 | Security checklist (KEY-SEC-001 §7) complete; no secret in tree/log/output; secret scanning green | **Met (local evidence)** | KEY-SEC-001 §7.1: items 1/2/3/5/6 met with tests and CI gates (log-capture tests baaravar `3569c25`, khabavar `6cf7f29`; audit leak test khabavar `76c640a`), item 4 N/A for journey A; secret-scanning gates green on all touched repos; temporary tokens deleted. No independent security-reviewer sign-off yet |
@@ -154,3 +178,4 @@ Rollback is executed and recorded in the proof environment before the final acce
 - 2026-12-24 — Added §3.1 evaluation of the 8 acceptance criteria against the local WA-05 proof (1/3/7 met; 2/4/5 partially met; 6/8 not met) and reference to the proposal-reconcile fix (`khabavar` `90ab0b1`, PR #10).
 - 2026-12-24 — §3.1 updated after runbook/failure drills (KEY-DISC-003 §12): #4 → Met (local), #6 → Partially met (local dry-run + backup/restore/rollback done; independent environment/operator pending); khabavar `76c640a` adds audit leak assertion.
 - 2026-12-24 — §3.1 #5 → Met (local evidence) after log-capture tests closed KEY-SEC-001 §7.1 item 2 (baaravar `3569c25`, khabavar `6cf7f29`); independent security review sign-off still absent.
+- 2026-12-24 — Added §2.1 FR-A-01…FR-A-16 traceability matrix; NFR-09/10 measured locally (KEY-DISC-003 §13); §3.1 #2 → Met (local). khabavar `b131eba` (PR #13) adds FR-A-07 omission test.

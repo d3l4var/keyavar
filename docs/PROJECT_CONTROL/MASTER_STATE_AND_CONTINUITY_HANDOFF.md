@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§30 — log-capture tests on both sides close SEC §7.1 item 2 (baaravar 3569c25, khabavar 6cf7f29); SEC §7 checklist 1/2/3/5/6 met, 4 N/A; EXEC §3.1 #5 → Met(local); remaining: independent env/operator sign-off, independent security review, owner acceptance #8, D7)
+- **آخرین ثبت:** 2026-12-24 (§31 — FR-A traceability matrix (EXEC §2.1), local NFR-09/10 measurement (DISC §13) within targets, khabavar b131eba FR-A-07 test; EXEC §3.1 #2 → Met(local); remaining: #6 independent env/operator, #8 owner acceptance, NFR-12 at scale, independent security review, D7)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -500,3 +500,11 @@
 - **Keyavar docs this PR**: KEY-SEC-001 §7.1 item 2 → Met (remaining note narrowed to independent environment/operator sign-off, owner acceptance, independent security review); KEY-EXEC-001 §3.1 #5 → Met (local evidence); KEY-DISC-003 §12 log-capture paragraph + change log; KEY-GOV-007 change log; handoff §30.
 - **Current acceptance status (KEY-EXEC-001 §3.1):** 1 Met · 2 Partially met (no 1:1 FR→test map, NFR numbers unmeasured) · 3 Met · 4 Met (local) · 5 Met (local evidence) · 6 Partially met (independent environment/operator sign-off pending) · 7 Met · 8 Not met (owner acceptance).
 - **Next:** owner acceptance record (#8) after their review; independent environment + second operator runbook walkthrough (#6); FR→test traceability table + NFR measurement (#2); D7 interviews; owner decisions (KEY-SPEC §6 exception list, migration renumber if baaravar Draft PR #5 merges).
+
+## 31. FR traceability + local NFR measurement — 2026-12-24
+
+- **FR-A traceability (KEY-EXEC-001 §2.1):** every FR-A-01…FR-A-16 mapped to named tests/validator/live evidence on CI-green SHAs; gaps closed by new `TestPG_OmittedItemIsNotATombstone` (khabavar PR #13 → main `b131eba`, FR-A-07: omission never synthesizes a tombstone; explicit inactive+deactivated_at does).
+- **Local NFR-09/10 measurement (KEY-DISC-003 §13, all within approved targets on local loopback):** snapshot create p95 0.054 s (1k) / 0.287 s (10k); page fetch p95 0.012–0.013 s (200 items); staging import 10,000 items 10.632 s over 50 pages (~940 items/s) and 1,000 items 0.952 s over 5 pages; 2 concurrent snapshot creates both 201. Caveats recorded: local loopback, single run, warm caches, no TLS/WAN, not staging infrastructure; NFR-12 RTO/RPO not measured at scale.
+- **Keyavar docs this PR:** KEY-EXEC-001 §2.1 + §3.1 (#2 → Met (local)); KEY-DISC-003 §13; KEY-GOV-007 change log; handoff §31.
+- **Acceptance status now (KEY-EXEC-001 §3.1):** 1 Met · 2 Met (local) · 3 Met · 4 Met (local) · 5 Met (local evidence) · 6 Partially met (independent environment/operator sign-off) · 7 Met · 8 Not met (owner acceptance).
+- **Next:** owner acceptance (#8) and next gate (KEY-GOV-002/003); independent target-environment walkthrough by a second operator (#6); NFR-12 RTO/RPO timing at scale; independent security-reviewer sign-off; D7 interviews; owner decisions (KEY-SPEC §6 exception list, migration renumber if baaravar Draft PR #5 merges).

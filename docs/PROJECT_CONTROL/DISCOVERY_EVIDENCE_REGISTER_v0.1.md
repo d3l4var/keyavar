@@ -270,3 +270,18 @@ Before transition to initial product documents, the owner must explicitly approv
 **Limits:** executed on the same local host by the same operator; no independent target environment sign-off; temporary credential/staff-token files were deleted after the drills and the temp PostgreSQL cluster was stopped. Backup restoration was verified at the data layer (counts/identity), not by booting a full stack against the restored database.
 - 2026-12-24 — WA-05 runbook/failure drills recorded in §12 (partner downtime + retry exhaustion, consumer SIGKILL crash/restart, credential revoke/rotate, PostgreSQL + SQLite backup/restore, adapter-mock rollback); khabavar `76c640a` (PR #11) adds the audit-payload leak assertion (no cursor/credential in `partner.import.*` audit rows).
 - 2026-12-24 — Log-capture tests added on both sides (baaravar `3569c25`, khabavar `6cf7f29`) closing KEY-SEC-001 §7.1 item 2; §12 records the tests and their assertions.
+
+## 13. Local NFR-09/NFR-10 measurement (journey A) — 2026-12-24
+
+**Classification:** O — local loopback host measurement (not staging infrastructure): Baaravar `d4c8000` binary serving SQLite databases seeded with 1,000 and 10,000 priced products; Khabavar `b131eba` binary with `KH_PARTNER_ADAPTER=baaravar` on a fresh PostgreSQL 16 database; clients on the same host; single run per size.
+
+| Target (approved NFR-09/NFR-10) | Measured | Verdict |
+|---|---|---|
+| Snapshot create p95 ≤ 5 s (1,000 items) | p95 0.054 s (samples 0.036–0.054 s, n=5) | within target |
+| Snapshot create p95 ≤ 30 s (10,000 items) | p95 0.287 s (samples 0.253–0.287 s, n=3) | within target |
+| Page fetch p95 ≤ 1.5 s (200 items) | 1k: p95 0.012 s (n=4 pages); 10k: p95 0.013 s (n=5 pages) | within target |
+| Staging import ≤ 60 s per 10,000 items | 10,000 items in 10.632 s across 50 pages (COMPLETED, 0 quarantine); 1,000 items in 0.952 s across 5 pages | within target (~940 items/s) |
+| 2 concurrent snapshot creations per installation | both returned 201: 1k 0.039/0.069 s; 10k 0.289/0.563 s | within target |
+
+**Limits:** local loopback, warm caches, one measurement run per size, no concurrent other load, no WAN/TLS overhead, SQLite and PostgreSQL on the same host; numbers are indicative only and are not a staging-host or production benchmark. NFR-12 RTO/RPO targets were not measured at scale (backup/restore drill D ran on a 205-item/3-run database without timing against the 2 h target). NFR-11 partner downtime behavior was exercised by drill A (§12); NFR-14 log hygiene by the log-capture tests (§12).
+- 2026-12-24 — Local NFR-09/10 measurement recorded in §13 (snapshot create, page fetch, staging import, concurrent creates — all within approved targets on local loopback; caveats listed); khabavar `b131eba` FR-A-07 omission test; FR-A traceability matrix added to KEY-EXEC-001 §2.1.
