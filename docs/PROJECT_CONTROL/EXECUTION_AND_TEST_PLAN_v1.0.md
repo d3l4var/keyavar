@@ -83,7 +83,7 @@ Tests cited run in the green CI of the named repository (`baaravar` main `d4c800
 | FR-A-08 | baaravar WA-01 identity tests T1–T9 + `TestIdentityFailClosed`; live `outcome=created/verified`; khabavar `TestValidatePageHeader` instance mismatch | Met |
 | FR-A-09 | baaravar `TestUnauthenticatedAndScope`, `TestCredentialLifecycle`; live negatives §11 (400/401/404); drill C revoke/rotate §12 | Met |
 | FR-A-10 | khabavar `TestPG_MappingAndProposalDecision` (explicit mapping, no auto-mapping), `TestPG_ImportHappyPathWithMockPartner` (staging/provenance); ADR-ARCH-013; import writes only `catalog_*` tables | Met |
-| FR-A-11 | khabavar `TestPG_ImportQuarantineAndReplay`, `TestPG_ProposalReconcile`; drills A/B §12 (atomic page + durable cursor) | Met |
+| FR-A-11 | khabavar `TestPG_ImportQuarantineAndReplay`, `TestPG_ProposalReconcile`, `TestPG_ConcurrentContinueDoesNotInflate` (two concurrent continues → one commit, one `409 run_conflict`, no inflated counters); drills A/B §12 | Met |
 | FR-A-12 | baaravar `TestUnauthenticatedAndScope`, `TestRequestValidation`, `TestSnapshotAndCursorExpiry` (problem+json codes); khabavar `TestPG_AdminHandlers` code mapping; live negatives §11 | Met |
 | FR-A-13 | baaravar `TestSnapshotAndCursorExpiry`; khabavar `TestPG_ImportExpiredSnapshotMarksFailed` | Met |
 | FR-A-14 | baaravar allow-list assertions in `TestSnapshotCreateHappyPathAndPagination` and `TestAuditEventsCompleteAndClean`; schema `additionalProperties: false` on live pages | Met |
@@ -179,3 +179,4 @@ Rollback is executed and recorded in the proof environment before the final acce
 - 2026-12-24 — §3.1 updated after runbook/failure drills (KEY-DISC-003 §12): #4 → Met (local), #6 → Partially met (local dry-run + backup/restore/rollback done; independent environment/operator pending); khabavar `76c640a` adds audit leak assertion.
 - 2026-12-24 — §3.1 #5 → Met (local evidence) after log-capture tests closed KEY-SEC-001 §7.1 item 2 (baaravar `3569c25`, khabavar `6cf7f29`); independent security review sign-off still absent.
 - 2026-12-24 — Added §2.1 FR-A-01…FR-A-16 traceability matrix; NFR-09/10 measured locally (KEY-DISC-003 §13); §3.1 #2 → Met (local). khabavar `b131eba` (PR #13) adds FR-A-07 omission test.
+- 2026-12-24 — FR-A-11 row adds `TestPG_ConcurrentContinueDoesNotInflate` (khabavar `37fc89d`, PR #14) after the concurrency guard was added.
