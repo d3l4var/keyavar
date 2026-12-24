@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§25 — WA-01 merged (baaravar 67f3194), WA-02 partner API merged (baaravar d4c8000), WA-04 fixture matrix merged (keyavar 4a0e3d3); next: WA-03 Khabavar consumer, WA-05 staging proof)
+- **آخرین ثبت:** 2026-12-24 (§26 — WA-03 merged: khabavar 82112f6 (catalog import consumer + ADR-013 + runbook); WA-01..WA-04 merged; next: WA-05 staging E2E proof + acceptance evidence)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -441,3 +441,20 @@
 1. WA-03 in `d3l4var/khabavar`: consume a snapshot via partner credential, staging/proposal tables, provenance fields, mapping by full tuple, quarantine, reconcile job, publish-gate preservation tests (per contract v0.2 §6, KEY-EXEC-001 WA-03, FR-A-10/11/16).
 2. Optional WA-04 follow-up: capture one real producer page from a running Baaravar test instance and validate it with the Keyavar JSON Schema validator (end-to-end contract check).
 3. Then WA-05 staging E2E (Baaravar + Khabavar), runbook dry-run, acceptance evidence entries in KEY-DISC-003, and the owner decisions listed in §24.
+
+## 26. WA-03 merged — Khabavar catalog-import consumer — 2026-12-24
+
+- **`d3l4var/khabavar` PR #8 merged → main `82112f6`** (CI: lint/openapi-validate/security/unit/integration/db-migrate/a11y/config-audit/pg-coverage/role-audit/build green; e2e/deploy/perf skipped as scheduled-only).
+  - Migration `000017_partner_catalog_import`: `catalog_source_items` (full-tuple provenance + optional operator mapping to `product_variants`), `catalog_import_runs` (durable cursor, counters, state), `catalog_import_quarantine` (unique per snapshot/page/reason/tuple), `catalog_price_proposals` (unique pending per item).
+  - `internal/modules/catalogimport`: page/item validation (enums, canonical int factors/amounts, RFC3339-Z, priced/unpriced, tombstones), atomic page commit (upsert + proposals for active+priced only + quarantine + cursor advance), invalid page quarantined without advancing cursor, partner 410 → run FAILED `snapshot_expired`, `QUARANTINED` on any quarantine (never COMPLETED), explicit operator-only mapping (no heuristic matching), proposal decision through pricing boundary (approve creates a PENDING price record — pricing approval/publish gate untouched; no cost → 409 `no_valid_cost`).
+  - Mock-first seam `PartnerSource` (HTTPPartner + MockPartner; `KH_PARTNER_ADAPTER=mock|baaravar`, `KH_BAARAVAR_BASE_URL`, `KH_BAARAVAR_PARTNER_TOKEN`), registered in `audit-adapters.py` (5/5 ok).
+  - 8 admin routes (`/api/v1/admin/partner-catalog/...`) with permission codes + OpenAPI docs, audited writes (`partner.import.*`), runbook `docs/runbooks/PARTNER_CATALOG_IMPORT.md`, ADR-ARCH-013, STATUS §9.
+  - Local evidence during development: gofmt/vet clean; `go test ./...` with a real local PostgreSQL 16 (temp cluster) green including 6 new PG integration tests and unit validator/client tests; all repo audit scripts green (pg-coverage 99.1%, contract conformance, routes, pathparams, admin-audit, adr, env); `audit-roles.py` all three roles boot; Spectral clean.
+- **Status of journey A WBS:** WA-01 (baaravar `67f3194`), WA-02 (baaravar `d4c8000`), WA-03 (khabavar `82112f6`), WA-04 (keyavar `4a0e3d3`) merged. **WA-05 (staging E2E proof) remains**, then acceptance evidence entries in KEY-DISC-003 and runbook dry-run.
+- **Open owner decisions unchanged:** KEY-SPEC §6 exception list, D7 validation interviews; optional WA-04 follow-up: validate a live producer page with the Keyavar schema validator (`validate_contracts.py` style); migration numbering if baaravar Draft PR #5 merges.
+
+### Next exact action
+
+1. WA-05: run Baaravar (`serve`, real migration) + Khabavar with `KH_PARTNER_ADAPTER=baaravar` against a staging environment: issue partner credential, start import, continue to terminal page, verify staging items/proposals/audit, map one item to a variant, approve a proposal, confirm the price record is PENDING (not published) until pricing approval; record evidence with environment identity, operator, sanitized output in KEY-DISC-003.
+2. Optional WA-04 close-out: fetch one live page from the staging run and validate it against the Keyavar JSON Schema (python validator) to prove wire compatibility end-to-end.
+3. Acceptance records + runbook dry-run (KEY-RUN-001 §9) + owner decisions (§24).
