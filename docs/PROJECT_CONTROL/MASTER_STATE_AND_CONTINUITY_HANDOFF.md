@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§12 — D1/D2/D3/D4/D5/D6 applied: mission charter v1.0, PR #1 merged at `afd4f3d2`, `main` protected, schema tightened, KEY-GOV-001 approved; issues #2 and #9 closed; only D7 external evidence remains)
+- **آخرین ثبت:** 2026-12-24 (§13 — read-only repository-evidence refresh on baaravar@1166fce1, khabavar@5078b1c064, yadavar@0aa2da8a38 recorded in KEY-DISC-003 §2.1; stale status lines fixed; no owner decision, no child-repo change)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -153,6 +153,8 @@
 اصلاح CI در Keyavar فقط نگهداری ابزار اعتبارسنجی است و به معنی تأیید قرارداد فنی نیست.
 
 
+> **Reader note:** §§8–§11 are historical session records of the state at their date; current state is the header, §12 and later sections.
+
 ## 8. Debug pass, CI hardening and repository hygiene — 2026-12-24
 
 - **Starting point:** branch `docs/ecosystem-foundation`, PR #1 head `9107f3da` (Open/Draft/unmerged, mergeable CLEAN, 108 commits, 26 files), main `6efc1a84` (README only). No merge, no main write, no child-repository change, no owner decision recorded.
@@ -252,3 +254,19 @@
 1. **Owner/team (D7):** run `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1` with real operators in both segments and record results in `DISCOVERY_EVIDENCE_REGISTER_v0.1`; collect provider access evidence where a marketplace is considered.
 2. **Owner:** after evidence, resolve OD-11 (journey A/B/C/D, issue #3), OD-12 (segment, issue #4), OD-13 (first-release boundary, issue #5).
 3. Documents change only through PRs; protected `main` runs both checks on every commit. Do not open another verification-only session.
+
+## 13. Repository-evidence refresh on child main branches — 2026-12-24
+
+- **Read-only audit (no child-repo write)** of the three product `main` branches for the evidence register (KEY-DISC-003), with SHAs recorded there (§2.1):
+  - `baaravar@1166fce1`: products/product_units, int64 rial, 44 migrations, settings with 6 seed rows, VACUUM INTO backup + atomic restore; no partner API or installation identity.
+  - `khabavar@5078b1c064`: 16 up-migrations, products/product_variants (unique sku, DRAFT/ACTIVE/INACTIVE/DISCONTINUED), product_price_records (BIGINT IRR, valid_from/valid_until, approved_by), outbox pattern; zero marketplace adapter code (only proposed ADR-ARCH-012), zero partner snapshot consumer, zero Baaravar/installation_id references.
+  - `yadavar@0aa2da8a38`: 27 Prisma migrations, webhook_subscriptions + webhook_deliveries (user-scoped, event list, retry scheduling), OAuth clients/codes/tokens, events.source + event_origin; zero publisher/consent/opportunity/campaign domain models and no Khabavar reference.
+- **Interpretation:** these strengthen R-class evidence only. No C/O/P evidence exists; A/B/C stay hypotheses, OD-11…OD-16 stay open (issues #3–#8), and implementation stays blocked.
+- **Post-merge consistency sweep:** stale status strings fixed in live documents — owner-direction register status line, baseline audit gained a «Later status (2026-12-24)» note, handoff §8–§11 gained a reader banner so historical session text is not read as current state. Historical archive untouched.
+- Delivered via branch `docs/evidence-refresh` + PR, merged after both checks; `main` CI green on the merge commit. No owner decision recorded, no child repository changed, no runtime test claimed.
+
+### Next exact action
+
+1. **Owner/team (D7):** real customer/operator interviews and provider access for OD-11/OD-12; nothing in the repositories can substitute for it.
+2. **Owner:** after evidence, resolve OD-11…OD-13 (issues #3–#5).
+3. Repository audits are complete for all three products at the recorded SHAs; refresh the SHAs only when a product `main` changes or a journey is selected.

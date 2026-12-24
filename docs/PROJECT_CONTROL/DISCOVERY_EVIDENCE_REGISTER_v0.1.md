@@ -35,12 +35,23 @@ No candidate is selected by this register. No repository code, API, schema, migr
 | Existing shop plugins | Strategic direction recorded | Target platform, customer demand, plugin lifecycle/security model and support economics | Owner direction only; C/P missing |
 | Website Builder | Later-stage extraction from proven Khabavar patterns is the intended direction | Generic capability boundary and customer requirements | Owner direction only; discovery deferred |
 
+### 2.1 Repository-evidence refresh — 2026-12-24 (read-only audit, main branches)
+
+Verified by source inspection on `main` at the SHAs below; no runtime test was executed. This refresh adds R-class detail only — it closes no C/O/P gap and selects no journey.
+
+| Repository @ main SHA | Verified facts | Not found |
+|---|---|---|
+| `d3l4var/baaravar` @ `1166fce1f4` | `products`, `product_units` (positive integer rational factors), money as `int64` rial; 44 migrations (`0001`–`0044`); `settings` schema with 6 seed rows; `VACUUM INTO` backup + atomic rename restore (I-1.0 audit §3.1) | installation identity; partner-scoped API; snapshot export/consumer |
+| `d3l4var/khabavar` @ `5078b1c064` | 16 `up` migrations; `products`, `product_variants` (`sku` unique, status `DRAFT/ACTIVE/INACTIVE/DISCONTINUED`), `product_price_records` (`selling_price BIGINT` IRR, `valid_from`/`valid_until`, `approved_by`); transactional outbox pattern in audit/catalog/commerce modules | any marketplace provider adapter (only proposed `ADR-ARCH-012-b2b-marketplace.md`); partner snapshot consumer; any `baaravar`/`installation_id` reference |
+| `d3l4var/yadavar` @ `0aa2da8a38` | 27 Prisma migrations; `webhook_subscriptions` (user-scoped `url`, `events[]`, hashed secret, failure counter) with `webhook_deliveries` (per-attempt rows, retry scheduling); `oauth_clients` / `oauth_authorization_codes` / `oauth_tokens`; `events.source` + `event_origin` | any publisher, consent, opportunity or campaign domain model (zero matches); Khabavar integration or campaign lifecycle |
+
 ## 3. Candidate A — Baaravar → Khabavar catalog and base-price publication
 
 ### Repository-level evidence already recorded
 - Baaravar contains local product, unit and price operations.
 - Khabavar contains catalog/product/variant and storefront price concepts.
-- The reviewed code paths did not establish a partner-scoped Baaravar API or a Khabavar consumer for Baaravar snapshots.
+- Refreshed 2026-12-24 at `khabavar@5078b1c064`: `products` (000002_catalog), `product_variants` with unique `sku` and status enum including `INACTIVE`/`DISCONTINUED`, `product_price_records` with `selling_price BIGINT` in `IRR` and `valid_from`/`valid_until`/`approved_by` (000005_pricing).
+- The reviewed code paths did not establish a partner-scoped Baaravar API or a Khabavar consumer for Baaravar snapshots. Refreshed 2026-12-24: `khabavar@5078b1c064` has zero references to `partner/v1`, `baaravar`, catalog snapshot consumption or `installation_id`; `baaravar@1166fce1` has no partner API surface.
 - The provisional Keyavar contract is explicitly design-only and must not be treated as an approved interface.
 
 ### Missing customer and operational evidence
@@ -65,7 +76,7 @@ Read-only source extraction → attributable staging → human review/approval �
 
 ### Repository-level evidence already recorded
 - Khabavar has commerce/catalog capabilities.
-- Marketplace integration remains a proposed architecture decision; no provider adapter was verified in the reviewed source.
+- Marketplace integration remains a proposed architecture decision; no provider adapter was verified in the reviewed source. Refreshed 2026-12-24: the only marketplace material at `khabavar@5078b1c064` is `docs/adr/ADR-ARCH-012-b2b-marketplace.md` marked «پیشنهادی — منتظر تأیید مالک»; no provider name, adapter code or credentials appear.
 - Selling Khabavar's own goods through a marketplace is distinct from operating a multi-vendor marketplace.
 
 ### Missing provider and customer evidence
@@ -91,6 +102,8 @@ One provider, one controlled seller account, a small approved listing set and an
 
 ### Repository-level evidence already recorded
 - Yadavar documents generic inbound/outbound integration and webhook/OAuth infrastructure.
+- Refreshed 2026-12-24 at `yadavar@0aa2da8a38`: `webhook_subscriptions` (user-scoped `url`, `events[]`, hashed secret, failure counter) with `webhook_deliveries` (event type, payload, attempt, status, `next_retry_at`), and OAuth 2.0 authorization-code tables (`oauth_clients` with redirect URI + scope limits, `oauth_authorization_codes`, `oauth_tokens`). `events` carries `source` and `event_origin`.
+- No publisher, consent, opportunity or campaign domain models exist yet in `schema.prisma` (zero matches) and nothing references Khabavar.
 - Generic webhook/security probes do not prove the Khabavar campaign journey.
 - Khabavar notification paths reviewed in the baseline are not evidence of production campaign publishing to Yadavar.
 
@@ -163,3 +176,8 @@ Before transition to initial product documents, the owner must explicitly approv
 **No candidate selected.** A/B/C remain hypotheses with repository-level evidence but missing customer/operational/provider proof. D remains available if evidence collection cannot close those gaps.
 
 **Implementation status: BLOCKED.** This register is a discovery instrument only.
+
+## 10. Change log
+
+- 2026-12-23 — Created evidence register for journeys A/B/C and option D.
+- 2026-12-24 — Repository-evidence refresh on the three `main` branches (read-only): §2.1 table added with verified schema facts and explicit not-found lists; per-journey repository bullets updated with SHAs. No C/O/P evidence added; no journey selected; implementation still blocked.
