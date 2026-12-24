@@ -100,6 +100,7 @@ END;
 
 - Enumerated write paths — the implementation PR MUST include this checklist as a reviewed file: settings service, HTTP settings handlers, desktop UI settings pages, import/restore utilities, administrative CLI. Each path MUST route through the guarded settings service; direct SQL writes to `settings` outside bootstrap/re-key are prohibited and blocked by the §4 triggers.
 - The guarded settings service MUST reject update/delete of any `is_system = 1` row (generic rule); the identity row MUST additionally be excluded from generic settings list/detail responses (never returned over public APIs).
+- **Exception list (owner decision 2026-12-24, KEY-GOV-002 §3.3):** the guarded settings service allows update of these `is_system = 1` keys only: `ui/calendar`, `ui/language`, `backup/auto_enabled`, `backup/interval_hours`, `backup/max_versions`, `general/shop_name`, `general/shop_phone`, `general/shop_address`. Every other `is_system = 1` row — including `general/currency`, `general/installation_id` and any future system key — MUST be rejected by the guarded service until it is explicitly added to this list. Implemented in baaravar `internal/settings` (main `3326887`) with `guard_test.go` coverage.
 - The value MAY be displayed only in the local admin/diagnostics view (same-machine operator verification of re-key/repair). It MUST NOT appear in network APIs outside the future dedicated partner scope, in logs, error messages, exports or customer-facing documents.
 
 ## 7. Restore vs clone: the re-key procedure (Gates 3.4, 3.5, 3.6)

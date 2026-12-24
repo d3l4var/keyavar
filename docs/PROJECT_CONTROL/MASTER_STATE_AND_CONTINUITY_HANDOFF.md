@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§41 — proposed journey-A acceptance packet added to KEY-GOV-002 §3.2 awaiting owner signature; no decision recorded; open owner decisions listed in order)
+- **آخرین ثبت:** 2026-12-24 (§42 — owner acceptance recorded: WA-05 accepted, criterion 8 met; renumber policy & §6 exception list recorded; guard implemented baaravar 3326887; open: env/2nd operator/security reviewer, D7)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -580,3 +580,11 @@
 - **KEY-GOV-002 §3.2 added (proposal only, no acceptance recorded):** criteria summary (KEY-EXEC-001 §3.1), implementation SHAs covered (`baaravar d4c8000`/`3569c25`, `khabavar 82112f6`…`2e33512` with migrations to `000018`), known gaps (persistent staging host, criterion 6 second operator, independent security review, D7, renumber policy), optional acceptance wording for the owner to edit, and the five open owner decisions in dependency order.
 - **No code or product-repo change this PR.**
 - **For the owner:** deciding item 1 (accept/amend/reject) closes criterion 8; items 2–5 unblock the remaining partially-met criterion and risk items.
+
+## 42. Owner acceptance recorded + §6 settings exception list — 2026-12-24
+
+- **Owner direction:** message «عیب یابی کن و ادامه بده بترتیب پیشنهادات» accepted the §3.2 proposal and directed the open items in order; recorded in KEY-GOV-002 §3.3.
+- **Recorded decisions:** (1) journey A WA-01…WA-05 accepted — criteria 1/2/3/4/5/7 met, 6 partially met (persistent staging + second-operator walkthrough pending), criterion 8 completed; next gate = persistent staging + second-operator runbook walkthrough, D7 interviews, independent security review, renumber policy; I-1.5 extended to defect fixes only. (2) Draft PR #5 (0045–0049) must renumber to 0047+ before merge; WA migrations 0045/0046 stay. (3) §6 exception list approved (ui/calendar, ui/language, backup/*, general/shop_name|shop_phone|shop_address editable; general/currency, general/installation_id and any future system key protected).
+- **Implementation — baaravar PR #12 → main `3326887`:** `settings.Service.Set` loads `is_system` and rejects every system row outside the exception list (shop profile keys added to the editable list after the guard test exposed them as is_system=1); `guard_test.go` covers currency rejection, unknown-system-key rejection, identity rejection and editable exceptions. CI green on PR #12. KEY-SPEC-BAARAVAR-ID-001 §6 amended.
+- **Keyavar docs this PR:** KEY-GOV-002 §3.2 accepted + §3.3; KEY-SPEC §6 exception bullet; KEY-EXEC-001 status + §3.1 #8 Met; traceability matrix §7; KEY-GOV-007 change log; handoff §42.
+- **Open owner actions:** assign target environment + second operator + independent security reviewer; schedule D7 interviews (KEY-DISC-004/005).
