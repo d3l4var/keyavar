@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§13 — read-only repository-evidence refresh on baaravar@1166fce1, khabavar@5078b1c064, yadavar@0aa2da8a38 recorded in KEY-DISC-003 §2.1; stale status lines fixed; no owner decision, no child-repo change)
+- **آخرین ثبت:** 2026-12-24 (§14 — provider public-docs scan recorded for Basalam/Digikala as partial P evidence in KEY-DISC-003 §4; neutral Persian outreach message added to the interview guide §11; OD-14 open)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -270,3 +270,16 @@
 1. **Owner/team (D7):** real customer/operator interviews and provider access for OD-11/OD-12; nothing in the repositories can substitute for it.
 2. **Owner:** after evidence, resolve OD-11…OD-13 (issues #3–#5).
 3. Repository audits are complete for all three products at the recorded SHAs; refresh the SHAs only when a product `main` changes or a journey is selected.
+
+## 14. Provider documentation scan and outreach draft — 2026-12-24
+
+- **Public provider documentation scan for candidate B (partial P evidence only, no account or credential):** Basalam has a public developer platform at `developers.basalam.com` — `SalamAPI Docs` listing authentication (user/stall/product), product, order, order tracking, search, file upload, chat, wallet, webhooks, Python/PHP SDKs, app-store payment gateway and an MCP server, with a developer panel at `/panel`. Digikala `seller.digikala.com` is the account-gated seller center; common developer-portal paths returned no public API docs (`/developer` → 403). Recorded in KEY-DISC-003 §4 with the explicit limits: seller eligibility, listing-automation permission, rate limits, fees, sandbox and written access remain unverified; OD-14 stays open.
+- **Outreach material added:** `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md` §11 carries a neutral Persian invitation message and a rule for answering “what will you build?” without pitching A/B/C/D. No interview or recruitment is claimed.
+- Search backend (web_search/web_extract) was unavailable in this environment; the scan used direct HTTP requests to the public sites on 2026-12-24. Findings are point-in-time and must be re-verified before any provider claim.
+- Delivered via branch `docs/provider-doc-scan` + PR; both checks green; merged to `main`. No owner decision recorded, no child repository change, no credential created.
+
+### Next exact action
+
+1. **Owner/team (D7):** send the §11 invitation to a few real operators in both segments and run `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1` §4; record each in the §6 template and transfer results to `DISCOVERY_EVIDENCE_REGISTER_v0.1`.
+2. **Owner:** after customer evidence, decide whether marketplace (B) is in scope; if yes, verify provider access with a real seller account before OD-14.
+3. Repository and documentation work for discovery is exhausted at these SHAs; next progress needs external evidence.

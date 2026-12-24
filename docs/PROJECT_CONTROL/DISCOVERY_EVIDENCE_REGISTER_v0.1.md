@@ -79,6 +79,14 @@ Read-only source extraction → attributable staging → human review/approval �
 - Marketplace integration remains a proposed architecture decision; no provider adapter was verified in the reviewed source. Refreshed 2026-12-24: the only marketplace material at `khabavar@5078b1c064` is `docs/adr/ADR-ARCH-012-b2b-marketplace.md` marked «پیشنهادی — منتظر تأیید مالک»; no provider name, adapter code or credentials appear.
 - Selling Khabavar's own goods through a marketplace is distinct from operating a multi-vendor marketplace.
 
+### Provider public-documentation scan — 2026-12-24 (partial P evidence only)
+
+Read-only public web check from this workstation; no account was created, no credential obtained. This is a starting point for OD-14, not access proof.
+
+- **Basalam:** a public developer platform exists at `developers.basalam.com` (`/docs` title "SalamAPI Docs"); its navigation lists sections for authentication (user, stall/غرفه, product), product, order, order tracking, search, file upload, chat, wallet, webhooks, Python/PHP SDKs, app-store payment gateway and MCP server, with a developer panel at `/panel`. This confirms public API documentation and SDKs exist; it does **not** confirm that a given seller account is eligible, that listing/pricing automation is approved for a normal stall, or what rate limits, fees and sandbox conditions apply.
+- **Digikala:** `seller.digikala.com` is the seller-center web app ("مرکز فروشندگان"), reachable and account-gated; common developer-portal paths (`developers.digikala.com`, `/api-docs`, `/api/v1`, `api.digikala.com/docs`) returned no public documentation, and `/developer` returned 403. Public API documentation for sellers was **not confirmed**; access terms would need verification through a real seller account or official contact.
+- **Still missing for P evidence (both providers, unchanged):** official written eligibility/access confirmation, sandbox or test account, rate limits, fees, automation/terms permission, and a controlled listing test. No provider adapter or credential work is authorized by this scan.
+
 ### Missing provider and customer evidence
 1. Identify the target seller/customer and the marketplace they actually need.
 2. Select exactly one marketplace based on customer demand, not assumed popularity.
@@ -181,3 +189,4 @@ Before transition to initial product documents, the owner must explicitly approv
 
 - 2026-12-23 — Created evidence register for journeys A/B/C and option D.
 - 2026-12-24 — Repository-evidence refresh on the three `main` branches (read-only): §2.1 table added with verified schema facts and explicit not-found lists; per-journey repository bullets updated with SHAs. No C/O/P evidence added; no journey selected; implementation still blocked.
+- 2026-12-24 — Provider public-documentation scan for candidate B (partial P evidence only): Basalam public developer docs/SDKs confirmed at `developers.basalam.com`; Digikala public seller API docs not confirmed. Eligibility, sandbox, fees and written access remain unverified; OD-14 stays open.
