@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§9 — cross-reference gate added to Docs Hygiene; owner decision packet D1–D7 posted as PR #1 comment 8021430969; no decision recorded)
+- **آخرین ثبت:** 2026-12-24 (§10 — Baaravar T-0 identifier search closed at main@1166fce1: no installation identity in 225 tracked files; migration numbering risk recorded from Draft PR #5; no owner decision recorded)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `docs/ecosystem-foundation`
@@ -206,3 +206,17 @@
 2. **Owner:** if D2 is approved, merge PR #1 so `main` becomes the canonical reference; if D3 is approved, enable required checks on `main`.
 3. **Owner/team:** D7 external evidence — real interviews/provider access recorded in the evidence register.
 4. No verification-only session while the tree is unchanged: both workflows run on every commit; read results from the exact head SHA.
+
+## 10. Baaravar T-0 identifier search closed — 2026-12-24
+
+- **Completed the pre-task T-0 from `BAARAVAR_INSTALLATION_ID_IMPLEMENTATION_SPEC_v0.1.md` §12** (read-only, no Baaravar write): full-repo `git grep` over all 225 tracked files at `main@1166fce1f4f629b31b0ef7b090157e87477c8ae9` for `installation`, `install_id`, `installation_id`, `device_id`, `machine_id`, `fingerprint`, `hostid`, `instance_id`, `node_id`, hostname, `serial`, `activation`, `license` and Persian equivalents. Live `main` was re-verified at the same SHA (no drift since 2026-12-23).
+- **Result:** zero installation/device/host identifier hits. False positives recorded so they are not re-discovered as identity evidence: `serial` only matches `TestEmptyListsSerializeAsArrays`; `activation` only matches account deactivation tests; `license` only matches LICENSE/README/package-lock; the `fingerprint` hits on Draft PR #5 are the frontend idempotency request fingerprint; `installation_id` on Draft PR #6 appears only in a planned test-plan field list.
+- **Audit row updated:** "Stable installation ID" changes from Medium confidence ("further full-repo search needed") to High: not found anywhere in the tracked tree. New section `I-1.0 audit §3.1` records method, terms, false positives and the verified source facts (`ids.New("")` plain UUIDv4; settings schema and 6 seeded rows; `VACUUM INTO` backup + `os.Rename` restore).
+- **Finding for implementation:** `main` has 44 migrations (`0001`–`0044`) but Draft PR #5 (`fix/p0-financial-integrity` @ `1df055ef6f`) already carries `0045`–`0060`. The installation-identity migration number MUST be re-checked at PR time; spec §2, §4 and §12 now say so (previously "next sequential number is 0045").
+- **Closed:** T-0. **Still open:** the I-1.5 owner gate for any Baaravar code change, OD-10 ratification (D1), and OD-11/OD-12 external evidence (D7). No Baaravar file was modified; no runtime test is claimed.
+
+### Next exact action
+
+1. **Owner:** answer D1–D7 from the PR #1 decision packet comment (8021430969). D1 (OD-10) unblocks the documentation chain; D2 (merge PR #1) makes `main` canonical.
+2. **Owner/team:** D7 external evidence for OD-11/OD-12 — real interviews and provider access recorded in the evidence register.
+3. Nothing further can be closed from repository inspection: the Baaravar installation-ID work now waits on the I-1.5 owner gate, and the Khabavar/Yadavar sides wait on journey selection.
