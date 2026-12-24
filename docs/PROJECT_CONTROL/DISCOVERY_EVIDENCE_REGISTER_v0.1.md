@@ -199,3 +199,40 @@ Before transition to initial product documents, the owner must explicitly approv
 - 2026-12-24 — Corrected the candidate C repository-evidence line: Yadavar does have an external-event discovery subsystem (`discovery_sources`, `suggested_events`, `discovery_ingestion_logs`, `custom-http`/`eventbrite` connectors, `service_tokens`) and retryable webhooks with `event.suggested`/`event.confirmed`; what is still absent is publisher verification, campaign/offer lifecycle, paid-placement separation and consent policy. No C/O/P evidence added; OD-11 and OD-15 stay open.
 - 2026-12-24 — Added candidate A publication-side repository facts for `khabavar@5078b1c064`: product review/publish lifecycle with an editorial publish gate, price approval and validity window, separate editorial/media tables; still absent are import provenance (`source_*`/`external_*`) fields and any staging/proposal tables. R-class only; no journey selected.
 - 2026-12-24 — Owner selected journey A (OD-11) with an explicit evidence-gate risk acceptance recorded (§8, KEY-GOV-002 §3.1); I-1.5 authorized for WA-01…WA-05 (§9). No C/O/P evidence added; validation interviews continue during the proof.
+
+## 11. Journey A staging E2E proof (WA-05) — 2026-12-24
+
+**Classification:** O — observed in a local staging-equivalent environment (not a production/staging server deployment). Operator: `d3l4var`. No C/P evidence is added by this record.
+
+**Environment identity**
+- Host: Linux (Manjaro), local loopback; temporary PostgreSQL 16 cluster; Baaravar SQLite staging database.
+- Baaravar instance: build of `d3l4var/baaravar` main `d4c8000`; migration 0001–0046 applied; installation identity created on first migrate (`outcome=created`); partner credential issued via `baravar partner-credential issue --integration khabavar --scopes catalog:read,price:read` (token not recorded here).
+- Khabavar instance: build of the tree merged as `d3l4var/khabavar` main `31f63bf` (PR #9; base `82112f6`/PR #8); migrations 000001–000017 applied; `KH_PARTNER_ADAPTER=baaravar`, `KH_BAARAVAR_BASE_URL` pointed at the local Baaravar, `KH_ROLE=api`.
+- Seeded catalog (staging data): 205 products in Baaravar — 1 unpriced (prd-0002), 1 inactive/tombstone (prd-0205), 1 empty SKU (prd-0203), sale prices 100000+i rial for the rest. Khabavar seeded with operator admin (`STORE_MANAGER` role), one DRAFT product + ACTIVE variant, and one cost record (80000 rial) for that variant.
+
+**First run finding (fixed before this evidence):** on `82112f6`, run-level audit rows (`partner.import.started`, `partner.import.page_committed`) were silently dropped because `audit_logs.entity_id` is UUID while `snapshot_id` is text and the service ignored audit errors. Fixed in `khabavar` PR #9 → main `31f63bf`: run-level audits use `entity_id` NULL with `snapshot_id` in `new_values`, audit errors are propagated, and a PG regression test with the real audit recorder was added.
+
+**Executed steps (17/17 PASS)**
+1. `POST /api/v1/admin/partner-catalog/imports` → 201, state IN_PROGRESS, page 1: 200 items imported, cursor committed.
+2. `POST .../imports/{snapshot}/continue` → 200, page 2: run state COMPLETED; totals: pages 2, items imported 205, items tombstoned 1, items quarantined 0, `completed_at` set.
+3. `GET .../imports/{snapshot}` → 200 COMPLETED; `GET .../quarantine` → 200 `[]`.
+4. `GET .../source-items?page=1&page_size=5` → 200, `meta.total=205`, first tuple `prd-0001/pu-0001`, unmapped, `price_status=priced`, `price_amount_rial=100001`.
+5. `PATCH .../source-items/{id}/mapping` with the seeded variant → 200, `mapped_variant_id` set (explicit operator mapping; nothing was auto-mapped before).
+6. `GET .../proposals?status=PENDING` (paged) → 203 pending proposals (active+priced only; unpriced/tombstone items produced none); matched proposal for the mapped item: 100001 rial.
+7. `GET /api/v1/variants/{variant}/price` before approval → 404 (no price exposed).
+8. `POST .../proposals/{id}/decision` approve → 200 APPROVED; the pricing boundary created a price record with `selling_price=100001`, `approved_by IS NULL` (PENDING).
+9. Second decision on the same proposal → 409 `proposal_decided`.
+10. `POST /api/v1/admin/price-records/{id}/approve` → 200; `approved_by` now set; `GET /api/v1/variants/{variant}/price` → 200 `selling_price=100001` (price becomes visible only through the pricing approval gate).
+11. Audit rows: `partner.import.started`=1, `partner.import.page_committed`=2, `partner.import.item_mapped`=1, `partner.import.proposal_decided`=1; 3 run-level rows have `entity_id IS NULL` and carry `snapshot_id` in `new_values`.
+
+**Repeat-run convergence:** a second import (new snapshot) completed the same way (pages 2, 205 items); afterwards `source_items` total stayed 205, proposals stayed 203 PENDING + 1 APPROVED + 0 REJECTED — no duplicates, no resurrected decisions.
+
+**Live wire compatibility (Keyavar validator against the running Baaravar partner API, WA-04 close-out):** 3 live pages (page_size=5, `include_inactive=true`) validated against the v1 JSON Schema and the semantic checks in `.github/scripts/validate_contracts.py` — all schema-valid and semantically valid; `source_instance_id` equals the Baaravar installation identity; negatives behaved per contract: missing `Idempotency-Key` → 400 `urn:keyavar:problem:invalid_request`, no token → 401 `application/problem+json`, unknown snapshot → 404 `application/problem+json`.
+
+**What this does NOT prove / still open**
+- Not executed on a persistent staging or production infrastructure; no NFR/latency measurement (WA-05 acceptance numbers in REQUIREMENTS_AND_NFR_SPEC v1.0 are not measured here).
+- Customer validation interviews (D7) remained uncollected at the time of this record (open risk acceptance, KEY-GOV-002 §3.1).
+- Runbook dry-run (KEY-RUN-001 §9) on a separate machine/operator is still pending.
+- Secrets used in the run (partner credential, staff session token, signing key) were temporary local values and were not recorded here; they are not valid outside the temporary cluster.
+
+- 2026-12-24 — Journey A staging E2E proof (WA-05) executed locally and recorded in §11 (17/17 checks + repeat-run convergence + live contract validation); revealed and fixed the run-level audit drop (`khabavar` main `31f63bf`, PR #9).
