@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:keyavar:schema:catalog-price-snapshot-page:v1",
+  "title": "Baaravar Catalog and Price Snapshot Page",
+  "description": "Read-only, immutable page in a versioned Baaravar-to-Commerce catalog and price snapshot. Design-only until the I-1.5 implementation gate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "snapshot_id",
+    "source_system",
+    "source_instance_id",
+    "generated_at",
+    "expires_at",
+    "include_inactive",
+    "page_size",
+    "items",
+    "has_more",
+    "next_cursor"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 128,
+      "pattern": "^[!-~]+$",
+      "description": "Opaque, non-authorizing snapshot identifier; non-space printable ASCII."
+    },
+    "source_system": {
+      "const": "baaravar"
+    },
+    "source_instance_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "Canonical Baaravar installation UUIDv4. Required by the target contract but blocked from runtime use until the accepted installation-identity ADR is implemented and verified."
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "UTC RFC 3339 timestamp ending in Z. Enforced by the contract (§2)."
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "UTC RFC 3339 timestamp ending in Z; at least 24 hours after generated_at (§4.3)."
+    },
+    "include_inactive": {
+      "type": "boolean",
+      "const": true,
+      "description": "I-1 reconciliation snapshots include explicit inactive tombstones."
+    },
+    "page_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/catalogItem"
+      },
+      "maxItems": 500
+    },
+    "has_more": {
+      "type": "boolean"
+    },
+    "next_cursor": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 4096,
+      "description": "Opaque integrity-protected continuation token. Null only on the terminal page."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "has_more": {
+            "const": true
+          }
+        },
+        "required": ["has_more"]
+      },
+      "then": {
+        "properties": {
+          "next_cursor": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "next_cursor": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "catalogItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_product_id",
+        "source_product_unit_id",
+        "source_unit_id",
+        "sku",
+        "product_name",
+        "unit_name",
+        "item_state",
+        "factor_numerator",
+        "factor_denominator",
+        "price",
+        "source_updated_at",
+        "deactivated_at"
+      ],
+      "properties": {
+        "source_product_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "source_product_unit_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "source_unit_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sku": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Null when the source has no SKU; empty string is not allowed."
+        },
+        "product_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "unit_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "item_state": {
+          "enum": ["active", "inactive"]
+        },
+        "factor_numerator": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "maxLength": 19,
+          "description": "Canonical positive base-10 integer string; must fit signed 64-bit range."
+        },
+        "factor_denominator": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "maxLength": 19,
+          "description": "Canonical positive base-10 integer string; must fit signed 64-bit range."
+        },
+        "price": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/priced"
+            },
+            {
+              "$ref": "#/$defs/unpriced"
+            },
+            {
+              "type": "null",
+              "description": "Permitted only for an inactive tombstone when the source no longer retains a price projection."
+            }
+          ]
+        },
+        "source_updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "deactivated_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "pattern": "Z$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "item_state": {
+                "const": "inactive"
+              }
+            },
+            "required": ["item_state"]
+          },
+          "then": {
+            "properties": {
+              "deactivated_at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "deactivated_at": {
+                "type": "null"
+              },
+              "price": {
+                "oneOf": [
+                  { "$ref": "#/$defs/priced" },
+                  { "$ref": "#/$defs/unpriced" }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "priced": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "amount_rial", "currency", "valid_from", "valid_until"],
+      "properties": {
+        "status": {
+          "const": "priced"
+        },
+        "amount_rial": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "maxLength": 19,
+          "description": "Canonical non-negative base-10 integer string in rial; must not exceed signed 64-bit maximum."
+        },
+        "currency": {
+          "const": "IRR"
+        },
+        "valid_from": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "valid_until": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "pattern": "Z$"
+        }
+      }
+    },
+    "unpriced": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "amount_rial", "currency", "valid_from", "valid_until"],
+      "properties": {
+        "status": {
+          "const": "unpriced"
+        },
+        "amount_rial": {
+          "type": "null"
+        },
+        "currency": {
+          "const": "IRR"
+        },
+        "valid_from": {
+          "type": "null"
+        },
+        "valid_until": {
+          "type": "null"
+        }
+      }
+    }
+  }
+}

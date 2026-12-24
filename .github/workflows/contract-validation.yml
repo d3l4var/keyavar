@@ -1,0 +1,36 @@
+name: Contract Validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "docs/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contract-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-contracts:
+    name: Validate OpenAPI and JSON Schema
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned validators
+        run: |
+          python -m pip install --disable-pip-version-check \
+            jsonschema==4.23.0 \
+            PyYAML==6.0.2 \
+            openapi-spec-validator==0.7.2
+      - name: Validate contracts and fixtures
+        run: python .github/scripts/validate_contracts.py
