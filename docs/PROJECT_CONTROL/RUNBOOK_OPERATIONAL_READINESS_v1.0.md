@@ -104,16 +104,34 @@ Incident flow (draft): detect → contain (revoke credential/disable integration
 
 ## 9. Operational readiness checklist (before acceptance)
 
+Markers: `[x]` met with evidence; `[~]` met in the local staging-equivalent environment, target-environment/second-operator execution still pending; `[ ]` not met.
+
 - [x] Named operational owner and support contact recorded — d3l4var (owner), 2026-12-24.
-- [ ] Product-internal runbooks exist for the touched repositories (install/upgrade/backup/restore).
-- [ ] Integration runbook procedures S-1…S-7, R-1…R-5 executed once in the target environment and recorded.
-- [ ] Credential issue/rotate/revoke demonstrated; no secret in repo/log/output.
-- [ ] Monitoring signals wired or an explicit manual watch procedure recorded.
-- [ ] Rollback demonstrated without affecting local core data.
-- [ ] Backup/restore verified for the producer store (and consumer if it holds staging/mappings).
-- [ ] Incident contact and evidence-recording procedure agreed.
+- [x] Product-internal runbooks exist for the touched repositories: Baaravar `docs/04-runbook/PARTNER_SNAPSHOT_INTEGRATION.md`; Khabavar `docs/runbooks/PARTNER_CATALOG_IMPORT.md` (incl. 429/503/500 retry behaviour and the approval crash-window note).
+- [~] Integration runbook procedures S-1…S-7, R-1…R-5 executed once and recorded: executed in the local staging-equivalent environment (KEY-DISC-003 §11, §12, §13); independent target environment + second operator pending (next gate).
+- [x] Credential issue/rotate/revoke demonstrated; no secret in repo/log/output: KEY-DISC-003 §12 drill C (revoke → `502 partner_auth_failed`; rotate → import completes) and log-capture tests (`TestPartnerLogsNeverContainTokenOrCursor`, `TestPartnerClientErrorsNeverLeakTokenOrCursor`).
+- [~] Monitoring signals wired or an explicit manual watch procedure recorded: manual procedure recorded (Khabavar runbook §5 error table; `X-Trace-Id` correlation middleware and `trace_id` in error bodies/audit, PR #17); dashboards/alerts not wired.
+- [x] Rollback demonstrated without affecting local core data: KEY-DISC-003 §12 drill E (`KH_PARTNER_ADAPTER=mock` serves imports offline while the real instance stays healthy; storefront/product data untouched).
+- [x] Backup/restore verified for the producer store and the consumer staging store: KEY-DISC-003 §12 drill D and §13 NFR-12 addenda (PostgreSQL dump/restore counts identical; SQLite online backup; bootstrap `outcome=verified`; both stacks booted against restored 10,000-item copies).
+- [x] Incident contact and evidence-recording procedure agreed: operational owner d3l4var; evidence recorded in KEY-DISC-003 with classification and sanitized results; incident flow §7.
+
+### 9.1 Second-operator dry-run pack (ready to execute; owner assigns environment and operator)
+
+The dry-run below reproduces the recorded local proof on any Linux host with Go, PostgreSQL 16 and Python 3; no secret is written into repositories or evidence. Sanitized expectations follow each numbered group; record the run as class O evidence in KEY-DISC-003 with the operator name, date, host identity and SHA of each binary.
+
+1. **Build binaries** from the accepted SHAs: Baaravar main (`3326887` or later) `go build -o baravar ./cmd/baravar`; Khabavar main (`2e33512` or later) `go build -o khabavar ./cmd/khabavar`.
+2. **Producer store:** create an empty working directory holding a copy of Baaravar `migrations/`; run `baravar migrate up --db ./baravar.db` → expect `outcome=created` for the installation identity and all migrations applied. Seed a small catalog (e.g., three products: priced, unpriced, inactive/empty-SKU) through the ordinary product/price APIs or documented seed SQL.
+3. **Consumer store:** create a PostgreSQL database `khabavar_staging`; run `KH_DB_URL=… khabavar migrate` → expect schema up to `000018`; seed one admin user with role `STORE_MANAGER`, one admin session (hashed token), one DRAFT product + ACTIVE variant and one valid cost record.
+4. **Credential:** `baravar partner-credential issue --integration khabavar --scopes catalog:read,price:read`; export `KH_BAARAVAR_PARTNER_TOKEN` only in the service environment, never in shell history or evidence.
+5. **Start services:** `baravar serve --db ./baravar.db --port 18091 --host 127.0.0.1`; `KH_ROLE=api KH_PARTNER_ADAPTER=baaravar KH_BAARAVAR_BASE_URL=http://127.0.0.1:18091 KH_HTTP_ADDR=127.0.0.1:18092 khabavar` → expect `200` on `/api/health` and `/readyz`; responses carry an `X-Trace-Id` header.
+6. **Import walkthrough:** `POST /api/v1/admin/partner-catalog/imports` (expect 201, page 1 committed) → `POST …/imports/{snapshotId}/continue` until `state` is terminal (expect `COMPLETED`, tombstone counted, quarantine 0) → `GET …/source-items` (provenance visible, `mapped_variant_id` null) → `PATCH …/source-items/{id}/mapping` with the seeded variant (expect 200) → `GET …/proposals?status=PENDING` (only active+priced items) → `POST …/proposals/{id}/decision` `{"decision":"approve"}` (expect 200, `price_record_id` present) → confirm the price record has `approved_by` NULL and the storefront price endpoint still returns 404 → `POST /api/v1/admin/price-records/{id}/approve` → storefront now returns the price.
+7. **Failure drills:** stop Baaravar → `continue` returns `502 partner_unavailable` and the run stays `IN_PROGRESS` with its cursor → restart and resume to `COMPLETED`; revoke the credential → `502 partner_auth_failed` → issue/rotate and restart → import completes; restart Khabavar between pages → state survives and no duplicates appear.
+8. **Backup/restore and rollback:** `pg_dump`/restore the consumer store and boot Khabavar against the restored copy (expect `/readyz` 200 and readable run/source-items/proposals); copy the producer SQLite store and run `baravar migrate up` on the copy (expect `outcome=verified`, identity unchanged); start a second Khabavar with `KH_PARTNER_ADAPTER=mock` (import works offline while the real instance stays healthy).
+9. **Audit and hygiene:** verify `partner.import.started/page_committed/item_mapped/proposal_decided` rows exist with the admin actor and `trace_id`; confirm no cursor or credential appears in audit payloads or service logs; delete temporary credential/token files and stop the temporary database.
+10. **Record:** append an entry to KEY-DISC-003 with operator name, host identity, SHAs, pass/fail per group, sanitized output excerpts and any deviation; failed steps are recorded with disposition, not omitted.
 
 ## 10. Change log
 
 - 2026-12-24 — Created v0.1 runbook/operational readiness draft; procedures unexecuted; no journey selected; no implementation authorized.
 - 2026-12-24 — Approved v1.0 for journey A (OD-11/OD-12/OD-13 resolved): candidate A procedures (setup, snapshot flow, credential rotation/revocation, disable/rollback) normative; operational owner recorded; procedures remain unexecuted until the dry-run; file renamed from `RUNBOOK_OPERATIONAL_READINESS_v0.1.md`.
+- 2026-12-24 — §9 checklist updated with evidence pointers ([x]/[~]/[ ] markers) after the local proof, drills and NFR measurements; §9.1 second-operator dry-run pack added for the next gate (owner still assigns environment and operator).

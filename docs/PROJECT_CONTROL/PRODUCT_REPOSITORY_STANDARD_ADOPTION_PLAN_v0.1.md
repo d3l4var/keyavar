@@ -104,3 +104,4 @@ Existing (R-class): numbered documentation tree (00…12), `11_RUNBOOK`, `12_IMP
 - 2026-12-24 — Approval race fixed (khabavar PR #19 → main `542f2c9`, migration 000018 `approval_claimed_at`, 409 proposal_in_progress, concurrent-approve PG test); DISC §12 addendum, EXEC §2.1 FR-A-16 updated.
 - 2026-12-24 — Admin mutation body cap 16 KiB → 413 (khabavar PR #20 → main `2e33512`, `TestAdminMutationsRejectOversizedBody`); approval crash-window residual risk documented; DISC §12, SEC §7.1 item 3 updated.
 - 2026-12-24 — Owner acceptance recorded (KEY-GOV-002 §3.3): WA-05 accepted, criterion 8 met; Draft PR #5 renumber policy (to 0047+); §6 settings exception list implemented (baaravar PR #12 → main `3326887`, all is_system=1 rows protected outside explicit exception list including shop profile keys).
+- 2026-12-24 — KEY-RUN-001 §9 checklist updated with local evidence markers; §9.1 second-operator dry-run pack added; EXEC §3.1 #6 note updated.

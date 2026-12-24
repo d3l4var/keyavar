@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§42 — owner acceptance recorded: WA-05 accepted, criterion 8 met; renumber policy & §6 exception list recorded; guard implemented baaravar 3326887; open: env/2nd operator/security reviewer, D7)
+- **آخرین ثبت:** 2026-12-24 (§43 — KEY-RUN-001 §9 checklist marked with local evidence + §9.1 second-operator dry-run pack added; next gate still needs owner assignment of env/operator/reviewer and D7)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -588,3 +588,10 @@
 - **Implementation — baaravar PR #12 → main `3326887`:** `settings.Service.Set` loads `is_system` and rejects every system row outside the exception list (shop profile keys added to the editable list after the guard test exposed them as is_system=1); `guard_test.go` covers currency rejection, unknown-system-key rejection, identity rejection and editable exceptions. CI green on PR #12. KEY-SPEC-BAARAVAR-ID-001 §6 amended.
 - **Keyavar docs this PR:** KEY-GOV-002 §3.2 accepted + §3.3; KEY-SPEC §6 exception bullet; KEY-EXEC-001 status + §3.1 #8 Met; traceability matrix §7; KEY-GOV-007 change log; handoff §42.
 - **Open owner actions:** assign target environment + second operator + independent security reviewer; schedule D7 interviews (KEY-DISC-004/005).
+
+## 43. Runbook checklist + second-operator dry-run pack — 2026-12-24
+
+- **KEY-RUN-001 §9** updated from an all-unchecked list to evidence-marked status (`[x]` met with evidence, `[~]` met locally with target-environment execution pending, `[ ]` not met): owner recorded, both product runbooks exist, local runbook walkthrough and drills recorded, credential lifecycle and log-hygiene tests, rollback, backup/restore (producer + consumer), incident/evidence procedure. Monitoring remains `[~]` (manual watch + trace correlation recorded; dashboards/alerts not wired).
+- **KEY-RUN-001 §9.1** added: a 10-step second-operator dry-run pack (build SHAs → migrate/seed both stores → credential → start services → import walkthrough → failure drills → backup/restore + rollback → audit/hygiene checks → evidence record requirements) so the remaining part of criterion 6 can be executed by an assigned operator without inventing steps.
+- **KEY-EXEC-001 §3.1 #6** note updated to point at §9/§9.1; KEY-GOV-007 change log; handoff §43.
+- **Still owner actions:** assign target environment + second operator + independent security reviewer; schedule D7 interviews; ensure Draft PR #5 renumbers to 0047+ before merge.
