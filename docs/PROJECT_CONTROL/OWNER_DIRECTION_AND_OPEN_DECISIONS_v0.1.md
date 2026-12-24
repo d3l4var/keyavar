@@ -64,7 +64,7 @@ Open decisions after these records: OD-14 (#6, only if B), OD-15 (#7, only if C)
 
 ## 3.2 Proposed journey-A acceptance packet — awaiting owner signature (2026-12-24)
 
-**Status: proposal only.** No owner acceptance is recorded in this section. Criterion 8 of KEY-EXEC-001 §3 requires the owner to record acceptance and the next gate; the material below is prepared so that review can be a single decision.
+**Status: accepted 2026-12-24 — see §3.3.** The proposal text below is retained as originally presented; the owner acceptance and resulting directions are recorded in §3.3.
 
 ### A. Criteria summary (detail: KEY-EXEC-001 §3.1)
 
@@ -104,6 +104,16 @@ Open decisions after these records: OD-14 (#6, only if B), OD-15 (#7, only if C)
 3. KEY-SPEC §6 identity-exception list (system keys such as UI/calendar settings).
 4. Name the target environment and second operator for the runbook walkthrough, and the independent security reviewer.
 5. Start D7 interviews (KEY-DISC-004 / KEY-DISC-005) for validation evidence.
+
+## 3.3 Owner acceptance and directions recorded — 2026-12-24
+
+Owner message on 2026-12-24 («عیب یابی کن و ادامه بده بترتیب پیشنهادات») accepted the proposal in §3.2 D and directed execution of the open items in listed order. Records:
+
+1. **WA-05 acceptance (criterion 8 of KEY-EXEC-001 §3):** journey A WA-01…WA-05 is accepted on the evidence in KEY-DISC-003 §11–§13 with criteria 1/2/3/4/5/7 met, criterion 6 partially met (local runbook walkthrough including backup/restore/rollback; independent environment and second operator pending) and criterion 8 completed by this record. The next gate covers: a persistent staging environment with an independent second-operator runbook walkthrough; D7 validation interviews; an independent security review; and the migration-renumber policy below. I-1.5 scope is extended to defect fixes found during these activities only.
+2. **Migration-renumber policy:** WA-01 (`0045_installation_identity`) and WA-02 (`0046_partner_catalog_snapshots`) remain as merged on baaravar main. Draft PR #5, which currently carries `0045`–`0049`, MUST rebase and renumber its migrations to start at `0047` before any merge; future baaravar migrations take numbers above the highest applied on main.
+3. **KEY-SPEC §6 exception list:** approved editable `is_system = 1` keys: `ui/calendar`, `ui/language`, `backup/auto_enabled`, `backup/interval_hours`, `backup/max_versions`, `general/shop_name`, `general/shop_phone`, `general/shop_address`. Every other `is_system = 1` row — including `general/currency`, `general/installation_id` and any future system key — MUST be rejected until explicitly added to this list. Implemented in baaravar PR #12 → main `3326887` (generic guard in `internal/settings`Service.Set plus extended `guard_test.go`); KEY-SPEC-BAARAVAR-ID-001 §6 amended in this same PR.
+4. **Not yet assigned (owner action):** the target environment for the independent runbook walkthrough, the second operator, and the independent security reviewer.
+5. **Not yet scheduled (owner/team action):** D7 validation interviews using KEY-DISC-004 / KEY-DISC-005; results registered in KEY-DISC-003.
 
 ## 4. Open owner decisions
 
@@ -147,3 +157,4 @@ Each open decision is tracked as a GitHub issue labelled `owner-decision` on `d3
 - 2026-12-24 — OD-17 resolved: KEY-GOV-001 approved (see its §10 approval record); issue #9 closed.
 - 2026-12-24 — §3.1 added: OD-11=A, OD-12=both segments, OD-13=A scope block, document set v1.0 approved, NFR targets approved, operational owner d3l4var, I-1.5 authorized for WA-01…WA-05; OD-14/OD-15 N/A for A (open for future B/C), OD-16 deferred; evidence-gate deviation recorded as owner risk acceptance; issues #3, #4, #5 closed.
 - 2026-12-24 — §3.2 added: proposed journey-A acceptance packet (criteria summary, covered SHAs, gaps, optional acceptance wording, open owner decisions) — awaiting owner signature; no decision recorded.
+- 2026-12-24 — §3.2 accepted via §3.3: WA-05 acceptance recorded (criterion 8), migration-renumber policy (Draft PR #5 renumbers to 0047+), KEY-SPEC §6 exception list approved and implemented (baaravar `3326887`); items 4–5 (environment/operator/reviewer, D7) remain open.

@@ -87,7 +87,7 @@ Open decisions are tracked as GitHub issues #2–#9 (label `owner-decision`); th
 1. KEY-GOV-001 approved 2026-12-24 (OD-17). Journey A selected 2026-12-24 (OD-11/OD-12/OD-13); document set v1.0 approved; I-1.5 authorized for WA-01…WA-05 (KEY-GOV-002 §3.1).
 2. Carry out the journey A work packages WA-01…WA-05 per KEY-EXEC-001 v1.0; collect customer evidence (C) during the proof as validation — guide KEY-DISC-004/005, register KEY-DISC-003; D remains the fallback if the proof fails.
 3. B and C remain hypotheses for future releases (OD-14/OD-15 open); OD-16 deferred.
-4. After the proof: fill acceptance evidence per KEY-EXEC-001 §3, then decide the next release scope.
+4. Acceptance recorded 2026-12-24 (KEY-GOV-002 §3.3): journey A WA-01…WA-05 accepted with criteria 1/2/3/4/5/7 met and 6 partially met; next gate covers persistent staging + second-operator walkthrough, D7 interviews, independent security review and renumber policy for Draft PR #5 (renumber to 0047+ before merge). §6 settings exception list approved and implemented (baaravar `3326887`).
 5. Update this matrix whenever a decision or evidence item changes; keep the continuity handoff aligned with the actual branch SHA and CI result.
 
 ## 8. Change log
@@ -97,3 +97,4 @@ Open decisions are tracked as GitHub issues #2–#9 (label `owner-decision`); th
 - 2026-12-24 — Open decisions linked to tracking issues #2–#9 (label `owner-decision`); no status changed.
 - 2026-12-24 — OD-10 and OD-17 resolved (mission charter v1.0, KEY-GOV-001 approved); issues #2 and #9 closed. OD-11…OD-16 remain open.
 - 2026-12-24 — OD-11=A, OD-12=both segments, OD-13=A scope block; document set v1.0 approved for journey A; I-1.5 authorized for WA-01…WA-05; operational owner d3l4var; OD-14/OD-15 N/A for A (open for B/C), OD-16 deferred; issues #3, #4, #5 closed (KEY-GOV-002 §3.1).
+- 2026-12-24 — Owner acceptance recorded (KEY-GOV-002 §3.3): journey A accepted, criterion 8 met; renumber policy and §6 exception list recorded; remaining owner actions: environment/operator/security reviewer and D7.

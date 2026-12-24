@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | KEY-EXEC-001 |
 | Version | 1.0 |
-| Status | **Approved for journey A** — 2026-12-24; WBS WA-01…WA-05 is active, WB/WC work packages retained for future releases |
+| Status | **Accepted for journey A** — owner acceptance 2026-12-24 (KEY-GOV-002 §3.3); WA-01…WA-05 complete on local evidence; next gate in KEY-GOV-002 §3.3; WB/WC work packages retained for future releases |
 | Date | 2026-12-24 |
 | Scope | WBS, traceability, acceptance criteria, test matrix, environments, migration/rollout/rollback for the first commercial proof |
 | Implementation authority | None |
@@ -117,7 +117,7 @@ Status is recorded honestly against what was actually executed (details in KEY-D
 | 5 | Security checklist (KEY-SEC-001 §7) complete; no secret in tree/log/output; secret scanning green | **Met (local evidence)** | KEY-SEC-001 §7.1: items 1/2/3/5/6 met with tests and CI gates (log-capture tests baaravar `3569c25`, khabavar `6cf7f29`; audit leak test khabavar `76c640a`), item 4 N/A for journey A; secret-scanning gates green on all touched repos; temporary tokens deleted. No independent security-reviewer sign-off yet |
 | 6 | Operator walkthrough from KEY-RUN-001 in target test environment; backup/restore and rollback demonstrated | **Partially met** | Local walkthrough from `PARTNER_CATALOG_IMPORT` executed including credential revoke/rotate, adapter-mock rollback, PostgreSQL + SQLite backup/restore and crash/restart (KEY-DISC-003 §12); remaining gap: independent target environment + second operator sign-off |
 | 7 | Evidence in KEY-DISC-003 with environment identity, sanitized results, named operator, classification; no claim exceeds execution | **Met** | KEY-DISC-003 §11 (+ addendum) records environment, operator d3l4var, classification O, sanitized outputs, explicit not-proven list |
-| 8 | Owner records acceptance and next gate in KEY-GOV-002/003 | **Not met** | Pending owner decision |
+| 8 | Owner records acceptance and next gate in KEY-GOV-002/003 | **Met** | Owner acceptance and next gate recorded 2026-12-24 in KEY-GOV-002 §3.3 (migration-renumber policy and §6 exception list also recorded there; environment/second operator/security reviewer and D7 remain owner actions) |
 
 ## 4. Test matrix (minimum)
 
@@ -185,3 +185,4 @@ Rollback is executed and recorded in the proof environment before the final acce
 - 2026-12-24 — NFR traceability row points to KEY-DISC-003 §12/§13 measurements and NFR-14 trace tests (khabavar `7ae7c3c`, PR #17).
 - 2026-12-24 — FR-A-06 row adds `TestPG_UnpricedOrTombstoneDropsPendingProposal`; NFR row adds NFR-13 compat test (khabavar `a270dce`, PR #18).
 - 2026-12-24 — FR-A-16 row adds approval-claim concurrency tests (khabavar `542f2c9`, PR #19, migration 000018).
+- 2026-12-24 — §3.1 #8 → Met: owner acceptance and next gate recorded in KEY-GOV-002 §3.3; document status updated to Accepted for journey A.
