@@ -3,11 +3,11 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§11 — README coverage gate added, 5 documents linked, 2 Document IDs added, live child-repo CI snapshots re-verified; D1–D7 still unanswered, no decision recorded)
+- **آخرین ثبت:** 2026-12-24 (§12 — D1/D2/D3/D4/D5/D6 applied: mission charter v1.0, PR #1 merged at `afd4f3d2`, `main` protected, schema tightened, KEY-GOV-001 approved; issues #2 and #9 closed; only D7 external evidence remains)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
-- **شاخه کاری مستندات:** `docs/ecosystem-foundation`
-- **قاعده:** تا زمان تصمیم صریح مالک، هیچ PR ادغام نشود و هیچ `main` در مخازن محصول تغییر نکند.
+- **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
+- **قاعده:** تغییر اسناد فقط از طریق PR و checkهای اجباری روی `main`؛ هر تغییر runtime یا داده در مخازن محصول فقط با تصمیم صریح مالک و پس از گیت I-1.5.
 
 ## 1. مأموریت Keyavar
 
@@ -110,11 +110,11 @@
 - Keyavar: workflow «Contract Validation» برای merge commit مربوط به head قبلی PR #1 (run `51399847596`) شکست خورد. خطای واقعی در زمان resolve ارجاع خارجی OpenAPI رخ داد: `openapi-spec-validator==0.7.2` با `validate_spec(openapi, base_uri=OPENAPI_PATH.as_uri())` نتوانست relative ref را به URI محلی تبدیل کند و `Unresolvable: ../schemas/catalog-price-snapshot-page.v1.schema.json` برگرداند. این بار مسیر فایل در مخزن درست است؛ مشکل در نحوه تأمین base URI/بارگذاری spec در validator است.
 - برای اصلاح، script به استفاده از `read_from_filename(str(OPENAPI_PATH))` و base URI برگشتی آن تغییر داده شد (commit `e58995b71ebbefb600b35c01fa8babe1ca34c0b0`). برای این commit هنوز workflow run قابل مشاهده نیست؛ بنابراین این اصلاح **تأییدنشده** است و CI را سبز اعلام نکنید.
 
-این snapshot جایگزین refresh زنده پیش از هر اقدام نیست. هیچ PRی صرفاً به‌دلیل سبز بودن CI یا Draft/mergeable بودن آماده ادغام نیست. این جدول snapshot تاریخی 2026-12-23 است؛ نتایج بعدی در [HANDOFF_SESSION_LOG_2026-12.md](HANDOFF_SESSION_LOG_2026-12.md) ثبت شده‌اند.
+این snapshot جایگزین refresh زنده پیش از هر اقدام نیست. هیچ PRی صرفاً به‌دلیل سبز بودن CI یا Draft/mergeable بودن آماده ادغام نیست. این جدول snapshot تاریخی 2026-12-23 است؛ نتایج بعدی در [HANDOFF_SESSION_LOG_2026-12.md](HANDOFF_SESSION_LOG_2026-12.md) ثبت شده‌اند. PR #1 در 2026-12-24 با merge commit `afd4f3d2ea86642628f2b25508957b804c4cab8e` ادغام شد؛ `main` اکنون کل مجموعهٔ اسناد را دارد و CI روی همان merge commit سبز است (جزئیات در §12).
 
 ## 6. مسیر جاری: Discovery و انتخاب اولین اثبات تجاری
 
-> **وضعیت فعلی: BLOCKED BY OWNER DECISION / EVIDENCE GATE.** سه گزینه A/B/C مقایسه شده‌اند، اما هیچ‌کدام هنوز با شواهد مشتری، محیط عملیاتی یا provider access کافی تأیید نشده‌اند. انتخاب مسیر با مالک است.
+> **وضعیت فعلی: BLOCKED BY EVIDENCE GATE (OD-11/OD-12).** مأموریت در 2026-12-24 تصویب شد (OD-10) و سیاست چرخه عمر نیز تأیید شد (OD-17)، اما سه گزینه A/B/C هنوز با شواهد مشتری، محیط عملیاتی یا provider access کافی تأیید نشده‌اند. انتخاب مسیر با مالک و پس از شواهد است.
 
 ### اسناد مرجع
 
@@ -144,11 +144,11 @@
 اسناد I-1.0/I-1.1، Catalog/Price Snapshot v0.2، OpenAPI/JSON Schema و Installation ID spec موجود در این شاخه صرفاً خروجی‌های ممیزی/اکتشاف فنی هستند. هیچ‌کدام به‌تنهایی نیازمندی محصول، طراحی نهایی یا مجوز پیاده‌سازی محسوب نمی‌شوند.
 
 **تا زمان تکمیل Discovery و تأیید صریح مالک، موارد زیر متوقف‌اند:**
-- تکمیل یا تثبیت قرارداد Catalog/Price Snapshot به‌عنوان طراحی نهایی؛
+- تثبیت قرارداد Catalog/Price Snapshot به‌عنوان قرارداد پیاده‌سازی (اصلاحات validation طبق D4/D5 انجام شد، اما سند همچنان design candidate است)؛
 - I-1.2 mapping/staging؛
-- API، schema، migration، plugin، adapter، credential یا deployment؛
+- API، schema، migration، plugin، adapter، credential یا deployment در محصولات؛
 - هرگونه تغییر runtime یا داده در مخازن Baaravar، Yadavar و Khabavar؛
-- merge کردن PR #1 یا هر PR فرزند.
+- merge یا تغییر هر PR در مخازن فرزند (PRهای فرزند همچنان Draft هستند).
 
 اصلاح CI در Keyavar فقط نگهداری ابزار اعتبارسنجی است و به معنی تأیید قرارداد فنی نیست.
 
@@ -234,3 +234,21 @@
 1. **Owner:** pick D1–D7 (decision packet comment 8021430969 / §9). The only repository work left that changes state is behind those decisions.
 2. **Owner/team:** D7 external evidence for OD-11/OD-12.
 3. Read-only audits are exhausted: T-0 closed (§10), README/ID hygiene enforced by CI (§11), child-repo snapshots re-verified.
+
+## 12. Owner decisions D1–D7 applied — 2026-12-24
+
+- **Basis:** owner replied «ادامه بده» to the ready-to-apply packet (PR #1 comment 8021857775) which contained the exact texts; recorded with the same pattern as the ADR Review Gate §4.1 decision. Each approval record states its basis so the owner can amend it.
+- **D1 (OD-10) — applied:** mission ratified in `ECOSYSTEM_MISSION_CHARTER_v1.0.md` §5 with wording option b+c+d (names Yadavar/Baaravar/Khabavar, both target segments, embeds OD-09 revenue direction); v0.1 wording kept in §2.3; register OD-10, matrix, Discovery Brief exit criterion 1, README and handoff §1 updated; issue #2 closed.
+- **D2 (merge) — applied:** PR #1 marked ready and merged to `main` on 2026-12-24T05:26:03Z as merge commit `afd4f3d2ea86642628f2b25508957b804c4cab8e`; branch `docs/ecosystem-foundation` kept. Docs Hygiene + Contract Validation passed on the merge commit. Merging documents grants no implementation authority.
+- **D3 (branch protection) — applied:** `main` now requires `Check documentation hygiene` and `Validate OpenAPI and JSON Schema` (strict=false), enforces admins, blocks force-push and branch deletion. Workflow path filters were removed in d6aa03d so both checks run on every PR and on pushes to `main`/`docs/**`.
+- **D4 (schema tightening) — applied:** contract v0.2 §2/§5 lines added (non-space printable ASCII identifiers; `sku` null not empty; `valid_until` not before `valid_from`); JSON Schema rejects empty `sku` and whitespace in `snapshot_id`; validator rejects reversed validity bounds; three new negative cases; local run 6 PASS exit 0.
+- **D5 (`$id`) — applied:** schema `$id` is now `urn:keyavar:schema:catalog-price-snapshot-page:v1`; OpenAPI `snapshot_id` path parameter carries the same pattern.
+- **D6 (OD-17) — applied:** KEY-GOV-001 status Approved with §10 approval record; register and matrix updated; issue #9 closed.
+- **D7 (external evidence) — open:** nothing was fabricated. OD-11/OD-12 need real customer/operator interviews and provider access recorded in `DISCOVERY_EVIDENCE_REGISTER_v0.1`. OD-11…OD-16 remain open (issues #3–#8).
+- **Follow-up:** this §12 and the post-merge handoff/status edits arrive via a follow-up PR from branch `docs/handoff-post-merge`. No Baaravar/Yadavar/Khabavar change was made; no runtime test is claimed; contract and schema remain design-only until the I-1.5 gate.
+
+### Next exact action
+
+1. **Owner/team (D7):** run `CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1` with real operators in both segments and record results in `DISCOVERY_EVIDENCE_REGISTER_v0.1`; collect provider access evidence where a marketplace is considered.
+2. **Owner:** after evidence, resolve OD-11 (journey A/B/C/D, issue #3), OD-12 (segment, issue #4), OD-13 (first-release boundary, issue #5).
+3. Documents change only through PRs; protected `main` runs both checks on every commit. Do not open another verification-only session.
