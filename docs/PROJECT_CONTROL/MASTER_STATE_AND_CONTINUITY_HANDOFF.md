@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§35 — ordered debug pass: gates green on all mains, producer idempotency concurrency probe OK, khabavar 77bf7a7 real-audit graph + mapping persistence test; no new defect; remaining owner-gated items unchanged)
+- **آخرین ثبت:** 2026-12-24 (§36 — 100k capacity run found 429 retry gap; fixed khabavar 7f76c35 (contract §8 retries); re-run 100,000 items/500 pages COMPLETED 250.5s; DISC §13, EXEC §2.1 FR-A-04/12; remaining owner-gated)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -538,3 +538,11 @@
 - **Probe 2 — consumer audit graph with real recorder:** new `TestPG_AuditGraphWithRealRecorder` (khabavar PR #15 → main `77bf7a7`, CI green) asserts mapping survives a later snapshot and the complete `partner.import.*` audit graph (`started=3`, `page_committed=3`, `failed=1`, `item_mapped=1`, `proposal_decided=1`; admin actor on every row; run-level rows NULL `entity_id` + `snapshot_id` in `new_values`; decision row carries the price record id; no cursor/credential in payloads). No defect; test strengthens FR-A-10/11/FR-A-12 evidence.
 - **Keyavar docs this PR:** KEY-DISC-003 §12 addendum + change log; KEY-EXEC-001 §2.1 FR-A-10 row; KEY-GOV-007 change log; handoff §35.
 - **Remaining (all owner-gated, unchanged):** acceptance #8 + next gate; independent env/second-operator runbook walkthrough (#6); independent security-reviewer sign-off; D7 interviews; KEY-SPEC §6 exception list; migration-renumber policy if Draft PR #5 merges.
+
+## 36. 100k capacity run, rate-limit retry fix — 2026-12-24
+
+- **Finding (ordered debug pass / NFR-08 boundary):** importing a 100,000-item catalog (501 requests) hit the producer's default rate limit (120 req/min per credential); the consumer surfaced a generic `502 partner_unavailable` without honoring `Retry-After`, stalling the run at page ≈120 (run IN_PROGRESS, cursor intact, resumable).
+- **Fix — khabavar PR #16 → main `7f76c35`:** `HTTPPartner` retries per contract §8 with budget 4 — 429 waits `Retry-After` + 0–20% crypto-rand jitter then replays (body rewound via `GetBody`); 503 waits `Retry-After` or bounded exponential backoff (1/2/4/8 s, cap 30 s); 500 only when `retryable=true`; exhausted 429 → `ErrPartnerRateLimited` → HTTP `429 partner_rate_limited` (run stays IN_PROGRESS). Unit tests for waits/bounds/jitter/recovery/mapping; runbook, ADR-ARCH-013 and OpenAPI updated. CI green on PR #16.
+- **Re-run on `7f76c35`:** 100,000 items seeded (SQLite 45.9 MB); snapshot create 3.09 s; staging import COMPLETED over 500 pages, 100,000 items, 0 quarantine, wall 250.5 s (~399 items/s) — dominated by four rate-limit windows, not processing.
+- **Keyavar docs this PR:** KEY-DISC-003 §13 addendum + change log; KEY-EXEC-001 §2.1 FR-A-12 (retry tests) and FR-A-04 (capacity boundary); KEY-GOV-007 change log; handoff §36.
+- **Remaining (owner-gated):** acceptance #8 + next gate; independent env/second-operator walkthrough (#6); independent security review; D7; KEY-SPEC §6 exceptions; migration-renumber policy (Draft PR #5 still open).

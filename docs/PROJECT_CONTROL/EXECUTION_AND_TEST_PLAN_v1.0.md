@@ -76,7 +76,7 @@ Tests cited run in the green CI of the named repository (`baaravar` main `d4c800
 | FR-A-01 | baaravar `TestSnapshotCreateHappyPathAndPagination`; keyavar `validate_contracts.py` (OpenAPI + schema); live E2E §11 steps 1–3 | Met |
 | FR-A-02 | baaravar `TestSnapshotImmutableAndConsistentRead` | Met |
 | FR-A-03 | baaravar `TestSnapshotCreateHappyPathAndPagination` (ordering), `TestCursorBindingAndTampering`; khabavar `TestValidatePageHeader`; live 3 pages §11/§12 | Met |
-| FR-A-04 | baaravar `TestRequestValidation`, `TestSnapshotLimitExceeded`; keyavar validator negative page-size case; khabavar `TestValidatePageHeader` bounds | Met |
+| FR-A-04 | baaravar `TestRequestValidation`, `TestSnapshotLimitExceeded`; keyavar validator negative page-size case; khabavar `TestValidatePageHeader` bounds; 100,000-item maximum capacity exercised locally (KEY-DISC-003 §13) | Met |
 | FR-A-05 | keyavar schema meta-validation; khabavar `TestValidateItemAcceptsValidVariants`, `TestValidateItemQuarantinesInvalid`; live pages schema-valid §11 | Met |
 | FR-A-06 | keyavar validator semantic cases (ratio, int64, IRR, validity); khabavar `TestValidateItemAcceptsValidVariants`/`QuarantinesInvalid`, `TestPG_ImportHappyPathWithMockPartner` (proposals only active+priced), `TestPG_ProposalReconcile` | Met |
 | FR-A-07 | khabavar `TestPG_OmittedItemIsNotATombstone` (`b131eba`), `TestPG_ImportHappyPathWithMockPartner` (tombstone count), drill A (failed page records no tombstone) | Met |
@@ -84,7 +84,7 @@ Tests cited run in the green CI of the named repository (`baaravar` main `d4c800
 | FR-A-09 | baaravar `TestUnauthenticatedAndScope`, `TestCredentialLifecycle`; live negatives §11 (400/401/404); drill C revoke/rotate §12 | Met |
 | FR-A-10 | khabavar `TestPG_MappingAndProposalDecision` (explicit mapping, no auto-mapping), `TestPG_AuditGraphWithRealRecorder` (mapping preserved across snapshots with real audit rows), `TestPG_ImportHappyPathWithMockPartner` (staging/provenance); ADR-ARCH-013; import writes only `catalog_*` tables | Met |
 | FR-A-11 | khabavar `TestPG_ImportQuarantineAndReplay`, `TestPG_ProposalReconcile`, `TestPG_ConcurrentContinueDoesNotInflate` (two concurrent continues → one commit, one `409 run_conflict`, no inflated counters); drills A/B §12 | Met |
-| FR-A-12 | baaravar `TestUnauthenticatedAndScope`, `TestRequestValidation`, `TestSnapshotAndCursorExpiry` (problem+json codes); khabavar `TestPG_AdminHandlers` code mapping; live negatives §11 | Met |
+| FR-A-12 | baaravar `TestUnauthenticatedAndScope`, `TestRequestValidation`, `TestSnapshotAndCursorExpiry` (problem+json codes); khabavar `TestPG_AdminHandlers` code mapping, `TestHTTPPartnerRetriesRateLimitAfterRetryAfter`/`TestHTTPPartnerRetryBoundsAndClassification`/`TestWriteImportErrRateLimited` (contract §8 retry semantics: 429 Retry-After+jitter, 503 bounded backoff, retryable-only 500, `429 partner_rate_limited`); live negatives §11 | Met |
 | FR-A-13 | baaravar `TestSnapshotAndCursorExpiry`; khabavar `TestPG_ImportExpiredSnapshotMarksFailed` | Met |
 | FR-A-14 | baaravar allow-list assertions in `TestSnapshotCreateHappyPathAndPagination` and `TestAuditEventsCompleteAndClean`; schema `additionalProperties: false` on live pages | Met |
 | FR-A-15 | baaravar `TestSnapshotAndCursorExpiry`; keyavar validator lifetime check (≥24 h) | Met |
@@ -181,3 +181,4 @@ Rollback is executed and recorded in the proof environment before the final acce
 - 2026-12-24 — Added §2.1 FR-A-01…FR-A-16 traceability matrix; NFR-09/10 measured locally (KEY-DISC-003 §13); §3.1 #2 → Met (local). khabavar `b131eba` (PR #13) adds FR-A-07 omission test.
 - 2026-12-24 — FR-A-11 row adds `TestPG_ConcurrentContinueDoesNotInflate` (khabavar `37fc89d`, PR #14) after the concurrency guard was added.
 - 2026-12-24 — FR-A-10 row adds `TestPG_AuditGraphWithRealRecorder` (khabavar `77bf7a7`, PR #15): mapping persists across snapshots and the full audit graph is asserted.
+- 2026-12-24 — FR-A-12 row adds contract §8 retry tests and FR-A-04 notes the 100,000-item capacity run (khabavar `7f76c35`, PR #16).
