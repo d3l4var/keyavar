@@ -62,6 +62,7 @@
 - [تصمیم‌نامهٔ انتخاب اولین مسیر اثبات تجاری A/B/C/D](docs/PROJECT_CONTROL/FIRST_COMMERCIAL_PROOF_JOURNEY_DECISION_BRIEF_v0.1.md)
 - [ثبت شواهد کشف — تفکیک شواهد مخزن/عملیاتی/مشتری/provider/تأیید مالک](docs/PROJECT_CONTROL/DISCOVERY_EVIDENCE_REGISTER_v0.1.md)
 - [پروتکل مصاحبه و مشاهدهٔ مشتری](docs/PROJECT_CONTROL/CUSTOMER_DISCOVERY_INTERVIEW_GUIDE_v0.1.md)
+- [قالب ثبت هر مصاحبهٔ کشف — قابل پرکردن](docs/PROJECT_CONTROL/DISCOVERY_INTERVIEW_RECORD_TEMPLATE_v0.1.md)
 - [اعتبارسنجی Khabavar به‌عنوان Reference Commerce](docs/integration/REFERENCE_COMMERCE_VALIDATION_v1.0.md)
 
 ## روش ادامهٔ توسعه

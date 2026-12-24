@@ -121,7 +121,7 @@ Do not ask to inspect a participant's private calendar or notes.
 
 ## 6. Evidence record template
 
-Create one record per interview/observation. Use a pseudonymous participant code.
+Create one record per interview/observation. Use a pseudonymous participant code. A standalone fill-in copy of this table (with a recruitment tracker, consent block and evidence-register transfer checklist) is `DISCOVERY_INTERVIEW_RECORD_TEMPLATE_v0.1.md` (KEY-DISC-005); if the two ever differ, this guide governs.
 
 | Field | Record |
 |---|---|
