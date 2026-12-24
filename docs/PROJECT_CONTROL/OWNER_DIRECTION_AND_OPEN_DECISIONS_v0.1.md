@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | KEY-GOV-002 |
 | Version | 0.1 |
-| Status | Draft — factual capture of owner-provided direction; formal mission/scope approval pending |
+| Status | Draft register — factual capture of owner-provided direction; OD-10 and OD-17 resolved 2026-12-24; scope, journey and segment still pending |
 | Date | 2026-12-23 |
 | Scope | Ecosystem direction, product roles, sequencing and unresolved owner decisions |
 | Implementation authority | None |

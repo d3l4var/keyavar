@@ -11,6 +11,8 @@
 | Code changes performed | None |
 | Child repositories written | None |
 
+**Later status (2026-12-24):** Keyavar PR #1 was merged as `afd4f3d2`; `main` now holds the ecosystem documents and the two CI checks. Statements below about Keyavar's default branch being nearly empty describe the 2026-12-23 snapshot and are kept as recorded. Product-repository findings were re-verified read-only on 2026-12-24 and are unchanged (Baaravar main `1166fce1` clean, PR #5/#6 green; Yadavar main `0aa2da8a` green; Khabavar main `5078b1c0` checks skipped and PR #5 `openapi-validate` + `security` failing).
+
 ## 1. Executive summary
 
 The three product repositories have meaningful and distinct existing implementations. They are not at the same maturity or documentation freshness level. The most important governance issue is that several relevant changes and integration plans exist only in open Draft PRs, not in the default branches. A repository's default branch must therefore not be treated as equivalent to its most advanced development branch.
