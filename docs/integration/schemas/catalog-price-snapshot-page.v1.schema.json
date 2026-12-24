@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/d3l4var/keyavar/blob/main/docs/integration/schemas/catalog-price-snapshot-page.v1.schema.json",
+  "$id": "urn:keyavar:schema:catalog-price-snapshot-page:v1",
   "title": "Baaravar Catalog and Price Snapshot Page",
   "description": "Read-only, immutable page in a versioned Baaravar-to-Commerce catalog and price snapshot. Design-only until the I-1.5 implementation gate.",
   "type": "object",
@@ -26,7 +26,8 @@
       "type": "string",
       "minLength": 16,
       "maxLength": 128,
-      "description": "Opaque, non-authorizing snapshot identifier."
+      "pattern": "^[!-~]+$",
+      "description": "Opaque, non-authorizing snapshot identifier; non-space printable ASCII."
     },
     "source_system": {
       "const": "baaravar"
@@ -139,7 +140,9 @@
         },
         "sku": {
           "type": ["string", "null"],
-          "maxLength": 128
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Null when the source has no SKU; empty string is not allowed."
         },
         "product_name": {
           "type": "string",

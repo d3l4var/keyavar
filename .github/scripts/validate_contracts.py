@@ -86,6 +86,18 @@ def main() -> None:
     invalid_short_life["expires_at"] = "2026-12-23T11:00:00Z"
     assert_semantic_rejection(invalid_short_life, "snapshot expiring before it is generated")
 
+    invalid_empty_sku = copy.deepcopy(fixture)
+    invalid_empty_sku["items"][0]["sku"] = ""
+    assert_rejected(validator, invalid_empty_sku, "empty sku string")
+
+    invalid_snapshot_ws = copy.deepcopy(fixture)
+    invalid_snapshot_ws["snapshot_id"] = "snapshot id with spaces!"
+    assert_rejected(validator, invalid_snapshot_ws, "snapshot_id containing whitespace")
+
+    invalid_validity = copy.deepcopy(fixture)
+    invalid_validity["items"][0]["price"]["valid_until"] = "2026-12-22T00:00:00Z"
+    assert_semantic_rejection(invalid_validity, "valid_until preceding valid_from")
+
     assert openapi.get("openapi") == "3.1.0", "OpenAPI document must use 3.1.0"
     openapi_for_validation = copy.deepcopy(openapi)
     schema_ref_count = replace_external_schema_refs(openapi_for_validation)
@@ -107,7 +119,7 @@ def main() -> None:
 
     print("PASS: JSON Schema meta-validation")
     print("PASS: valid snapshot fixture")
-    print("PASS: page-size, unique-identity, reduced-ratio, int64, and snapshot-lifetime semantic checks")
+    print("PASS: page-size, unique-identity, reduced-ratio, int64, snapshot-lifetime and validity-order semantic checks")
     print("PASS: JSON Schema negative cases")
     print("PASS: OpenAPI 3.1 validation with locally bundled external schema")
     print("PASS: OpenAPI external schema reference path and count")
@@ -171,6 +183,9 @@ def assert_snapshot_semantics(instance: dict) -> None:
             amount = int(price["amount_rial"])
             if amount > INT64_MAX:
                 raise ValueError("rial amount exceeds signed 64-bit range")
+            if price["valid_from"] is not None and price["valid_until"] is not None:
+                if parse_utc_z(price["valid_until"]) < parse_utc_z(price["valid_from"]):
+                    raise ValueError("valid_until precedes valid_from")
 
 
 def assert_semantic_rejection(instance: dict, label: str) -> None:

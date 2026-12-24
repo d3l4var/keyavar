@@ -136,6 +136,7 @@ paths:
             type: string
             minLength: 16
             maxLength: 128
+            pattern: '^[!-~]+$'
         - name: cursor
           in: query
           required: true

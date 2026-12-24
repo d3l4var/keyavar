@@ -30,6 +30,7 @@ The terms MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY are normative.
 - Removing or changing the meaning/type of a field requires a new major contract version.
 - Additive optional fields may be introduced without changing the major version.
 - Monetary amounts are integer rial. The currency code is \`IRR\`. No Toman conversion or floating-point amount is permitted.
+- Identifiers and timestamps MUST be non-space printable ASCII (0x21–0x7E); \`snapshot_id\` MUST NOT contain whitespace.
 - Product/unit conversion is an exact positive rational pair; labels are not evidence of dimensional equivalence.
 
 ## 3. Identity and ownership
@@ -94,7 +95,7 @@ Each snapshot item represents one source product-unit pair.
 
 Required identity and descriptive fields:
 - \`source_product_id\`, \`source_product_unit_id\`, \`source_unit_id\`
-- \`product_name\`, \`unit_name\`, \`sku\` (nullable where source data is absent)
+- \`product_name\`, \`unit_name\`, \`sku\` (nullable where source data is absent; \`sku\` MUST be \`null\`, never an empty string, when absent)
 - \`item_state\`: \`active\` or \`inactive\`
 - \`factor_numerator\`, \`factor_denominator\`: positive integers relative to the product base unit; base unit is exactly 1/1
 - \`source_updated_at\`
@@ -103,7 +104,7 @@ Price is represented as an object:
 - \`price.status\`: \`priced\` or \`unpriced\`
 - \`price.amount_rial\`: non-negative integer when priced; null when unpriced
 - \`price.currency\`: \`IRR\`
-- \`price.valid_from\` and \`price.valid_until\`: UTC timestamps or null when no validity bound is recorded
+- \`price.valid_from\` and \`price.valid_until\`: UTC timestamps or null when no validity bound is recorded; when both are present, \`valid_until\` MUST NOT precede \`valid_from\`
 
 A consumer MUST NOT infer a price from purchase cost, margin, another unit, another currency, or a stale storefront price. An unpriced item may be mapped but MUST NOT create a publishable price proposal. Price proposals remain staging records until Khabavar's own approval workflow accepts them.
 
@@ -214,3 +215,4 @@ The v0.1 contract remains available as the initial decision record. This v0.2 se
 
 - 2026-12-23 — Initial v0.2 design candidate (supersedes v0.1 for design detail).
 - 2026-12-24 — Validation-gap corrections with no design change: enforce the §2 UTC-`Z` timestamp requirement in the JSON Schema, enforce the §4.3 24-hour minimum snapshot lifetime as a semantic check in the CI validator, and align the §4.4 `Idempotency-Key` charset wording with the OpenAPI pattern (0x21–0x7E).
+- 2026-12-24 — Schema tightened to match §2/§5 (owner decision D4): `snapshot_id` restricted to non-space printable ASCII, `sku` must be null rather than empty, and `valid_until` before `valid_from` is rejected by the validator; schema `$id` moved to the stable URN `urn:keyavar:schema:catalog-price-snapshot-page:v1` (owner decision D5).
