@@ -88,7 +88,7 @@ Tests cited run in the green CI of the named repository (`baaravar` main `d4c800
 | FR-A-13 | baaravar `TestSnapshotAndCursorExpiry`; khabavar `TestPG_ImportExpiredSnapshotMarksFailed` | Met |
 | FR-A-14 | baaravar allow-list assertions in `TestSnapshotCreateHappyPathAndPagination` and `TestAuditEventsCompleteAndClean`; schema `additionalProperties: false` on live pages | Met |
 | FR-A-15 | baaravar `TestSnapshotAndCursorExpiry`; keyavar validator lifetime check (≥24 h) | Met |
-| FR-A-16 | khabavar `TestPG_MappingAndProposalDecision` (PENDING price record, `approved_by` NULL), live §11 steps 7–10 (storefront 404 before pricing approval, visible after) | Met |
+| FR-A-16 | khabavar `TestPG_MappingAndProposalDecision` (PENDING price record, `approved_by` NULL), `TestPG_ConcurrentApproveCreatesSinglePriceRecord` + `TestPG_ProposalClaimLifecycle` (single price record under concurrent approval; 409 `proposal_in_progress`), live §11 steps 7–10 (storefront 404 before pricing approval, visible after) | Met |
 
 
 ## 3. Acceptance criteria (exit criteria for the first proof)
@@ -184,3 +184,4 @@ Rollback is executed and recorded in the proof environment before the final acce
 - 2026-12-24 — FR-A-12 row adds contract §8 retry tests and FR-A-04 notes the 100,000-item capacity run (khabavar `7f76c35`, PR #16).
 - 2026-12-24 — NFR traceability row points to KEY-DISC-003 §12/§13 measurements and NFR-14 trace tests (khabavar `7ae7c3c`, PR #17).
 - 2026-12-24 — FR-A-06 row adds `TestPG_UnpricedOrTombstoneDropsPendingProposal`; NFR row adds NFR-13 compat test (khabavar `a270dce`, PR #18).
+- 2026-12-24 — FR-A-16 row adds approval-claim concurrency tests (khabavar `542f2c9`, PR #19, migration 000018).
