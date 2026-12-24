@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | KEY-GOV-001 |
 | Version | 1.0 |
-| Status | Proposed governance baseline — requires owner approval |
+| Status | **Approved by owner 2026-12-24** (OD-17 resolved; see §10 approval record) |
 | Applies to | Keyavar and every product/integration workstream coordinated by Keyavar |
 
 ## 1. Governing rule
@@ -146,3 +146,15 @@ The current priority is to validate the Keyavar mission and ecosystem goals, inv
 - Are we designing only what the requirements justify?
 - Can another engineer implement, test, deploy and recover it using the documents?
 - What evidence will prove success in real operation?
+
+## 10. Approval record
+
+| Field | Value |
+|---|---|
+| Decision | OD-17 resolved — this lifecycle and document-gate policy is approved |
+| Date | 2026-12-24 |
+| Owner | d3l4var |
+| Decision statement | The development lifecycle and documentation-gate policy in this document (v1.0) is approved as the governing process for Keyavar and every product/integration workstream coordinated by Keyavar. |
+| Basis | Owner replied «ادامه بده» to the ready-to-apply packet (PR #1 comment 8021857775) which specified this approval text and recommended D6=yes; recorded with the same pattern as the ADR Review Gate §4.1 decision. Amendable on request. |
+
+Approval of this policy does not authorize any implementation, merge of a product-repository PR, contract finalization or child-repository write; those remain behind their own gates (see §5, §7).
