@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§17 — candidate A publication-side evidence recorded: Khabavar review gate DRAFT→DATA_REVIEW→APPROVED→PUBLISHED with editorial publish gate; no import provenance/staging tables yet; journey brief evidence pointer added)
+- **آخرین ثبت:** 2026-12-24 (§18 — SAD v0.1 (KEY-ARCH-003) and Document Pack Register (KEY-GOV-006) drafted per owner's document-pack sequence; scope-dependent docs still need OD-11…OD-13; no implementation authorization)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -322,3 +322,17 @@
 1. **Owner/team (D7):** real customer/operator interviews using guide §11 and template KEY-DISC-005 — nothing in the repositories can replace it.
 2. **Owner:** after evidence, resolve OD-11…OD-13 (issues #3–#5); confirm marketplace access with a real seller account before OD-14.
 3. Repository evidence now covers all three candidates at the recorded SHAs (A: Baaravar+ Khabavar publication gate; B: no adapter + Basalam/Digikala docs scan; C: Yadavar discovery subsystem). Further internal audit would add diminishing value.
+
+## 18. SAD v0.1 and Document Pack Register drafted — 2026-12-24
+
+- **Owner direction (2026-12-24):** complete the SAD, initial documents, development documents, execution documents and runbooks, then start development. This session started that document pack.
+- **`SOFTWARE_ARCHITECTURE_DOCUMENT_v0.1.md` (KEY-ARCH-003)** created as the Draft SAD: drivers D-1…D-7, system context, verified current-state architecture of Baaravar/Khabavar/Yadavar at the recorded SHAs, proposed target architecture (logical blocks, integration styles, data-ownership matrix), cross-cutting NFR baseline (explicit performance numbers marked TBD pending the brief), failure/consistency model, security/authorization architecture, deployment topology, decisions table, open decisions (OD-11…OD-16), risks and change log. Supersedes KEY-ARCH-001 where they differ; itself needs owner review before becoming approved.
+- **`DOCUMENT_PACK_REGISTER_v0.1.md` (KEY-GOV-006)** created: maps every KEY-GOV-001 lifecycle stage to existing documents, drafts and missing artifacts, with the blockers (OD-11/OD-12/OD-13 for the Initial Product Brief and everything downstream; I-1.5 owner gate for implementation). Also records the owner's target sequence and the two constraints that remain (scope-dependent brief; I-1.5 authorization).
+- Both linked from README and added to the Docs Hygiene required-files list; `handoff` header updated. Delivered via branch `docs/sad-and-doc-register` + PR; checks green; merged to `main`. No owner decision recorded, no child-repository change, no runtime claim.
+- **Honest status of the gates:** the SAD and register are Drafts. The Initial Product Brief, requirements/NFR, execution/test docs and runbooks are scope-dependent and cannot be approved before OD-11 (journey), OD-12 (segment) and OD-13 (first-release boundary); they can be drafted with explicit placeholders. Starting development still needs the I-1.5 authorization gate in KEY-GOV-001.
+
+### Next exact action
+
+1. **Next drafting step (can proceed with placeholders):** Initial Product Brief skeleton, requirements/NFR spec, execution/test document framework and runbook framework — each section tagged where OD-11…OD-13 must be filled in.
+2. **Owner:** resolve OD-11…OD-13 (issues #3–#5) after or alongside drafting; D7 external evidence still required for the journey choice.
+3. Keep documents going through branch + PR; `main` remains protected with both checks.

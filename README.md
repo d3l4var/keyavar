@@ -35,11 +35,13 @@
 - [منشور مأموریت اکوسیستم — v1.0؛ تصویب‌شده 2026-12-24 (OD-10)](docs/PROJECT_CONTROL/ECOSYSTEM_MISSION_CHARTER_v1.0.md)
 - [ثبت جهت‌گیری مالک و تصمیم‌های باز اکوسیستم](docs/PROJECT_CONTROL/OWNER_DIRECTION_AND_OPEN_DECISIONS_v0.1.md)
 - [ماتریس ردیابی جهت‌گیری مالک، شواهد و گیت‌ها](docs/PROJECT_CONTROL/OWNER_DIRECTION_TRACEABILITY_MATRIX_v0.1.md)
+- [ثبت بستهٔ اسناد (Document Pack Register) — پوشش گیت‌های چرخه عمر](docs/PROJECT_CONTROL/DOCUMENT_PACK_REGISTER_v0.1.md)
 - [چرخه عمر توسعه و گیت‌های مستندسازی](docs/PROJECT_CONTROL/DEVELOPMENT_LIFECYCLE_AND_DOCUMENT_GATES_v1.0.md)
 - [ممیزی فقط‌خواندنی وضعیت چهار مخزن](docs/audits/REPOSITORY_BASELINE_AUDIT_2026-12-23.md)
 
 ## اسناد مرجع
 - [معماری کلان اکوسیستم](docs/architecture/ECOSYSTEM_ARCHITECTURE_v1.0.md)
+- [سند معماری نرم‌افزار — SAD v0.1 (پیش‌نویس)](docs/architecture/SOFTWARE_ARCHITECTURE_DOCUMENT_v0.1.md)
 - [مرزبندی محصولات و Entitlements](docs/architecture/PRODUCT_BOUNDARIES_AND_ENTITLEMENTS_v1.0.md)
 - [قراردادهای یکپارچگی](docs/integration/PRODUCT_INTEGRATION_CONTRACTS_v1.0.md)
 - [قرارداد اولیه Catalog/Price Snapshot v0.1](docs/integration/CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.1.md)
