@@ -3,7 +3,7 @@
 > این سند نقطهٔ بازیابی و ادامهٔ کار اکوسیستم است. در شروع هر نشست توسعه، ابتدا این سند و سپس اسناد ارجاع‌شده را بخوانید. هیچ تصمیم یا وضعیت مهمی نباید فقط در تاریخچهٔ گفتگو باقی بماند.
 
 - **نسخه سند:** 1.0
-- **آخرین ثبت:** 2026-12-24 (§20 — development/design drafts added: KEY-REQ-001 requirements & NFR, KEY-SEC-001 security & privacy, KEY-FAIL-001 failure & replay; execution/test docs and runbooks remain; no journey selected)
+- **آخرین ثبت:** 2026-12-24 (§21 — execution/test plan (KEY-EXEC-001) and runbook/operational readiness (KEY-RUN-001) drafted; draft exists for every lifecycle stage; activation needs OD-11…OD-13 + evidence + I-1.5 gate)
 - **وضعیت:** Living document — state, blockers and next action only. Session history goes to the session-log file, not here.
 - **مخزن مرجع:** `d3l4var/keyavar`
 - **شاخه کاری مستندات:** `main` (PR #1 در 2026-12-24 ادغام شد؛ تغییرات بعدی از طریق شاخه + PR)
@@ -365,3 +365,16 @@
 1. **Next drafting step:** execution/test documents framework, then runbook framework — both scope-conditional until OD-11…OD-13.
 2. **Owner:** resolve OD-11…OD-13 (issues #3–#5); D7 evidence still needed for a justified journey choice.
 3. Implementation stays behind the I-1.5 gate in KEY-GOV-001.
+
+## 21. Execution/test plan and runbook drafted — document pack complete — 2026-12-24
+
+- `EXECUTION_AND_TEST_PLAN_v0.1.md` (KEY-EXEC-001): common WBS (W-00…W-05) and per-candidate WBS (WA-01…WA-05 including the Baaravar installation-ID PR and the Khabavar provenance/staging PR; WB-01…WB-04; WC-01…WC-05), requirement→test→evidence traceability, acceptance criteria (8 exit conditions incl. evidence classing, security checklist, operator walkthrough), minimum test matrix (unit, contract, integration, E2E, failure, security, operational, manual), environments and data rules, migration/rollout/rollback per candidate, roles.
+- `RUNBOOK_OPERATIONAL_READINESS_v0.1.md` (KEY-RUN-001): ownership split (product-internal vs integration), prerequisites, setup S-1…S-7, snapshot operating flow, credential rotation/revocation, campaign delivery operations, monitoring signals, incident flow, disable/rollback R-1…R-5, operational readiness checklist. Notes that a named operational/support owner is still TBD by the owner.
+- KEY-GOV-006 updated: §4 and gap table now show a draft for every lifecycle stage except the I-1.5 implementation-authorization record; README and required-files gate updated; handoff header bumped.
+- Delivered via branch `docs/execution-runbook` + PR; both checks green; merged to `main`. No journey selected; nothing executed or implemented; performance targets, activation of one candidate block and the I-1.5 gate remain.
+
+### Next exact action
+
+1. **Document pack status:** every KEY-GOV-001 artifact now has at least a Draft. To move from Draft to Approved: OD-11/OD-12/OD-13 (issues #3–#5), fill TBD NFR targets for the chosen scope, then owner approval of the document set.
+2. **Owner/team (D7):** real customer/operator interviews (guide §11 + KEY-DISC-005) and provider access evidence — the only input no document can supply.
+3. **Then:** I-1.5 implementation authorization record, and implementation PRs in the product repositories per KEY-EXEC-001 WBS.

@@ -56,6 +56,8 @@
 | Requirements & NFR specification | `REQUIREMENTS_AND_NFR_SPEC_v0.1.md` (KEY-REQ-001) | **Draft 2026-12-24** — per-candidate requirement sets, NFR baseline with TBD targets |
 | Security & privacy design addendum | `SECURITY_PRIVACY_DESIGN_v0.1.md` (KEY-SEC-001) | **Draft 2026-12-24** — threats, authN/Z, secrets, privacy/consent, audit |
 | Failure & replay design addendum | `FAILURE_REPLAY_DESIGN_v0.1.md` (KEY-FAIL-001) | **Draft 2026-12-24** — failure taxonomy, retries, reconciliation, rollback |
+| Execution & test plan (WBS, traceability, tests, environments, rollout/rollback) | `EXECUTION_AND_TEST_PLAN_v0.1.md` (KEY-EXEC-001) | **Draft 2026-12-24** — per-candidate WBS, test matrix, acceptance, environments |
+| Runbook & operational readiness | `RUNBOOK_OPERATIONAL_READINESS_v0.1.md` (KEY-RUN-001) | **Draft 2026-12-24** — setup, credential rotation/revocation, monitoring, disable/rollback |
 
 ## 5. Audits
 
@@ -73,8 +75,8 @@
 | Development/design documents | Per-journey security/privacy design addendum | **Draft 2026-12-24** — `SECURITY_PRIVACY_DESIGN_v0.1.md` (KEY-SEC-001) | Threat table and controls; per-journey acceptance pending OD-11 |
 | Development/design documents | Per-journey failure/replay design addendum | **Draft 2026-12-24** — `FAILURE_REPLAY_DESIGN_v0.1.md` (KEY-FAIL-001) | Failure matrices per candidate; test execution in the test documents |
 | Development/design documents | Product-level test strategy per product | **Missing** | product repositories own their test plans; Keyavar records the acceptance criteria |
-| Execution/test documents | WBS, traceability, acceptance criteria, test matrix, environments, migration/rollout/rollback | **Missing** | OD-11/OD-13 |
-| Runbook/operational readiness | Setup, deploy/upgrade, monitoring, recovery/support, credential rotation/revocation | **Missing** (per journey) | OD-11/OD-13; product repos have partial runbooks |
+| Execution/test documents | WBS, traceability, acceptance criteria, test matrix, environments, migration/rollout/rollback | **Draft 2026-12-24** — `EXECUTION_AND_TEST_PLAN_v0.1.md` (KEY-EXEC-001) | Per-candidate WBS/tests; activation and execution blocked on OD-11/OD-13 and I-1.5 |
+| Runbook/operational readiness | Setup, deploy/upgrade, monitoring, recovery/support, credential rotation/revocation | **Draft 2026-12-24** — `RUNBOOK_OPERATIONAL_READINESS_v0.1.md` (KEY-RUN-001) | Integration procedures drafted (unexecuted); product-internal runbooks live in each product repo; named operational owner still TBD |
 | Implementation/release | Implementation authorization (I-1.5 gate) and Definition of Ready | **Missing** | owner gate after the above documents are approved |
 
 ## 7. Reading order for the path to development
@@ -98,3 +100,4 @@ The owner's stated direction (2026-12-24) is: complete the SAD, initial document
 - 2026-12-24 — Created v0.1 as the document-pack coverage map; SAD v0.1 (KEY-ARCH-003) added and listed.
 - 2026-12-24 — Initial Product Brief v0.1 (KEY-PROD-001) drafted as a scope-conditional document; §3.1 and the gap table updated.
 - 2026-12-24 — Development/design drafts added: requirements & NFR spec (KEY-REQ-001), security & privacy design (KEY-SEC-001), failure & replay design (KEY-FAIL-001); gap table updated. Execution/test documents and runbooks remain.
+- 2026-12-24 — Execution/test plan (KEY-EXEC-001) and runbook/operational readiness (KEY-RUN-001) drafts added; the document pack now has a draft for every lifecycle stage. Only activation (OD-11…OD-13), execution (evidence, tests, runbook dry-run) and the I-1.5 implementation gate remain.
