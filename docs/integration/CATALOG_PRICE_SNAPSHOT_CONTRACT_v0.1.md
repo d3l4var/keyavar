@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed read-only contract; not implemented |
+| Status | Superseded by v0.2 for design detail; retained as the initial decision record (not implemented) |
 | Date | 2026-12-23 |
 | Scope | Baaravar → Khabavar catalog and price proposal projection |
 | Audit evidence | [Baaravar I-1.0 currency/unit/identity audit](../audits/BAARAVAR_I-1.0_CURRENCY_UNIT_INSTALLATION_AUDIT.md) |

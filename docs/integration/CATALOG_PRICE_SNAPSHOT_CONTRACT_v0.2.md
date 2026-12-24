@@ -81,7 +81,7 @@ A database-consistent source read MUST be used while materializing the snapshot.
 
 ### 4.4 Idempotent creation
 
-Every create request MUST include an \`Idempotency-Key\` header (1–128 printable ASCII characters).
+Every create request MUST include an \`Idempotency-Key\` header (1–128 printable ASCII characters excluding space, i.e. bytes 0x21–0x7E; the OpenAPI schema enforces the same range).
 
 - Same key + same authenticated principal + same canonical request body returns the original snapshot; the replay response MUST include \`Idempotency-Replayed: true\`.
 - Same key with a different canonical request body returns \`409 idempotency_conflict\`.
@@ -209,3 +209,8 @@ No stock/availability guarantee, reservation, order ingestion, marketplace publi
 This document set defines intended behavior only. It does not prove that either product currently exposes these endpoints, stores snapshots, issues partner credentials, or passes the acceptance tests. The Installation ID ADR was accepted with clarifications on 2026-12-23, but Baaravar implementation and its tests remain a hard prerequisite for runtime use of \`source_instance_id\`.
 
 The v0.1 contract remains available as the initial decision record. This v0.2 set is a conditional I-1.1 design candidate. It must not be treated as the selected journey or an approved implementation contract unless A is explicitly selected and the applicable product/design gates are approved.
+
+## 13. Revision history
+
+- 2026-12-23 — Initial v0.2 design candidate (supersedes v0.1 for design detail).
+- 2026-12-24 — Validation-gap corrections with no design change: enforce the §2 UTC-`Z` timestamp requirement in the JSON Schema, enforce the §4.3 24-hour minimum snapshot lifetime as a semantic check in the CI validator, and align the §4.4 `Idempotency-Key` charset wording with the OpenAPI pattern (0x21–0x7E).

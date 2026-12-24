@@ -36,7 +36,7 @@ paths:
         - name: Idempotency-Key
           in: header
           required: true
-          description: 1–128 printable ASCII characters; same key and same canonical body replay the original snapshot.
+          description: 1–128 non-space printable ASCII characters (0x21–0x7E); same key and same canonical body replay the original snapshot.
           schema:
             type: string
             minLength: 1
