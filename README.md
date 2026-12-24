@@ -32,6 +32,7 @@
 8. هیچ محصولی مستقیماً پایگاه داده محصول دیگر را نمی‌خواند یا تغییر نمی‌دهد.
 
 ## حاکمیت چرخه توسعه
+- [منشور مأموریت اکوسیستم — پیش‌نویس؛ گیت تصویب OD-10](docs/PROJECT_CONTROL/ECOSYSTEM_MISSION_CHARTER_v0.1.md)
 - [ثبت جهت‌گیری مالک و تصمیم‌های باز اکوسیستم](docs/PROJECT_CONTROL/OWNER_DIRECTION_AND_OPEN_DECISIONS_v0.1.md)
 - [ماتریس ردیابی جهت‌گیری مالک، شواهد و گیت‌ها](docs/PROJECT_CONTROL/OWNER_DIRECTION_TRACEABILITY_MATRIX_v0.1.md)
 - [چرخه عمر توسعه و گیت‌های مستندسازی](docs/PROJECT_CONTROL/DEVELOPMENT_LIFECYCLE_AND_DOCUMENT_GATES_v1.0.md)
