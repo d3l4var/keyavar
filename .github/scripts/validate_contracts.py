@@ -34,6 +34,16 @@ def main() -> None:
 
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
+
+    # WA-04 fixture matrix: every examples/*.valid.json must satisfy schema + semantics.
+    fixtures = sorted(FIXTURE_PATH.parent.glob("*.valid.json"))
+    assert fixtures, "no valid fixture files found in examples/"
+    for fpath in fixtures:
+        loaded = json.loads(fpath.read_text(encoding="utf-8"))
+        validator.validate(loaded)
+        assert_snapshot_semantics(loaded)
+    assert FIXTURE_PATH in fixtures, "canonical fixture file missing"
+
     validator.validate(fixture)
     assert_snapshot_semantics(fixture)
 
@@ -98,6 +108,61 @@ def main() -> None:
     invalid_validity["items"][0]["price"]["valid_until"] = "2026-12-22T00:00:00Z"
     assert_semantic_rejection(invalid_validity, "valid_until preceding valid_from")
 
+    # --- WA-04 extended negative matrix ---
+    invalid_unpriced_amount = copy.deepcopy(fixture)
+    invalid_unpriced_amount["items"][1]["price"] = {
+        "status": "unpriced",
+        "amount_rial": "1000",
+        "currency": "IRR",
+        "valid_from": None,
+        "valid_until": None,
+    }
+    assert_rejected(validator, invalid_unpriced_amount, "unpriced price with an amount")
+
+    invalid_priced_null = copy.deepcopy(fixture)
+    invalid_priced_null["items"][0]["price"]["amount_rial"] = None
+    assert_rejected(validator, invalid_priced_null, "priced price with null amount")
+
+    invalid_active_deactivated = copy.deepcopy(fixture)
+    invalid_active_deactivated["items"][0]["deactivated_at"] = "2026-12-23T10:00:00Z"
+    assert_rejected(validator, invalid_active_deactivated, "active item with deactivated_at")
+
+    invalid_item_state = copy.deepcopy(fixture)
+    invalid_item_state["items"][0]["item_state"] = "archived"
+    assert_rejected(validator, invalid_item_state, "unknown item_state enum")
+
+    invalid_factor_leading_zero = copy.deepcopy(fixture)
+    invalid_factor_leading_zero["items"][0]["factor_numerator"] = "01"
+    assert_rejected(validator, invalid_factor_leading_zero, "factor with leading zero")
+
+    invalid_amount_leading_zero = copy.deepcopy(fixture)
+    invalid_amount_leading_zero["items"][0]["price"]["amount_rial"] = "0125"
+    assert_rejected(validator, invalid_amount_leading_zero, "amount with leading zero")
+
+    invalid_cursor_terminal = copy.deepcopy(fixture)
+    invalid_cursor_terminal["next_cursor"] = "cur-should-be-null"
+    assert_rejected(validator, invalid_cursor_terminal, "cursor present on terminal page")
+
+    invalid_long_sku = copy.deepcopy(fixture)
+    invalid_long_sku["items"][0]["sku"] = "S" * 129
+    assert_rejected(validator, invalid_long_sku, "sku longer than 128 characters")
+
+    invalid_unknown_field = copy.deepcopy(fixture)
+    invalid_unknown_field["items"][0]["purchase_cost"] = "100"
+    assert_rejected(validator, invalid_unknown_field, "unknown item field (cost leak)")
+
+    invalid_short_snapshot = copy.deepcopy(fixture)
+    invalid_short_snapshot["snapshot_id"] = "snap-1"
+    assert_rejected(validator, invalid_short_snapshot, "snapshot_id shorter than 16 characters")
+
+    invalid_unit_name_empty = copy.deepcopy(fixture)
+    invalid_unit_name_empty["items"][0]["unit_name"] = ""
+    assert_rejected(validator, invalid_unit_name_empty, "empty unit_name")
+
+    invalid_source_instance_upper = copy.deepcopy(fixture)
+    invalid_source_instance_upper["source_instance_id"] = "AAAAAAA0-0000-4000-8000-00000000000A"
+    assert_rejected(validator, invalid_source_instance_upper, "uppercase installation identity")
+
     assert openapi.get("openapi") == "3.1.0", "OpenAPI document must use 3.1.0"
     openapi_for_validation = copy.deepcopy(openapi)
     schema_ref_count = replace_external_schema_refs(openapi_for_validation)
@@ -118,9 +183,9 @@ def main() -> None:
     assert referenced_schema.is_file(), "OpenAPI external JSON Schema reference is missing"
 
     print("PASS: JSON Schema meta-validation")
-    print("PASS: valid snapshot fixture")
+    print("PASS: valid snapshot fixtures (matrix: %d file(s))" % len(fixtures))
     print("PASS: page-size, unique-identity, reduced-ratio, int64, snapshot-lifetime and validity-order semantic checks")
-    print("PASS: JSON Schema negative cases")
+    print("PASS: JSON Schema negative cases (WA-04 matrix)")
     print("PASS: OpenAPI 3.1 validation with locally bundled external schema")
     print("PASS: OpenAPI external schema reference path and count")
 
