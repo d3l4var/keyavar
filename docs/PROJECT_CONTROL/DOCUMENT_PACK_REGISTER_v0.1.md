@@ -53,6 +53,9 @@
 | Installation ID implementation spec | `BAARAVAR_INSTALLATION_ID_IMPLEMENTATION_SPEC_v0.1.md` (KEY-SPEC-BAARAVAR-ID-001) | Accepted basis; T-0 closed |
 | Product integration contracts | `PRODUCT_INTEGRATION_CONTRACTS_v1.0.md` (KEY-INT-001) | Proposed design |
 | Catalog/Price Snapshot contract v0.2 + OpenAPI + JSON Schema | `CATALOG_PRICE_SNAPSHOT_CONTRACT_v0.2.md`, `openapi/catalog-price-snapshot.v1.yaml`, `schemas/catalog-price-snapshot-page.v1.schema.json` | Conditional design candidate; validator green; no implementation |
+| Requirements & NFR specification | `REQUIREMENTS_AND_NFR_SPEC_v0.1.md` (KEY-REQ-001) | **Draft 2026-12-24** — per-candidate requirement sets, NFR baseline with TBD targets |
+| Security & privacy design addendum | `SECURITY_PRIVACY_DESIGN_v0.1.md` (KEY-SEC-001) | **Draft 2026-12-24** — threats, authN/Z, secrets, privacy/consent, audit |
+| Failure & replay design addendum | `FAILURE_REPLAY_DESIGN_v0.1.md` (KEY-FAIL-001) | **Draft 2026-12-24** — failure taxonomy, retries, reconciliation, rollback |
 
 ## 5. Audits
 
@@ -66,9 +69,9 @@
 | Lifecycle stage (KEY-GOV-001) | Required artifact | Status | Blocker |
 |---|---|---|---|
 | Initial product documents | Initial Product Brief (actors, journeys, scope, rules, constraints, non-goals) | **Draft 2026-12-24** — `INITIAL_PRODUCT_BRIEF_v0.1.md` (KEY-PROD-001), scope-conditional | Approval blocked on OD-11, OD-12, OD-13; one candidate block becomes active when the journey is chosen |
-| Development/design documents | Requirements and NFR specification for the selected journey | **Missing** | OD-11/OD-13; SAD §6 has a baseline only |
-| Development/design documents | Per-journey security/privacy design addendum | **Missing** | OD-11; SAD §8 is the baseline |
-| Development/design documents | Per-journey failure/replay design addendum | **Missing** | OD-11; SAD §7 is the baseline; contract §6/§10 covers A |
+| Development/design documents | Requirements and NFR specification for the selected journey | **Draft 2026-12-24** — `REQUIREMENTS_AND_NFR_SPEC_v0.1.md` (KEY-REQ-001) | Per-candidate requirement sets; one becomes active with OD-11; performance targets TBD in execution docs |
+| Development/design documents | Per-journey security/privacy design addendum | **Draft 2026-12-24** — `SECURITY_PRIVACY_DESIGN_v0.1.md` (KEY-SEC-001) | Threat table and controls; per-journey acceptance pending OD-11 |
+| Development/design documents | Per-journey failure/replay design addendum | **Draft 2026-12-24** — `FAILURE_REPLAY_DESIGN_v0.1.md` (KEY-FAIL-001) | Failure matrices per candidate; test execution in the test documents |
 | Development/design documents | Product-level test strategy per product | **Missing** | product repositories own their test plans; Keyavar records the acceptance criteria |
 | Execution/test documents | WBS, traceability, acceptance criteria, test matrix, environments, migration/rollout/rollback | **Missing** | OD-11/OD-13 |
 | Runbook/operational readiness | Setup, deploy/upgrade, monitoring, recovery/support, credential rotation/revocation | **Missing** (per journey) | OD-11/OD-13; product repos have partial runbooks |
@@ -94,3 +97,4 @@ The owner's stated direction (2026-12-24) is: complete the SAD, initial document
 
 - 2026-12-24 — Created v0.1 as the document-pack coverage map; SAD v0.1 (KEY-ARCH-003) added and listed.
 - 2026-12-24 — Initial Product Brief v0.1 (KEY-PROD-001) drafted as a scope-conditional document; §3.1 and the gap table updated.
+- 2026-12-24 — Development/design drafts added: requirements & NFR spec (KEY-REQ-001), security & privacy design (KEY-SEC-001), failure & replay design (KEY-FAIL-001); gap table updated. Execution/test documents and runbooks remain.
